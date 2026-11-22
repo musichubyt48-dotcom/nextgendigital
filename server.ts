@@ -13,9 +13,86 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === "production";
 
-  // Parse incoming JSON & urlencoded bodies
-  app.use(express.json({ limit: "2mb" }));
-  app.use(express.urlencoded({ extended: true, limit: "2mb" }));
+  // Security: Remove Express signature and trust immediate reverse proxy
+  app.disable("x-powered-by");
+  app.set("trust proxy", 1);
+
+  const cspDirectives = isProd
+    ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://wa.me; frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com https://*.usercontent.goog https://*.ai.studio; base-uri 'self'; object-src 'none'; form-action 'self' https://wa.me;"
+    : "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://wa.me ws: wss:; frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com https://*.usercontent.goog https://*.ai.studio; base-uri 'self'; object-src 'none'; form-action 'self' https://wa.me;";
+
+  // Security: Global HTTP Response Headers (Baseline Security Checklist)
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader(
+      "Permissions-Policy",
+      "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    );
+    if (isProd) {
+      res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+    }
+    res.setHeader("Content-Security-Policy", cspDirectives);
+    next();
+  });
+
+  // Security: Block direct HTTP access to dotfiles, backups, server source, and internal schemas
+  const BLOCKED_SENSITIVE_PATH =
+    /^\/(\.env.*|\.git(?:\/|$)|data(?:\/|$)|server(?:\/|$)|supabase(?:\/|$)|supabase_schema\.sql$|google-apps-script(?:\/|$)|api\/_)/i;
+  app.use((req, res, next) => {
+    if (BLOCKED_SENSITIVE_PATH.test(req.path)) {
+      return res.status(404).type("text/plain").send("Not Found");
+    }
+    next();
+  });
+
+  // Security: Safe payload limits (prevent memory exhaustion DoS)
+  app.use(express.json({ limit: "100kb" }));
+  app.use(express.urlencoded({ extended: true, limit: "100kb" }));
+
+  // In-memory sliding window rate limiter for form endpoints with bounded capacity
+  const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+  const MAX_RATE_LIMIT_ENTRIES = 5000;
+  const checkRateLimit = (ip: string, maxRequests = 6, windowMs = 10 * 60 * 1000): boolean => {
+    const now = Date.now();
+    const entry = rateLimitMap.get(ip);
+    if (!entry || now > entry.resetAt) {
+      if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+        for (const [key, item] of rateLimitMap.entries()) {
+          if (now > item.resetAt) {
+            rateLimitMap.delete(key);
+          }
+        }
+        if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+          const oldestKey = rateLimitMap.keys().next().value;
+          if (oldestKey !== undefined) {
+            rateLimitMap.delete(oldestKey);
+          }
+        }
+      }
+      rateLimitMap.set(ip, { count: 1, resetAt: now + windowMs });
+      return true;
+    }
+    if (entry.count >= maxRequests) {
+      return false;
+    }
+    entry.count += 1;
+    return true;
+  };
+
+  // Clean stale rate limit entries every 15 minutes
+  const cleanupTimer = setInterval(
+    () => {
+      const now = Date.now();
+      for (const [ip, entry] of rateLimitMap.entries()) {
+        if (now > entry.resetAt) {
+          rateLimitMap.delete(ip);
+        }
+      }
+    },
+    15 * 60 * 1000,
+  );
+  cleanupTimer.unref();
 
   // ============================================================================
   // SECURE SERVER-SIDE FORM SUBMISSION API ROUTES
@@ -24,6 +101,15 @@ async function startServer() {
 
   // FORM 1: "Send Us a Message"
   app.post("/api/contact", async (req, res) => {
+    const clientIp = req.ip || req.socket.remoteAddress || "unknown";
+    if (!checkRateLimit(clientIp, 6, 10 * 60 * 1000)) {
+      return res.status(429).json({
+        success: false,
+        message:
+          "Too many submission attempts. Please wait a few minutes or reach out via WhatsApp.",
+      });
+    }
+
     try {
       const result = await handleContactSubmission(req.body);
       res.status(result.status || (result.success ? 200 : 400)).json({
@@ -31,8 +117,7 @@ async function startServer() {
         message: result.message,
       });
     } catch (err: unknown) {
-      const error = err as Error;
-      console.error("[API] Error in /api/contact:", error.message);
+      console.error("[API] Error in /api/contact:", err instanceof Error ? err.name : "Unknown");
       res.status(500).json({
         success: false,
         message: "An internal server error occurred while processing your request.",
@@ -42,6 +127,15 @@ async function startServer() {
 
   // FORM 2: "Start a Project"
   app.post("/api/start-project", async (req, res) => {
+    const clientIp = req.ip || req.socket.remoteAddress || "unknown";
+    if (!checkRateLimit(clientIp, 6, 10 * 60 * 1000)) {
+      return res.status(429).json({
+        success: false,
+        message:
+          "Too many submission attempts. Please wait a few minutes or reach out via WhatsApp.",
+      });
+    }
+
     try {
       const result = await handleProjectSubmission(req.body);
       res.status(result.status || (result.success ? 200 : 400)).json({
@@ -49,8 +143,10 @@ async function startServer() {
         message: result.message,
       });
     } catch (err: unknown) {
-      const error = err as Error;
-      console.error("[API] Error in /api/start-project:", error.message);
+      console.error(
+        "[API] Error in /api/start-project:",
+        err instanceof Error ? err.name : "Unknown",
+      );
       res.status(500).json({
         success: false,
         message: "An internal server error occurred while processing your project brief.",
@@ -58,12 +154,10 @@ async function startServer() {
     }
   });
 
-  // API Health check
+  // API Health check (minimal non-fingerprinting payload)
   app.get("/api/health", (_req, res) => {
     res.json({
-      status: "ok",
-      uptime: process.uptime(),
-      service: "NextGen Digital Form Backend",
+      status: "healthy",
       timestamp: new Date().toISOString(),
     });
   });

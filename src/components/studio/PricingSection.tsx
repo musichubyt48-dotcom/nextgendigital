@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { MagneticButton } from "@/components/motion/MagneticButton";
-import { PricingCard3D, PricingPlan } from "@/components/studio/PricingCard3D";
+import { PricingCard3D } from "@/components/studio/PricingCard3D";
+import { pricingPlans } from "@/lib/studioCatalog";
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string, budgetRange: string) => void;
@@ -11,203 +11,117 @@ interface PricingSectionProps {
 export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
-  const packages: PricingPlan[] = [
-    {
-      id: "starter",
-      name: "STARTER",
-      price: "₹4,999+",
-      priceNote: "Starting investment",
-      idealFor: "Single page / simple business website",
-      isPopular: false,
-      badge: null,
-      scope: [
-        "1 Clean single-page website",
-        "Works smoothly on all mobile phones & computers",
-        "Direct WhatsApp & phone call buttons",
-        "Domain & fast hosting setup assistance",
-        "14 days free support after launch",
-      ],
-      cta: "SELECT STARTER",
-    },
-    {
-      id: "growth",
-      name: "GROWTH",
-      price: "₹14,999+",
-      priceNote: "Starting investment",
-      idealFor: "Multi-page business website",
-      isPopular: true,
-      badge: "MOST POPULAR",
-      scope: [
-        "Up to 5 custom pages (Home, About, Services, Work, Contact)",
-        "Modern professional design made for your business",
-        "Customer contact form & instant WhatsApp buttons",
-        "Social media preview links",
-        "30 days free support after launch",
-      ],
-      cta: "SELECT GROWTH",
-    },
-    {
-      id: "premium",
-      name: "PREMIUM",
-      price: "₹24,999+",
-      priceNote: "Starting investment",
-      idealFor: "Advanced website / booking / online store",
-      isPopular: false,
-      badge: "ENTERPRISE GRADE",
-      scope: [
-        "Complete custom website with online booking or store",
-        "Product catalog or service menus",
-        "Online payment gateway integration",
-        "Customer database & WhatsApp notifications",
-        "Super fast loading speed on all devices",
-        "60 days priority free support after launch",
-      ],
-      cta: "SELECT PREMIUM",
-    },
-  ];
-
   return (
     <section
       id="pricing"
-      className="py-14 sm:py-20 md:py-32 bg-[#FAF9F6] border-t border-[#00D285]/15 relative overflow-hidden"
+      className="py-14 sm:py-20 md:py-28 bg-[#FAF9F6] border-t border-[#00D285]/15 relative overflow-hidden scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header with Coordinated Staggered Reveal */}
+        {/* Animated Header */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.05,
-              },
-            },
-          }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-14 border-b border-[#00D285]/15"
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] as const }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-[#00D285]/15"
         >
-          <div className="space-y-2 sm:space-y-4">
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-                },
-              }}
-              className="inline-block"
-            >
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#00D285]/10 px-2.5 sm:px-3.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#00D285] border border-[#00D285]/25">
-                <span>06 / Pricing & Scope</span>
-              </div>
-            </motion.div>
+          <div className="space-y-2 sm:space-y-3">
+            <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-[#0E744D] font-semibold">
+              <motion.span
+                initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+                className="h-px w-6 bg-[#00D285] origin-left"
+              />
+              <span>06 / Website Packages &amp; Pricing</span>
+            </div>
 
-            <motion.h2
-              variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 18 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-                },
-              }}
-              className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-[#041510] tracking-tight leading-tight"
-            >
-              Choose Your <br className="hidden sm:inline" />
+            <h2 className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-[#041510] tracking-tight leading-tight">
+              Clear Website{" "}
               <span className="underline decoration-[#00D285] decoration-4 underline-offset-8">
-                Starting Point.
+                Packages.
               </span>
-            </motion.h2>
+            </h2>
 
-            <motion.p
-              variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-                },
-              }}
-              className="text-xs sm:text-base font-sans text-[#0A241D]/75 max-w-xl"
-            >
-              Simple, clear pricing with no hidden charges. Every website comes with 100% full
-              ownership, fast delivery, and free support after launch.
-            </motion.p>
+            <p className="text-xs sm:text-base font-sans text-[#0A241D]/75 max-w-2xl leading-relaxed">
+              Five structured website packages with 1 year domain and hosting included. Maintenance
+              is optional and separate; custom business systems are quoted according to scope.
+            </p>
           </div>
 
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-              },
-            }}
+          <motion.button
+            type="button"
+            whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 360, damping: 24 }}
+            onClick={onExploreFullPricing}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] text-xs font-mono font-bold uppercase tracking-wider group self-start md:self-end cursor-pointer transition-colors shrink-0"
           >
-            <button
-              type="button"
-              onClick={onExploreFullPricing}
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-mono font-bold uppercase tracking-wider text-[#041510] hover:text-[#00D285] group self-start md:self-end cursor-pointer transition-colors"
-            >
-              <span>VIEW DETAILED MATRIX</span>
-              <ArrowRight
-                size={14}
-                className="group-hover:translate-x-1.5 transition-transform text-[#00D285]"
-              />
-            </button>
-          </motion.div>
+            <span>Compare Plans &amp; Full Rates</span>
+            <ArrowRight
+              size={14}
+              className="group-hover:translate-x-1 transition-transform text-[#00D285] group-hover:text-[#041510]"
+            />
+          </motion.button>
         </motion.div>
 
-        {/* 3 Interactive 3D Pricing Cards with Staggered Entrance */}
-        <div className="mt-6 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 items-stretch">
-          {packages.map((pkg, idx) => (
+        {/* Staggered Animated 5 Website Package Cards */}
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch">
+          {pricingPlans.map((pkg, idx) => (
             <motion.div
               key={pkg.id}
               initial={{
                 opacity: 0,
                 y: shouldReduceMotion ? 0 : 32,
-                scale: shouldReduceMotion ? 1 : 0.97,
+                scale: shouldReduceMotion ? 1 : 0.96,
               }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ delay: idx * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                delay: idx * 0.09,
+                duration: 0.5,
+                ease: [0.16, 1, 0.3, 1] as const,
+              }}
               className="flex"
             >
-              <PricingCard3D plan={pkg} onSelect={onSelectPlan} />
+              <PricingCard3D
+                plan={pkg}
+                compact={true}
+                onSelect={(name, price) => onSelectPlan(name, price)}
+              />
             </motion.div>
           ))}
         </div>
 
-        {/* Custom requirements note */}
+        {/* Animated Individual Services, Maintenance & Comparison Callout */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-12 bg-[#F4FAF6] rounded-2xl p-6 border border-[#00D285]/20 flex flex-col sm:flex-row items-center justify-between gap-4"
+          viewport={{ once: true, amount: 0.2 }}
+          whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] as const }}
+          className="mt-10 sm:mt-12 bg-[#F4FAF6] rounded-2xl p-6 sm:p-8 border border-[#00D285]/20 hover:border-[#00D285]/45 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-5"
         >
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="font-display font-bold text-base text-[#041510]">
-              Have bespoke enterprise or custom requirements?
+          <div className="space-y-1.5 text-center lg:text-left">
+            <h4 className="font-display font-bold text-base sm:text-lg text-[#041510]">
+              Looking for individual services, monthly maintenance, or side-by-side comparison?
             </h4>
-            <p className="text-xs sm:text-sm text-[#0A241D]/75">
-              Custom web portals, high-volume database integrations, and complex business
-              architectures are quoted directly after a brief scoping call.
+            <p className="text-xs sm:text-sm text-[#0A241D]/75 max-w-2xl">
+              View standalone rates starting at ₹499 (Google Review QR System, GBP Setup, Landing
+              Pages), optional Monthly Maintenance plans from ₹499/mo, and full payment policies.
             </p>
           </div>
-          <button
+          <motion.button
             type="button"
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             onClick={onExploreFullPricing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-all shrink-0 cursor-pointer shadow-sm"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors shrink-0 cursor-pointer group"
           >
-            <span>VIEW FULL PRICING & MATRIX</span>
-            <ArrowRight size={13} />
-          </button>
+            <span>View Full Pricing &amp; Policies</span>
+            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          </motion.button>
         </motion.div>
       </div>
     </section>

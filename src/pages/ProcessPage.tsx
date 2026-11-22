@@ -1,5 +1,5 @@
 import { CheckCircle2, ArrowUpRight, Clock, ShieldCheck, FileCheck, Layers } from "lucide-react";
-import { processSteps } from "@/data/processData";
+import { processSteps } from "@/lib/studioCatalog";
 
 interface ProcessPageProps {
   onNavigate: (path: string) => void;

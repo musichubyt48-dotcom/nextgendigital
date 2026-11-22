@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, Search, MessageCircle, HelpCircle } from "lucide-react";
-import { faqData, FaqItem } from "@/data/faqData";
+import { faqData, FaqItem } from "@/lib/studioCatalog";
 
 interface FaqPageProps {
   onNavigate: (path: string) => void;

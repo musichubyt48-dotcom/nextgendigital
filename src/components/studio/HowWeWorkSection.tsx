@@ -1,354 +1,420 @@
-import { useState } from "react";
-import { ArrowRight, ArrowLeft, CheckCircle2, Sparkles, Layers } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  CheckCircle2,
+  MessageSquare,
+  LayoutTemplate,
+  Palette,
+  Wrench,
+  MapPin,
+  Eye,
+  Rocket,
+  ArrowDown,
+} from "lucide-react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
+
+interface LifecyclePhase {
+  num: string;
+  title: string;
+  subtitle: string;
+  desc: string;
+  points: string[];
+  icon: typeof MessageSquare;
+}
+
+const lifecyclePhases: LifecyclePhase[] = [
+  {
+    num: "01",
+    title: "Understanding Your Business",
+    subtitle: "First Discussion",
+    desc: "We listen to your goals, understand what your business offers, and decide together what pages and features will help customers reach you easily.",
+    points: [
+      "Discuss your business & customer goals",
+      "Choose the right website package or scope",
+      "Confirm clear timeline & steps",
+    ],
+    icon: MessageSquare,
+  },
+  {
+    num: "02",
+    title: "Planning Your Website Flow",
+    subtitle: "Page Structure",
+    desc: "We organize every section clearly — from your services and work showcase to enquiry buttons — so visitors understand your business right away.",
+    points: [
+      "Clear page-by-page layout plan",
+      "Easy navigation for mobile & desktop",
+      "Focused WhatsApp & contact placement",
+    ],
+    icon: LayoutTemplate,
+  },
+  {
+    num: "03",
+    title: "Designing Your Look & Feel",
+    subtitle: "Visual Style",
+    desc: "We craft a clean, modern design matched to your brand colors, photos, and business personality so customers trust your brand immediately.",
+    points: [
+      "Clean, brand-matched color & typography",
+      "Layout tailored for phones and laptops",
+      "Clear readable sections without clutter",
+    ],
+    icon: Palette,
+  },
+  {
+    num: "04",
+    title: "Building Pages & Features",
+    subtitle: "Putting It Together",
+    desc: "We bring your pages, service details, photos, contact forms, and WhatsApp enquiry buttons together into a fast, working website.",
+    points: [
+      "All agreed pages & sections built cleanly",
+      "Working WhatsApp & enquiry routing",
+      "Booking or store features (as per plan)",
+    ],
+    icon: Wrench,
+  },
+  {
+    num: "05",
+    title: "Connecting Online Visibility",
+    subtitle: "Search & Maps Setup",
+    desc: "We set up clean page details for search and, where included in your plan, connect your Google Business Profile and review QR link.",
+    points: [
+      "Clean titles & page descriptions",
+      "Google Business Profile setup (if included)",
+      "Customer review link & QR ready (if included)",
+    ],
+    icon: MapPin,
+  },
+  {
+    num: "06",
+    title: "Review & Final Check",
+    subtitle: "Your Feedback",
+    desc: "You preview the complete website on your phone and computer, share any changes you want, and we check every link and button before launch.",
+    points: [
+      "Preview link shared for your review",
+      "Text, photo, and layout refinements",
+      "Full check across mobile and desktop",
+    ],
+    icon: Eye,
+  },
+  {
+    num: "07",
+    title: "Launch & Handover",
+    subtitle: "Going Live",
+    desc: "We connect your domain and hosting, take your website live for customers, and guide you on how everything works with ongoing support options.",
+    points: [
+      "Domain & hosting connected cleanly",
+      "Website live for your customers",
+      "Simple walkthrough & support guidance",
+    ],
+    icon: Rocket,
+  },
+];
+
+interface PhaseCardProps {
+  phase: LifecyclePhase;
+  index: number;
+  isActive: boolean;
+  onBecomeActive: (index: number) => void;
+  shouldReduceMotion: boolean | null;
+}
+
+function LifecyclePhaseCard({
+  phase,
+  index,
+  isActive,
+  onBecomeActive,
+  shouldReduceMotion,
+}: PhaseCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isCenteredInView = useInView(cardRef, {
+    margin: "-38% 0px -42% 0px",
+  });
+
+  useEffect(() => {
+    if (isCenteredInView) {
+      onBecomeActive(index);
+    }
+  }, [isCenteredInView, index, onBecomeActive]);
+
+  const IconComponent = phase.icon;
+
+  return (
+    <motion.div
+      id={`lifecycle-phase-${phase.num}`}
+      ref={cardRef}
+      initial={{
+        opacity: 0,
+        y: shouldReduceMotion ? 0 : 34,
+        scale: shouldReduceMotion ? 1 : 0.96,
+      }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.5,
+        ease: [0.16, 1, 0.3, 1] as const,
+      }}
+      className="relative pl-10 sm:pl-14 scroll-mt-28"
+    >
+      {/* Timeline Node Indicator */}
+      <motion.div
+        animate={{
+          scale: isActive ? 1.12 : 1,
+          backgroundColor: isActive ? "#00D285" : "#FAF9F6",
+          borderColor: isActive ? "#00D285" : "rgba(14, 116, 77, 0.35)",
+          color: isActive ? "#041510" : "#0E744D",
+        }}
+        transition={{ duration: 0.28 }}
+        className="absolute left-0 top-6 h-7 w-7 sm:h-9 sm:w-9 rounded-lg border-2 flex items-center justify-center font-mono text-[11px] sm:text-xs font-bold z-10 shadow-xs"
+      >
+        {phase.num}
+      </motion.div>
+
+      {/* Phase Card */}
+      <motion.div
+        animate={{
+          y: isActive && !shouldReduceMotion ? -2 : 0,
+        }}
+        transition={{ duration: 0.28 }}
+        className={`rounded-2xl p-5 sm:p-7 border transition-colors duration-300 ${
+          isActive
+            ? "bg-[#06211A] text-white border-[#00D285] shadow-[0_14px_34px_rgba(4,21,16,0.16)]"
+            : "bg-white text-[#041510] border-[#00D285]/20 shadow-xs hover:border-[#00D285]/45"
+        }`}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span
+                className={`font-mono text-[11px] uppercase tracking-wider font-bold ${
+                  isActive ? "text-[#00D285]" : "text-[#0E744D]"
+                }`}
+              >
+                Phase {phase.num} · {phase.subtitle}
+              </span>
+            </div>
+            <h3
+              className={`font-display font-bold text-lg sm:text-2xl tracking-tight ${
+                isActive ? "text-white" : "text-[#041510]"
+              }`}
+            >
+              {phase.title}
+            </h3>
+          </div>
+
+          <div
+            className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+              isActive
+                ? "bg-[#00D285] text-[#041510]"
+                : "bg-[#00D285]/12 text-[#0E744D] border border-[#00D285]/20"
+            }`}
+          >
+            <IconComponent size={19} strokeWidth={1.85} />
+          </div>
+        </div>
+
+        <p
+          className={`mt-3 text-xs sm:text-sm md:text-base font-sans leading-relaxed ${
+            isActive ? "text-[#A4CBB7]" : "text-[#0A241D]/80"
+          }`}
+        >
+          {phase.desc}
+        </p>
+
+        <div
+          className={`mt-4 pt-4 border-t grid grid-cols-1 sm:grid-cols-3 gap-2.5 ${
+            isActive ? "border-[#00D285]/20" : "border-[#00D285]/12"
+          }`}
+        >
+          {phase.points.map((point) => (
+            <div
+              key={point}
+              className={`flex items-start gap-2 text-xs font-sans leading-snug ${
+                isActive ? "text-[#E8F7EE]/90" : "text-[#0A241D]/80"
+              }`}
+            >
+              <CheckCircle2
+                size={14}
+                className={`shrink-0 mt-0.5 ${isActive ? "text-[#00D285]" : "text-[#0E744D]"}`}
+              />
+              <span>{point}</span>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 export function HowWeWorkSection() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [activePhase, setActivePhase] = useState(0);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const steps = [
-    {
-      num: "01",
-      title: "Discovery & Alignment",
-      subtitle: "Strategic Architecture",
-      timeframe: "Days 1–2",
-      desc: "We analyze your target market, competitors, and conversion pathways to establish exact project specifications before a single line of code is written.",
-      deliverables: [
-        "Brand Identity & Positioning Audit",
-        "Conversion Funnel Architecture",
-        "Technical Stack Selection",
-        "Signed Scope & Launch Roadmap",
-      ],
-    },
-    {
-      num: "02",
-      title: "UI Architecture",
-      subtitle: "Design Engineering",
-      timeframe: "Days 3–5",
-      desc: "Crafting bespoke layouts with strict typographic hierarchy, responsive fluid geometry, and commercial brand positioning tailored to your customers.",
-      deliverables: [
-        "High-Fidelity Desktop & Mobile Mocks",
-        "Interactive Prototype Validation",
-        "Micro-Interaction & Motion Specs",
-        "Asset & Typography Standardization",
-      ],
-    },
-    {
-      num: "03",
-      title: "Frontend Engineering",
-      subtitle: "Component Construction",
-      timeframe: "Days 6–10",
-      desc: "Building clean, componentized code with React, TypeScript, and modern CSS — optimized for sub-1.2 second load times and 95+ Core Web Vitals.",
-      deliverables: [
-        "Clean TypeScript Component Architecture",
-        "Responsive Fluid Breakpoints",
-        "Smooth Motion & Micro-Interactions",
-        "Cross-Browser Rigorous QA",
-      ],
-    },
-    {
-      num: "04",
-      title: "Funnel & Integrations",
-      subtitle: "Revenue Systems",
-      timeframe: "Days 11–14",
-      desc: "Connecting WhatsApp lead conduits, CRM endpoints, payment gateways, or booking systems directly into your streamlined interface.",
-      deliverables: [
-        "Direct WhatsApp Click-to-Chat Funnels",
-        "Custom Lead Qualification Forms",
-        "Payment Gateway Setup (Razorpay/Stripe)",
-        "Automated Email / SMS Confirmations",
-      ],
-    },
-    {
-      num: "05",
-      title: "Technical SEO & Speed",
-      subtitle: "Search Infrastructure",
-      timeframe: "Days 15–16",
-      desc: "Configuring schema metadata, search console verification, sitemaps, image optimization, and semantic HTML for natural discoverability.",
-      deliverables: [
-        "Schema.org JSON-LD Structured Data",
-        "OpenGraph Social Preview Cards",
-        "Google Search Console Verification",
-        "Image Compression & WebP Pipeline",
-      ],
-    },
-    {
-      num: "06",
-      title: "Review & Refinement",
-      subtitle: "Client Validation",
-      timeframe: "Days 17–19",
-      desc: "Collaborative staging review ensuring every micro-interaction, copy block, and conversion button reflects your exact commercial intent.",
-      deliverables: [
-        "Interactive Staging Environment",
-        "Client Revisions Execution",
-        "Mobile Device Testing Matrix",
-        "Pre-Launch Comprehensive Checklist",
-      ],
-    },
-    {
-      num: "07",
-      title: "Deployment & Handover",
-      subtitle: "Turnkey Ownership",
-      timeframe: "Day 20+",
-      desc: "Production DNS deployment, 100% full source code transfer, video training documentation, and activation of your post-launch warranty.",
-      deliverables: [
-        "Zero-Downtime Custom Domain Launch",
-        "100% GitHub Codebase Transfer",
-        "Loom Walkthrough Documentation",
-        "Active Post-Launch Support Window",
-      ],
-    },
-  ];
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 70%", "end 65%"],
+  });
 
-  const current = steps[activeStep];
-  const progressRatio = ((activeStep + 1) / steps.length) * 100;
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
-  const handleNext = () => {
-    if (activeStep < steps.length - 1) {
-      setDirection(1);
-      setActiveStep((prev) => prev + 1);
+  const scrollToPhase = (idx: number) => {
+    setActivePhase(idx);
+    const num = lifecyclePhases[idx].num;
+    const el = document.getElementById(`lifecycle-phase-${num}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
-  const handlePrev = () => {
-    if (activeStep > 0) {
-      setDirection(-1);
-      setActiveStep((prev) => prev - 1);
+  const scrollToPricing = () => {
+    const pricingEl = document.getElementById("pricing");
+    if (pricingEl) {
+      pricingEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
-  const handleSelect = (idx: number) => {
-    setDirection(idx > activeStep ? 1 : -1);
-    setActiveStep(idx);
-  };
-
-  const slideVariants = {
-    enter: (dir: number) => ({
-      x: shouldReduceMotion ? 0 : dir > 0 ? 24 : -24,
-      opacity: 0,
-      scale: 0.98,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-    },
-    exit: (dir: number) => ({
-      x: shouldReduceMotion ? 0 : dir > 0 ? -24 : 24,
-      opacity: 0,
-      scale: 0.98,
-      transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] },
-    }),
-  };
+  const current = lifecyclePhases[activePhase];
+  const progressPct = Math.round(((activePhase + 1) / lifecyclePhases.length) * 100);
 
   return (
     <section
       id="how-we-work"
-      className="py-12 sm:py-20 md:py-32 bg-[#F8FAF9] border-t border-[#00D285]/15 relative overflow-hidden"
+      className="py-14 sm:py-20 md:py-28 bg-[#F8FAF9] border-t border-[#00D285]/15 relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-[#00D285]/15"
-        >
-          <div className="space-y-2 sm:space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#00D285]/10 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#00D285] border border-[#00D285]/25">
-              <Layers size={12} className="text-[#00D285]" />
-              <span>05 / Development Lifecycle</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-[#041510] tracking-tight leading-tight">
-              From Idea <br className="hidden sm:inline" />
-              <span className="underline decoration-[#00D285] decoration-4 underline-offset-8">
-                To Launch.
-              </span>
-            </h2>
-            <p className="text-xs sm:text-sm md:text-base font-sans text-[#0A241D]/80 leading-relaxed">
-              A disciplined, transparent seven-phase roadmap ensuring every project delivers on
-              schedule, on budget, and to institutional software standards.
-            </p>
-          </div>
-
-          {/* Progress Indication & Navigation Controls */}
-          <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 pt-1 sm:pt-0">
-            <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm font-bold text-[#041510] bg-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#00D285]/20 shadow-xs">
-              <span className="text-[#041510]">{current.num}</span>
-              <span className="text-[#0A241D]/40">/</span>
-              <span className="text-[#0A241D]/60">07</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={activeStep === 0}
-                aria-label="Previous lifecycle phase"
-                className="flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs uppercase tracking-wider font-bold transition-all border border-[#00D285]/25 text-[#041510] bg-white hover:bg-[#00D285]/15 disabled:opacity-30 disabled:pointer-events-none cursor-pointer active:scale-95"
-              >
-                <ArrowLeft size={13} />
-                <span>Prev</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={activeStep === steps.length - 1}
-                aria-label="Next lifecycle phase"
-                className="flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full font-mono text-[11px] sm:text-xs uppercase tracking-wider font-bold transition-all bg-[#00D285] text-[#041510] hover:bg-[#00e599] disabled:opacity-30 disabled:pointer-events-none cursor-pointer active:scale-95 shadow-[0_0_15px_rgba(0,210,133,0.3)]"
-              >
-                <span>Next</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Progress Bar Track with Smooth Draw */}
-        <div className="mt-3 sm:mt-6 w-full h-1 sm:h-1.5 bg-[#00D285]/15 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-[#00D285]"
-            initial={{ width: 0 }}
-            whileInView={{ width: `${progressRatio}%` }}
-            viewport={{ once: true }}
-            animate={{ width: `${progressRatio}%` }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          />
-        </div>
-
-        {/* Step Navigation Pill Bar - Horizontal touch scroll on mobile, responsive grid on sm+ */}
-        <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2 pt-3 sm:pt-6 pb-4 sm:pb-8 -mx-4 px-4 sm:mx-0 sm:px-0">
-          {steps.map((step, idx) => {
-            const isSelected = activeStep === idx;
-            return (
-              <motion.button
-                key={step.num}
-                type="button"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.04, duration: 0.35 }}
-                onClick={() => handleSelect(idx)}
-                className={`shrink-0 min-w-[100px] sm:min-w-0 p-2 sm:p-3 rounded-xl sm:rounded-2xl border transition-all text-left group cursor-pointer ${
-                  isSelected
-                    ? "bg-[#041510] text-white border-[#00D285] shadow-[0_0_15px_rgba(0,210,133,0.25)] scale-[1.02]"
-                    : "bg-white text-[#041510] border-[#00D285]/20 hover:bg-[#00D285]/10 hover:border-[#00D285]/40"
-                }`}
-              >
-                <div className="flex items-center justify-between font-mono text-[10px] sm:text-xs mb-0.5 sm:mb-1.5">
-                  <span className={isSelected ? "text-[#00D285] font-bold" : "text-[#0A241D]/60"}>
-                    {step.num}
-                  </span>
-                  {isSelected && (
-                    <motion.span
-                      layoutId="active-dot"
-                      className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#00D285] shadow-[0_0_6px_#00D285]"
-                    />
-                  )}
-                </div>
-                <div className="font-display font-bold text-[11px] sm:text-sm tracking-tight truncate">
-                  {step.title}
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-
-        {/* Active Stage Interactive Card with Animated Transition - Compact on mobile */}
-        <div className="relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-12 border border-[#00D285]/20 shadow-[0_4px_24px_rgba(4,21,16,0.06)] overflow-hidden">
-          {/* Watermark number */}
-          <div className="absolute top-1 right-3 sm:top-2 sm:right-6 font-mono text-5xl sm:text-8xl md:text-9xl font-black text-[#00D285]/5 select-none pointer-events-none">
-            {current.num}
-          </div>
-
-          <AnimatePresence mode="wait" custom={direction}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Sticky Left Progress Summary */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <motion.div
-              key={current.num}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start relative z-10"
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
+              className="space-y-3 sm:space-y-4"
             >
-              {/* Left Column: Number & Header */}
-              <div className="lg:col-span-4 space-y-2 sm:space-y-3.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#041510] bg-[#00D285]/15 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full font-bold border border-[#00D285]/30">
-                  <Sparkles size={11} className="shrink-0 text-[#00D285]" />
-                  <span>Phase {current.num} of 07</span>
-                </div>
-
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#041510] tracking-tight uppercase leading-tight">
-                  {current.title}
-                </h3>
-
-                <p className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#0A241D]/70 font-semibold">
-                  {current.subtitle} · {current.timeframe}
-                </p>
-
-                <p className="text-xs sm:text-sm md:text-base text-[#0A241D]/85 font-sans leading-relaxed pt-0.5 sm:pt-1">
-                  {current.desc}
-                </p>
+              <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-[#0E744D] font-semibold">
+                <motion.span
+                  initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45 }}
+                  className="h-px w-6 bg-[#00D285] origin-left"
+                />
+                <span>05 / Development Lifecycle</span>
               </div>
 
-              {/* Right Column: Key Deliverables Checklist - Compact items */}
-              <div className="lg:col-span-8 bg-[#F4FAF6] rounded-xl sm:rounded-2xl p-3.5 sm:p-6 md:p-8 border border-[#00D285]/15">
-                <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-4 sm:mb-4 border-b border-[#00D285]/15">
-                  <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#041510] font-bold">
-                    Key Deliverables & Milestones
-                  </span>
-                  <span className="font-mono text-[10px] sm:text-xs text-[#0A241D]/60 hidden xs:inline">
-                    Verified Production Output
-                  </span>
-                </div>
+              <h2 className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-[#041510] tracking-tight leading-tight">
+                From Idea{" "}
+                <span className="underline decoration-[#00D285] decoration-4 underline-offset-8">
+                  To Launch.
+                </span>
+              </h2>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3.5">
-                  {current.deliverables.map((item, idx) => (
-                    <motion.div
-                      key={item}
-                      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.05, duration: 0.25 }}
-                      className="flex items-center gap-2 sm:gap-3 bg-white p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl border border-[#00D285]/15 shadow-xs"
-                    >
-                      <CheckCircle2 size={14} className="text-[#00D285] shrink-0" />
-                      <span className="text-xs sm:text-sm font-sans font-medium text-[#0A241D] leading-snug">
-                        {item}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+              <p className="text-xs sm:text-sm md:text-base font-sans text-[#0A241D]/80 leading-relaxed">
+                How we bring your website from your initial idea to a live launch — step by step, in
+                simple stages as you scroll.
+              </p>
             </motion.div>
-          </AnimatePresence>
 
-          {/* Bottom Card Navigation Row */}
-          <div className="mt-4 pt-3.5 sm:mt-8 sm:pt-6 border-t border-[#00D285]/15 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="font-mono text-[10px] sm:text-xs text-[#0A241D]/60">
-              Phase {current.num}: {current.title} · {current.timeframe}
+            {/* Live Phase Status Card */}
+            <div className="rounded-2xl bg-white border border-[#00D285]/22 p-5 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0E744D]">
+                  Active Stage
+                </span>
+                <span className="font-mono text-xs font-bold text-[#041510] bg-[#00D285]/15 px-2.5 py-1 rounded-md tabular-nums">
+                  {current.num} / 07
+                </span>
+              </div>
+
+              <div>
+                <div className="font-display font-bold text-lg text-[#041510]">{current.title}</div>
+                <div className="text-xs font-sans text-[#0A241D]/70 mt-0.5">{current.subtitle}</div>
+              </div>
+
+              {/* Animated Progress Bar */}
+              <div className="w-full h-1.5 bg-[#00D285]/15 rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full bg-[#00D285]"
+                  animate={{ width: `${progressPct}%` }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as const }}
+                />
+              </div>
+
+              {/* Quick Step Selector (01–07) */}
+              <div className="grid grid-cols-7 gap-1.5 pt-1">
+                {lifecyclePhases.map((phase, idx) => {
+                  const isSelected = activePhase === idx;
+                  const isPassed = idx < activePhase;
+                  return (
+                    <button
+                      key={phase.num}
+                      type="button"
+                      onClick={() => scrollToPhase(idx)}
+                      aria-label={`Jump to Phase ${phase.num}: ${phase.title}`}
+                      className={`py-2 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                        isSelected
+                          ? "bg-[#041510] text-[#00D285] border border-[#00D285]"
+                          : isPassed
+                            ? "bg-[#00D285]/20 text-[#041510] border border-[#00D285]/35"
+                            : "bg-[#F4FAF6] text-[#0A241D]/60 border border-[#00D285]/15 hover:border-[#00D285]/40"
+                      }`}
+                    >
+                      {phase.num}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* After Phase 07 -> Proceed to Packages & Pricing */}
+              <div className="pt-3 border-t border-[#00D285]/15 flex items-center justify-between gap-3">
+                <span className="text-[11px] font-mono text-[#0A241D]/70">
+                  {activePhase === lifecyclePhases.length - 1
+                    ? "Ready to choose a package?"
+                    : "Scroll down to follow Phases 01–07"}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={scrollToPricing}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0E744D] hover:text-[#041510] transition-colors cursor-pointer shrink-0"
+                >
+                  <span>See Pricing</span>
+                  <ArrowDown size={13} />
+                </button>
+              </div>
             </div>
+          </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={activeStep === 0}
-                className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl border border-[#00D285]/25 text-[11px] sm:text-xs font-mono text-[#041510] hover:bg-[#00D285]/15 disabled:opacity-30 cursor-pointer active:scale-95"
-              >
-                ← Prev
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={activeStep === steps.length - 1}
-                className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-[#00D285] text-[#041510] font-bold text-[11px] sm:text-xs font-mono hover:bg-[#00e599] disabled:opacity-30 cursor-pointer active:scale-95 shadow-[0_0_12px_rgba(0,210,133,0.25)]"
-              >
-                Next →
-              </button>
+          {/* Right Scroll-Revealed 7-Phase Timeline */}
+          <div ref={timelineRef} className="lg:col-span-7 relative">
+            {/* Background Vertical Track */}
+            <div
+              className="absolute left-[13px] sm:left-[17px] top-8 bottom-8 w-[2px] bg-[#00D285]/20"
+              aria-hidden="true"
+            />
+            {/* Scroll-Driven Animated Emerald Fill */}
+            {!shouldReduceMotion && (
+              <motion.div
+                style={{ scaleY: smoothProgress }}
+                className="absolute left-[13px] sm:left-[17px] top-8 bottom-8 w-[2px] bg-[#00D285] origin-top"
+                aria-hidden="true"
+              />
+            )}
+
+            <div className="space-y-5 sm:space-y-7">
+              {lifecyclePhases.map((phase, idx) => (
+                <LifecyclePhaseCard
+                  key={phase.num}
+                  phase={phase}
+                  index={idx}
+                  isActive={activePhase === idx}
+                  onBecomeActive={setActivePhase}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
+              ))}
             </div>
           </div>
         </div>

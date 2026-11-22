@@ -7,13 +7,11 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { HomePage } from "@/pages/HomePage";
 import { ServicesPage } from "@/pages/ServicesPage";
 import { WorkPage } from "@/pages/WorkPage";
-import { CaseStudyPage } from "@/pages/CaseStudyPage";
 import { PricingPage } from "@/pages/PricingPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { StartAProjectPage } from "@/pages/StartAProjectPage";
 import { LegalPage } from "@/pages/LegalPage";
-import { ProjectItem } from "@/data/projectsData";
 import { LogoIntro } from "@/components/studio/LogoIntro";
 
 export default function App() {
@@ -67,27 +65,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleOpenCaseStudy = (project: ProjectItem) => {
-    navigate(`/work/${project.slug}`);
-  };
-
   // Render Page by Route
   const renderCurrentPage = () => {
-    // Dynamic Case Study Route: /work/:project
-    if (currentPath.startsWith("/work/")) {
-      const slug = currentPath.replace("/work/", "").split("?")[0];
-      if (slug) {
-        return (
-          <CaseStudyPage
-            slug={slug}
-            onNavigate={navigate}
-            onOpenNextProject={handleOpenCaseStudy}
-          />
-        );
-      }
-    }
-
     const cleanPath = currentPath.split("?")[0].split("#")[0];
+
+    // Redirect legacy /work/:slug paths cleanly to /work
+    if (cleanPath.startsWith("/work")) {
+      return <WorkPage onNavigate={navigate} />;
+    }
 
     // Extract query parameters if any (e.g. ?bundle=Growth, ?service=business-websites)
     let queryBundle = "";
@@ -104,8 +89,6 @@ export default function App() {
     switch (cleanPath) {
       case "/services":
         return <ServicesPage onNavigate={navigate} initialService={queryService} />;
-      case "/work":
-        return <WorkPage onOpenCaseStudy={handleOpenCaseStudy} onNavigate={navigate} />;
       case "/pricing":
         return <PricingPage onNavigate={navigate} />;
       case "/about":
@@ -122,7 +105,7 @@ export default function App() {
         return <LegalPage type="refund" onNavigate={navigate} />;
       case "/":
       default:
-        return <HomePage onNavigate={navigate} onOpenCaseStudy={handleOpenCaseStudy} />;
+        return <HomePage onNavigate={navigate} />;
     }
   };
 
@@ -132,7 +115,9 @@ export default function App() {
       <StructuredData />
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       <main className="flex-1">
-        <PageTransition key={currentPath.split("?")[0]}>{renderCurrentPage()}</PageTransition>
+        <PageTransition key={currentPath.split("?")[0]} routeKey={currentPath.split("?")[0]}>
+          {renderCurrentPage()}
+        </PageTransition>
       </main>
       <Footer onNavigate={navigate} />
       <WhatsAppButton />

@@ -222,7 +222,7 @@ const faqs = [
   },
   {
     q: "How much does a premium business website cost?",
-    a: "Pricing depends on scope and region, but most business websites we build fall between an affordable starter package and a fully custom multi-page build. We share a clear fixed quote with no hidden fees.",
+    a: "Our transparent website packages include: Starter Website Plan (₹4,999), Online Presence Package (₹5,999 — Main Launch Package), Business Growth Plan (₹7,999), and Advanced Growth Plan (₹11,999+ with custom requirements quoted separately). Individual services start at ₹499, and optional monthly maintenance plans start at ₹499/month. Website packages include 1 year of domain and hosting.",
   },
   {
     q: "Do you offer custom website development?",
@@ -262,7 +262,7 @@ const webPage = {
   "@type": "WebPage",
   "@id": `${SITE_URL}/#webpage`,
   url: SITE_URL,
-  name: `${ORG_NAME} — Premium Websites for Local Businesses`,
+  name: `${ORG_NAME} — Premium Websites for Growing Businesses`,
   description: ORG_DESC,
   isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@id": `${SITE_URL}/#organization` },

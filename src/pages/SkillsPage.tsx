@@ -93,7 +93,7 @@ const skillCategories = [
       "95+ Google Core Web Vitals Optimization",
       "On-Page Semantic Metadata & OpenGraph Tags",
       "Automated XML Sitemap & Robots.txt Generation",
-      "Schema.org Structured Data (LocalBusiness, Organization)",
+      "Schema.org Structured Data (Business & Organization)",
       "Security Audits & Content Delivery Hardening",
     ],
   },

@@ -42,29 +42,47 @@ CREATE POLICY "Allow public contact submissions"
   ON public.contact_messages
   FOR INSERT
   TO anon, authenticated
-  WITH CHECK (status = 'new');
+  WITH CHECK (
+    status = 'new'
+    AND char_length(trim(name)) >= 2
+    AND char_length(trim(business_name)) >= 2
+    AND char_length(trim(email)) >= 5
+    AND char_length(trim(phone)) >= 8
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated to read contact submissions" ON public.contact_messages;
-CREATE POLICY "Allow authenticated to read contact submissions"
+CREATE POLICY "Restrict read contact submissions to admin or service role"
   ON public.contact_messages
   FOR SELECT
   TO authenticated
-  USING (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated to update contact submissions" ON public.contact_messages;
-CREATE POLICY "Allow authenticated to update contact submissions"
+CREATE POLICY "Restrict update contact submissions to admin or service role"
   ON public.contact_messages
   FOR UPDATE
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  )
+  WITH CHECK (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated to delete contact submissions" ON public.contact_messages;
-CREATE POLICY "Allow authenticated to delete contact submissions"
+CREATE POLICY "Restrict delete contact submissions to admin or service role"
   ON public.contact_messages
   FOR DELETE
   TO authenticated
-  USING (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 COMMENT ON TABLE public.contact_messages IS 'Submissions from "Send Us a Message" contact form';
 
@@ -108,28 +126,46 @@ CREATE POLICY "Allow public project inquiries"
   ON public.project_inquiries
   FOR INSERT
   TO anon, authenticated
-  WITH CHECK (status = 'new');
+  WITH CHECK (
+    status = 'new'
+    AND char_length(trim(name)) >= 2
+    AND char_length(trim(business_name)) >= 2
+    AND char_length(trim(email)) >= 5
+    AND char_length(trim(phone)) >= 8
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated to read project inquiries" ON public.project_inquiries;
-CREATE POLICY "Allow authenticated to read project inquiries"
+CREATE POLICY "Restrict read project inquiries to admin or service role"
   ON public.project_inquiries
   FOR SELECT
   TO authenticated
-  USING (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated to update project inquiries" ON public.project_inquiries;
-CREATE POLICY "Allow authenticated to update project inquiries"
+CREATE POLICY "Restrict update project inquiries to admin or service role"
   ON public.project_inquiries
   FOR UPDATE
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  )
+  WITH CHECK (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated to delete project inquiries" ON public.project_inquiries;
-CREATE POLICY "Allow authenticated to delete project inquiries"
+CREATE POLICY "Restrict delete project inquiries to admin or service role"
   ON public.project_inquiries
   FOR DELETE
   TO authenticated
-  USING (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 COMMENT ON TABLE public.project_inquiries IS 'Submissions from "Start a Project" inquiry form';

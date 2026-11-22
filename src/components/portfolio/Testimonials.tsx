@@ -6,7 +6,7 @@ const testimonials = [
     quote:
       "Honestly didn't expect this level of polish. Site went live in under two weeks and we started getting inquiries the same week.",
     name: "Rohan M.",
-    role: "Founder, Local Retail Co.",
+    role: "Founder, Modern Retail Co.",
     location: "Patna",
     span: "md:col-span-2",
   },

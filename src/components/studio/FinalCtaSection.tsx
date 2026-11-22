@@ -1,6 +1,5 @@
 import { ArrowRight, MessageCircle, Mail, Instagram } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ExploreWorkButton } from "@/components/studio/ExploreWorkButton";
 
 interface FinalCtaSectionProps {
@@ -27,49 +26,27 @@ export function FinalCtaSection({ onStartProject, onExploreWork }: FinalCtaSecti
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
     },
   };
 
   return (
-    <section className="py-14 sm:py-24 md:py-36 bg-gradient-to-b from-[#06211A] to-[#041510] text-[#E8F7EE] relative overflow-hidden border-t border-[#00D285]/20">
-      {/* Subtle ambient moving blur discs */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? {}
-            : {
-                scale: [1, 1.15, 1],
-                opacity: [0.15, 0.25, 0.15],
-              }
-        }
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-24 -left-24 w-96 h-96 bg-[#00D285]/20 rounded-full blur-[120px] pointer-events-none"
-      />
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? {}
-            : {
-                scale: [1, 1.1, 1],
-                opacity: [0.1, 0.2, 0.1],
-              }
-        }
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#0E3D30]/40 rounded-full blur-[110px] pointer-events-none"
-      />
-
+    <section className="py-16 sm:py-24 md:py-32 bg-[#041510] text-[#E8F7EE] relative overflow-hidden border-t border-[#00D285]/20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="space-y-4 sm:space-y-8"
+          className="space-y-5 sm:space-y-8"
         >
           <motion.div variants={itemVariants}>
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#00D285]/10 px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#00D285] border border-[#00D285]/30">
-              <span>08 / Direct Studio Consultation</span>
+            <div className="inline-flex items-center gap-3">
+              <span className="h-px w-6 bg-[#00D285]/60" />
+              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#00D285] font-semibold">
+                08 / Direct Studio Consultation
+              </span>
+              <span className="h-px w-6 bg-[#00D285]/60" />
             </div>
           </motion.div>
 
@@ -99,15 +76,15 @@ export function FinalCtaSection({ onStartProject, onExploreWork }: FinalCtaSecti
             <button
               type="button"
               onClick={onStartProject}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-mono text-xs sm:text-sm font-bold tracking-wider uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] shadow-[0_0_28px_rgba(0,210,133,0.45)] transition-all cursor-pointer select-none active:scale-98"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-mono text-xs sm:text-sm font-bold tracking-wider uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer select-none"
             >
-              <span>START A PROJECT →</span>
+              <span>START A PROJECT</span>
               <ArrowRight size={16} />
             </button>
 
             <ExploreWorkButton
               onClick={onExploreWork}
-              className="w-full sm:w-auto !py-3.5 sm:!py-4 !px-6 sm:!px-8 !bg-[#06261E]/80 !border-[#00D285]/30 !text-[#E8F7EE] hover:!bg-[#0E3D30] hover:!text-white backdrop-blur-md"
+              className="w-full sm:w-auto !py-3.5 sm:!py-4 !px-6 sm:!px-8 !rounded-lg !bg-[#06261E] !border-[#00D285]/30 !text-[#E8F7EE] hover:!bg-[#0E3D30] hover:!text-white"
             />
           </motion.div>
 

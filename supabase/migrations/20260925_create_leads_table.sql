@@ -60,31 +60,46 @@ CREATE POLICY "Allow public lead submissions"
   WITH CHECK (
     form_type IN ('contact', 'start-project')
     AND status = 'new'
+    AND char_length(trim(name)) >= 2
+    AND char_length(trim(business_name)) >= 2
+    AND char_length(trim(email)) >= 5
+    AND char_length(trim(phone)) >= 8
   );
 
--- Authenticated users (future admin/team):
--- Can view, update, and manage leads securely
+-- Restrict read/update/delete strictly to service_role or verified admin staff
 DROP POLICY IF EXISTS "Allow authenticated users to read leads" ON public.leads;
-CREATE POLICY "Allow authenticated users to read leads"
+CREATE POLICY "Restrict select to admin or service role on leads"
   ON public.leads
   FOR SELECT
   TO authenticated
-  USING (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated users to update leads" ON public.leads;
-CREATE POLICY "Allow authenticated users to update leads"
+CREATE POLICY "Restrict update to admin or service role on leads"
   ON public.leads
   FOR UPDATE
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  )
+  WITH CHECK (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 DROP POLICY IF EXISTS "Allow authenticated users to delete leads" ON public.leads;
-CREATE POLICY "Allow authenticated users to delete leads"
+CREATE POLICY "Restrict delete to admin or service role on leads"
   ON public.leads
   FOR DELETE
   TO authenticated
-  USING (true);
+  USING (
+    auth.jwt() ->> 'role' = 'service_role' OR
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 -- 5. Table comment for documentation
 COMMENT ON TABLE public.leads IS 'Stores lead submissions from NextGen Digital Contact and Project Questionnaire forms';

@@ -74,7 +74,7 @@ export function MagneticButton({
         damping: 18,
         mass: 0.1,
       }}
-      className={`relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-300 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${getVariantStyles()} ${className}`}
+      className={`relative inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${getVariantStyles()} ${className}`}
     >
       {children}
     </motion.button>

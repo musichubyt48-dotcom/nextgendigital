@@ -1,5 +1,5 @@
 import { Clock, ArrowRight } from "lucide-react";
-import { processSteps } from "@/data/processData";
+import { processSteps } from "@/lib/studioCatalog";
 import { SectionHeader } from "./SectionHeader";
 
 interface ProcessSectionProps {

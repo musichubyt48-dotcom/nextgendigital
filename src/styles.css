@@ -95,10 +95,10 @@
   --text-on-dark-secondary: rgba(232, 247, 238, 0.85);
   --border-on-dark: rgba(0, 210, 133, 0.2);
 
-  --shadow-subtle: 0 4px 20px -2px rgba(4, 21, 16, 0.06);
-  --shadow-card: 0 10px 30px -4px rgba(4, 21, 16, 0.09);
-  --shadow-float: 0 20px 45px -8px rgba(4, 21, 16, 0.2);
-  --shadow-emerald: 0 0 30px -4px rgba(0, 210, 133, 0.35);
+  --shadow-subtle: 0 2px 10px -2px rgba(4, 21, 16, 0.05);
+  --shadow-card: 0 6px 20px -4px rgba(4, 21, 16, 0.07);
+  --shadow-float: 0 12px 28px -6px rgba(4, 21, 16, 0.12);
+  --shadow-emerald: 0 4px 16px -4px rgba(0, 210, 133, 0.18);
 
   --transition-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -144,6 +144,13 @@
   letter-spacing: -0.02em;
 }
 
+.hero-heading {
+  background: linear-gradient(180deg, #e8f7ee 0%, #86d3af 48%, #00d285 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Hide scrollbar for clean touch-swipe tracks on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -153,44 +160,34 @@
   scrollbar-width: none;
 }
 
-/* Glass & Card Surfaces */
+/* Crisp Architectural Surfaces */
 .glass-surface {
-  background: rgba(250, 249, 246, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(250, 249, 246, 0.96);
   border: 1px solid var(--border);
 }
 
 .glass-teal {
-  background: rgba(6, 33, 26, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #06211a;
   border: 1px solid var(--border-on-dark);
   color: var(--text-on-dark);
 }
 
 .glass-mint {
-  background: rgba(232, 247, 238, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #e8f7ee;
   border: 1px solid rgba(14, 61, 48, 0.16);
   color: #0a241d;
 }
 
 .glass-lime {
-  background: rgba(232, 247, 238, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #e8f7ee;
   border: 1px solid rgba(14, 61, 48, 0.16);
   color: #0a241d;
 }
 
 .glass-emerald {
-  background: rgba(4, 21, 16, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 210, 133, 0.25);
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+  background: #041510;
+  border: 1px solid rgba(0, 210, 133, 0.22);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.35);
 }
 
 /* Marquee Animations */
@@ -213,6 +210,77 @@
   animation-play-state: paused;
 }
 
+/* Hero Website Showcase Carousel (Left-to-Right Seamless Loop) */
+@keyframes hero-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.hero-showcase-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.hero-showcase-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hero-marquee-ltr 32s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .hero-showcase-track {
+    animation-duration: 44s;
+  }
+}
+
+.hero-showcase-viewport:hover .hero-showcase-track {
+  animation-play-state: paused;
+}
+
+/* Orbital Tech Stack Rotation (Hardware Accelerated for Mobile Stability) */
+@keyframes orbit-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit-outer {
+  will-change: transform;
+  animation: orbit-spin-cw 28s linear infinite;
+}
+
+.animate-orbit-outer-counter {
+  will-change: transform;
+  animation: orbit-spin-ccw 28s linear infinite;
+}
+
+.animate-orbit-inner {
+  will-change: transform;
+  animation: orbit-spin-ccw 20s linear infinite;
+}
+
+.animate-orbit-inner-counter {
+  will-change: transform;
+  animation: orbit-spin-cw 20s linear infinite;
+}
+
 /* Magnetic Button Utility */
 .magnetic-wrap {
   display: inline-block;
@@ -220,26 +288,25 @@
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Grain texture overlay */
+/* Subtle architectural surface backdrop (no noisy dot grid) */
 .grain-overlay {
-  background-image: radial-gradient(rgba(0, 210, 133, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: none;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 5px;
+/* Hide visible scrollbars while preserving smooth scrolling */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-::-webkit-scrollbar-track {
-  background: #FAF9F6;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(35, 83, 71, 0.28);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(35, 83, 71, 0.48);
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Ensure pure white background classes map to warm off-white #FAF9F6 */
@@ -259,5 +326,15 @@
   }
   .animate-marquee {
     animation: none;
+  }
+  .hero-showcase-viewport {
+    overflow-x: auto;
+  }
+  .hero-showcase-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-showcase-clone {
+    display: none;
   }
 }

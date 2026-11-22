@@ -98,7 +98,7 @@ export function Process() {
 const industries = [
   {
     icon: Store,
-    title: "Local Retail & Shops",
+    title: "Retail & Online Shops",
     desc: "Boutique stores and neighbourhood businesses that need a premium online face.",
   },
   {

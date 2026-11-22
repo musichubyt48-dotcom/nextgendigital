@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Send, CheckCircle2, MessageCircle, AlertCircle, Sparkles, ArrowRight } from "lucide-react";
+import { Send, CheckCircle2, MessageCircle, AlertCircle, ArrowRight } from "lucide-react";
 import { submitProjectForm } from "@/lib/leadService";
 
 export interface EnquiryPayload {
@@ -29,24 +29,29 @@ const businessTypes = [
   "Professional Services & Consultancy",
   "E-commerce & Retail Brand",
   "Technology & Startup",
-  "Other Local / Growing Enterprise",
+  "Other / Growing Enterprise",
 ];
 
 const projectTypes = [
-  "Business Corporate Website",
-  "High-Impact Landing Page",
-  "Reservation & Booking Engine",
-  "High-Speed E-commerce Storefront",
-  "Custom Web System / Portal",
-  "Website Maintenance & Technical Care",
+  "Professional Business Website",
+  "Landing Page",
+  "E-commerce Website",
+  "Online Booking & Enquiry System",
+  "Google Business Profile & Review QR",
+  "Custom Business Systems / CRM",
 ];
 
 const budgetRanges = [
-  "Starter Package (₹4,999+)",
-  "Growth Package (₹14,999+)",
-  "Premium Package (₹24,999+)",
-  "Custom Quotation / Enterprise",
+  "Starter Website Plan (₹4,999)",
+  "Online Presence Package (₹5,999)",
+  "Business Growth Plan (₹7,999)",
+  "Advanced Growth Plan (₹11,999+)",
+  "Individual Service (₹499–₹9,999+)",
+  "Custom Business Systems (Custom Quote)",
 ];
+
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+const PHONE_REGEX = /^[+0-9\s\-()]{8,25}$/;
 
 export function EnquiryForm({ initialProjectType, initialBudget, onSubmitted }: EnquiryFormProps) {
   const [formData, setFormData] = useState({
@@ -58,6 +63,7 @@ export function EnquiryForm({ initialProjectType, initialBudget, onSubmitted }: 
     projectType: initialProjectType || projectTypes[0],
     budget: initialBudget || budgetRanges[1],
     requirements: "",
+    website_hp: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -75,20 +81,25 @@ export function EnquiryForm({ initialProjectType, initialBudget, onSubmitted }: 
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
+    const name = formData.name.trim();
+    const businessName = formData.businessName.trim();
+    const phone = formData.phone.trim();
+    const email = formData.email.trim();
+    const requirements = formData.requirements.trim();
 
-    if (!formData.name.trim()) {
-      newErrors.name = "Please enter your name.";
+    if (!name || name.length < 2) {
+      newErrors.name = "Please enter your full name (minimum 2 characters).";
     }
-    if (!formData.businessName.trim()) {
-      newErrors.businessName = "Please specify your business name.";
+    if (!businessName || businessName.length < 2) {
+      newErrors.businessName = "Please specify your business or brand name.";
     }
-    if (!formData.phone.trim() || formData.phone.trim().length < 8) {
-      newErrors.phone = "Please enter a valid phone or WhatsApp number.";
+    if (!phone || !PHONE_REGEX.test(phone)) {
+      newErrors.phone = "Please enter a valid phone or WhatsApp number (8-25 characters).";
     }
-    if (!formData.email.trim() || !formData.email.includes("@")) {
-      newErrors.email = "Please provide a valid email address.";
+    if (!email || !EMAIL_REGEX.test(email)) {
+      newErrors.email = "Please provide a valid, well-formed email address.";
     }
-    if (!formData.requirements.trim() || formData.requirements.trim().length < 10) {
+    if (!requirements || requirements.length < 10) {
       newErrors.requirements =
         "Please provide brief details (10+ characters) about your requirements.";
     }
@@ -119,6 +130,7 @@ export function EnquiryForm({ initialProjectType, initialBudget, onSubmitted }: 
         timeline: "Standard (2–4 Weeks)",
         extraFeatures: [],
         projectDetails: formData.requirements,
+        website_hp: formData.website_hp,
       });
     } catch (err) {
       console.warn("[EnquiryForm] Background sync notice:", err);
@@ -152,14 +164,26 @@ Sent via ZIVDEV Inquiry Portal`;
   return (
     <div
       id="enquiry-form"
-      className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-[#00D285]/20 relative shadow-2xl"
+      className="bg-white rounded-2xl p-5 sm:p-10 border border-[#00D285]/20 relative shadow-sm"
     >
       {!submittedData ? (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+          {/* Anti-spam Honeypot (hidden from human visitors) */}
+          <div className="hidden" aria-hidden="true" style={{ display: "none" }}>
+            <input
+              type="text"
+              name="website_hp"
+              tabIndex={-1}
+              autoComplete="off"
+              value={formData.website_hp || ""}
+              onChange={(e) => setFormData({ ...formData, website_hp: e.target.value })}
+            />
+          </div>
+
           <div className="border-b border-[#00D285]/15 pb-4 sm:pb-5 mb-4 sm:mb-6">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#00D285]" />
-              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#00D285] font-bold">
+            <div className="flex items-center gap-2.5">
+              <span className="h-px w-5 bg-[#0E744D]/60" />
+              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#0E744D] font-bold">
                 Project Intake
               </span>
             </div>
@@ -373,7 +397,7 @@ Sent via ZIVDEV Inquiry Portal`;
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-4 rounded-full bg-[#00D285] hover:bg-[#00e599] text-[#041510] text-xs font-mono font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(0,210,133,0.3)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-4 rounded-lg bg-[#00D285] hover:bg-[#00e599] text-[#041510] text-xs font-mono font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {submitting ? (
               <span>Preparing Consultation Brief...</span>
@@ -387,8 +411,8 @@ Sent via ZIVDEV Inquiry Portal`;
         </form>
       ) : (
         <div className="text-center py-8 space-y-6 animate-in fade-in duration-500">
-          <div className="h-16 w-16 rounded-full bg-[#00D285]/20 flex items-center justify-center text-[#00D285] mx-auto border border-[#00D285]/30">
-            <CheckCircle2 size={32} />
+          <div className="h-14 w-14 rounded-xl bg-[#00D285]/15 flex items-center justify-center text-[#0E744D] mx-auto border border-[#00D285]/30">
+            <CheckCircle2 size={28} />
           </div>
 
           <div className="space-y-2">
@@ -401,8 +425,8 @@ Sent via ZIVDEV Inquiry Portal`;
           </div>
 
           {/* Forward via WhatsApp for instant review */}
-          <div className="p-6 rounded-2xl bg-[#F8FAF9] border border-[#00D285]/30 max-w-md mx-auto space-y-4 text-left">
-            <div className="text-xs font-mono uppercase tracking-wider text-[#00D285] font-bold flex items-center gap-2">
+          <div className="p-6 rounded-xl bg-[#F8FAF9] border border-[#00D285]/30 max-w-md mx-auto space-y-4 text-left">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#0E744D] font-bold flex items-center gap-2">
               <MessageCircle size={14} />
               <span>Instant WhatsApp Handoff</span>
             </div>
@@ -414,7 +438,7 @@ Sent via ZIVDEV Inquiry Portal`;
               href={generateWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#00D285] hover:bg-[#00e599] text-[#041510] text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(0,210,133,0.3)]"
+              className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-[#00D285] hover:bg-[#00e599] text-[#041510] text-xs font-mono font-bold uppercase tracking-wider transition-colors"
             >
               <MessageCircle size={15} />
               <span>Forward Brief via WhatsApp</span>
@@ -435,9 +459,10 @@ Sent via ZIVDEV Inquiry Portal`;
                   projectType: projectTypes[0],
                   budget: budgetRanges[1],
                   requirements: "",
+                  website_hp: "",
                 });
               }}
-              className="text-xs font-mono uppercase tracking-wider text-[#0A241D]/60 hover:text-[#00D285] transition-colors cursor-pointer"
+              className="text-xs font-mono uppercase tracking-wider text-[#0A241D]/60 hover:text-[#0E744D] transition-colors cursor-pointer"
             >
               Submit another project brief
             </button>

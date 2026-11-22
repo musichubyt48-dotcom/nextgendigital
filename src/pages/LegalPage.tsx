@@ -101,16 +101,19 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
         <button
           type="button"
           onClick={() => onNavigate("/")}
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#00D285] hover:text-[#00B873] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#0E744D] hover:text-[#041510] transition-colors cursor-pointer"
         >
           <ArrowLeft size={13} />
           <span>Return Home</span>
         </button>
 
         <div className="space-y-2.5 sm:space-y-4 pb-6 sm:pb-8 border-b border-[#00D285]/15">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#00D285]/10 border border-[#00D285]/25 px-3 sm:px-3.5 py-1 text-[10px] sm:text-[0.6875rem] font-mono uppercase tracking-wider text-[#00D285] font-semibold">
-            <Icon size={12} className="text-[#00D285]" />
-            <span>{content.tag}</span>
+          <div className="inline-flex items-center gap-2.5">
+            <span className="h-px w-5 bg-[#0E744D]/60" />
+            <Icon size={12} className="text-[#0E744D]" />
+            <span className="text-[10px] sm:text-[0.6875rem] font-mono uppercase tracking-[0.18em] text-[#0E744D] font-semibold">
+              {content.tag}
+            </span>
           </div>
 
           <h1 className="font-display font-bold text-2xl sm:text-4xl md:text-5xl text-[#041510] uppercase tracking-tight leading-tight">
@@ -123,7 +126,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
           {content.sections.map((sec, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-9 border border-[#00D285]/20 shadow-xs space-y-2 sm:space-y-3"
+              className="bg-white rounded-2xl p-5 sm:p-9 border border-[#00D285]/20 shadow-xs space-y-2 sm:space-y-3"
             >
               <h2 className="font-display font-bold text-lg sm:text-2xl text-[#041510]">
                 {sec.heading}
@@ -139,7 +142,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
           Questions regarding these terms? Contact us at{" "}
           <a
             href="mailto:zivdevofficial@gmail.com"
-            className="text-[#00D285] font-bold underline hover:text-[#041510]"
+            className="text-[#0E744D] font-bold underline hover:text-[#041510]"
           >
             zivdevofficial@gmail.com
           </a>

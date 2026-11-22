@@ -7,14 +7,12 @@ import { HowWeWorkSection } from "@/components/studio/HowWeWorkSection";
 import { PricingSection } from "@/components/studio/PricingSection";
 import { FaqSection } from "@/components/studio/FaqSection";
 import { FinalCtaSection } from "@/components/studio/FinalCtaSection";
-import { ProjectItem } from "@/data/projectsData";
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
-  onOpenCaseStudy: (project: ProjectItem) => void;
 }
 
-export function HomePage({ onNavigate, onOpenCaseStudy }: HomePageProps) {
+export function HomePage({ onNavigate }: HomePageProps) {
   const handleStartProject = () => {
     onNavigate("/start-a-project");
   };
@@ -35,7 +33,7 @@ export function HomePage({ onNavigate, onOpenCaseStudy }: HomePageProps) {
     onNavigate("/pricing");
   };
 
-  const handleSelectPlan = (planName: string, budgetRange: string) => {
+  const handleSelectPlan = (planName: string, _budgetRange: string) => {
     // Navigate to start-a-project with preselected bundle
     onNavigate(`/start-a-project?bundle=${encodeURIComponent(planName)}`);
   };
@@ -59,8 +57,8 @@ export function HomePage({ onNavigate, onOpenCaseStudy }: HomePageProps) {
         }
       />
 
-      {/* 4. Selected Work (Sticky Project Stacking) */}
-      <SelectedWorkSection onOpenCaseStudy={onOpenCaseStudy} onViewAllWork={handleExploreWork} />
+      {/* 4. Selected Work */}
+      <SelectedWorkSection onViewAllWork={handleExploreWork} />
 
       {/* 5. How We Work */}
       <HowWeWorkSection />

@@ -76,12 +76,27 @@ function cleanSupabaseUrl(url: string): string {
 
 const supabase = createClient(cleanSupabaseUrl(SUPABASE_URL), SUPABASE_KEY);
 
+export function isPlainString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+function stripControlChars(input: string): string {
+  let out = "";
+  for (let i = 0; i < input.length; i += 1) {
+    const code = input.charCodeAt(i);
+    if ((code >= 32 && code !== 127) || code === 9 || code === 10 || code === 13) {
+      out += input[i];
+    }
+  }
+  return out;
+}
+
 /**
- * Neutralizes characters that could be executed as formulas
+ * Neutralizes control characters and spreadsheet formula prefixes
  */
 export function sanitizeSheetValue(value: unknown): string {
-  if (value === null || value === undefined) return "";
-  const str = String(value).trim();
+  if (typeof value !== "string") return "";
+  const str = stripControlChars(value).trim();
   if (/^[=+\-@\t\r]/.test(str)) {
     return `'${str}`;
   }
@@ -104,35 +119,105 @@ export function recordSubmissionBackup(
     const line = JSON.stringify({ ...data, savedAt: new Date().toISOString() }) + "\n";
     fs.appendFileSync(backupFile, line, "utf8");
   } catch (err) {
-    console.warn("[Backup] Could not write local submission backup:", err);
+    console.warn(
+      "[Backup] Could not write local submission backup:",
+      err instanceof Error ? err.name : "Unknown",
+    );
   }
 }
+
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+const PHONE_REGEX = /^[+0-9\s\-()]{8,25}$/;
 
 /**
  * Handle "Send Us a Message" Contact Form Submission
  */
-export async function handleContactSubmission(body: ContactFormPayload): Promise<BackendResult> {
-  const name = sanitizeSheetValue(body.name);
-  const businessName = sanitizeSheetValue(body.businessName);
-  const email = sanitizeSheetValue(body.email);
-  const phone = sanitizeSheetValue(body.phone);
-  const projectType = sanitizeSheetValue(body.projectType || "Business Website");
-  const investmentPreference = sanitizeSheetValue(
-    body.investmentPreference || body.budget || "Growth (₹14,999 - ₹24,999)",
-  );
-  const projectDetails = sanitizeSheetValue(body.projectBrief || body.message);
+export async function handleContactSubmission(rawBody: unknown): Promise<BackendResult> {
+  if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
+    return {
+      success: false,
+      status: 400,
+      message: "Invalid request payload.",
+    };
+  }
 
-  if (!name) {
-    return { success: false, status: 400, message: "Your Name is required." };
+  const body = rawBody as Record<string, unknown>;
+
+  // Anti-spam honeypot
+  if (
+    (isPlainString(body.website_hp) && body.website_hp.trim()) ||
+    (isPlainString(body.hp_token) && body.hp_token.trim())
+  ) {
+    return {
+      success: true,
+      status: 200,
+      message: "Thank you! Your message has been received.",
+    };
   }
-  if (!businessName) {
-    return { success: false, status: 400, message: "Business / Brand Name is required." };
+
+  if (
+    !isPlainString(body.name) ||
+    !isPlainString(body.businessName) ||
+    !isPlainString(body.email) ||
+    !isPlainString(body.phone)
+  ) {
+    return {
+      success: false,
+      status: 400,
+      message: "Required contact fields must be valid text values.",
+    };
   }
-  if (!email || !email.includes("@")) {
-    return { success: false, status: 400, message: "A valid Email Address is required." };
+
+  const name = sanitizeSheetValue(body.name).slice(0, 100);
+  const businessName = sanitizeSheetValue(body.businessName).slice(0, 100);
+  const email = sanitizeSheetValue(body.email).slice(0, 254).toLowerCase();
+  const phone = sanitizeSheetValue(body.phone).slice(0, 25);
+  const projectType = isPlainString(body.projectType)
+    ? sanitizeSheetValue(body.projectType).slice(0, 100) || "Business Website"
+    : "Business Website";
+  const rawInvestment = body.investmentPreference ?? body.budget;
+  const investmentPreference = isPlainString(rawInvestment)
+    ? sanitizeSheetValue(rawInvestment).slice(0, 100) || "Growth (₹14,999 - ₹24,999)"
+    : "Growth (₹14,999 - ₹24,999)";
+  const rawDetails = body.projectBrief ?? body.projectDetails ?? body.message;
+  const projectDetails = isPlainString(rawDetails)
+    ? sanitizeSheetValue(rawDetails).slice(0, 3000)
+    : "";
+
+  if (!name || name.length < 2) {
+    return {
+      success: false,
+      status: 400,
+      message: "A valid Name (minimum 2 characters) is required.",
+    };
   }
-  if (!phone || phone.length < 8) {
-    return { success: false, status: 400, message: "A valid Phone / WhatsApp number is required." };
+  if (!businessName || businessName.length < 2) {
+    return { success: false, status: 400, message: "A valid Business or Brand Name is required." };
+  }
+  if (!email || !EMAIL_REGEX.test(email)) {
+    return {
+      success: false,
+      status: 400,
+      message: "A valid, well-formed Email Address is required.",
+    };
+  }
+  if (!phone || !PHONE_REGEX.test(phone)) {
+    return {
+      success: false,
+      status: 400,
+      message: "A valid Phone or WhatsApp number (8-25 characters) is required.",
+    };
+  }
+  if (
+    rawDetails !== undefined &&
+    rawDetails !== null &&
+    (!isPlainString(rawDetails) || projectDetails.length < 10)
+  ) {
+    return {
+      success: false,
+      status: 400,
+      message: "Please provide brief project details (minimum 10 characters).",
+    };
   }
 
   // Backup to disk
@@ -155,12 +240,12 @@ export async function handleContactSubmission(body: ContactFormPayload): Promise
       phone,
       project_type: projectType,
       investment_preference: investmentPreference,
-      project_details: projectDetails,
+      project_details: projectDetails || null,
       status: "new",
     });
 
     if (error) {
-      console.warn("[Supabase Backend] Direct contact_messages insert notice:", error.message);
+      console.warn("[Supabase Backend] Direct contact_messages insert notice:", error.code);
       // The submission is already safely persisted to disk backup
       return {
         success: true,
@@ -180,7 +265,7 @@ export async function handleContactSubmission(body: ContactFormPayload): Promise
         phone,
         project_type: projectType,
         investment_preference: investmentPreference,
-        project_details: projectDetails,
+        project_details: projectDetails || null,
         status: "new",
       });
     } catch {
@@ -194,12 +279,14 @@ export async function handleContactSubmission(body: ContactFormPayload): Promise
         "Thank you! Your message has been received successfully. We will get back to you shortly.",
     };
   } catch (err: unknown) {
-    const errorObj = err as Error;
-    console.error("[Supabase Backend] Exception in contact submission:", errorObj);
+    console.error(
+      "[Supabase Backend] Exception in contact submission:",
+      err instanceof Error ? err.name : "Unknown",
+    );
     return {
       success: false,
       status: 500,
-      message: errorObj.message || "An unexpected error occurred while saving your submission.",
+      message: "An unexpected error occurred while saving your submission.",
     };
   }
 }
@@ -207,36 +294,97 @@ export async function handleContactSubmission(body: ContactFormPayload): Promise
 /**
  * Handle "Start a Project" Questionnaire Submission
  */
-export async function handleProjectSubmission(body: ProjectFormPayload): Promise<BackendResult> {
-  const name = sanitizeSheetValue(body.name);
-  const businessName = sanitizeSheetValue(body.businessName);
-  const email = sanitizeSheetValue(body.email);
-  const phone = sanitizeSheetValue(body.phone || body.contact);
-  const projectType = sanitizeSheetValue(body.projectType || "Business Website");
-  const budgetRange = sanitizeSheetValue(body.budgetRange || "Growth (₹14,999 - ₹24,999)");
-  const timeline = sanitizeSheetValue(body.timeline || "Standard (2–4 Weeks)");
+export async function handleProjectSubmission(rawBody: unknown): Promise<BackendResult> {
+  if (!rawBody || typeof rawBody !== "object" || Array.isArray(rawBody)) {
+    return {
+      success: false,
+      status: 400,
+      message: "Invalid request payload.",
+    };
+  }
+
+  const body = rawBody as Record<string, unknown>;
+
+  // Anti-spam honeypot
+  if (
+    (isPlainString(body.website_hp) && body.website_hp.trim()) ||
+    (isPlainString(body.hp_token) && body.hp_token.trim())
+  ) {
+    return {
+      success: true,
+      status: 200,
+      message: "Thank you! Your project brief has been received.",
+    };
+  }
+
+  const rawPhone = body.phone ?? body.contact;
+  if (
+    !isPlainString(body.name) ||
+    !isPlainString(body.businessName) ||
+    !isPlainString(body.email) ||
+    !isPlainString(rawPhone)
+  ) {
+    return {
+      success: false,
+      status: 400,
+      message: "Required project fields must be valid text values.",
+    };
+  }
+
+  const name = sanitizeSheetValue(body.name).slice(0, 100);
+  const businessName = sanitizeSheetValue(body.businessName).slice(0, 100);
+  const email = sanitizeSheetValue(body.email).slice(0, 254).toLowerCase();
+  const phone = sanitizeSheetValue(rawPhone).slice(0, 25);
+  const projectType = isPlainString(body.projectType)
+    ? sanitizeSheetValue(body.projectType).slice(0, 100) || "Business Website"
+    : "Business Website";
+  const budgetRange = isPlainString(body.budgetRange)
+    ? sanitizeSheetValue(body.budgetRange).slice(0, 100) || "Growth (₹14,999 - ₹24,999)"
+    : "Growth (₹14,999 - ₹24,999)";
+  const timeline = isPlainString(body.timeline)
+    ? sanitizeSheetValue(body.timeline).slice(0, 100) || "Standard (2–4 Weeks)"
+    : "Standard (2–4 Weeks)";
 
   let businessIntegrations: string | null = null;
-  const rawFeatures = body.businessIntegrations || body.extraFeatures;
+  const rawFeatures = body.businessIntegrations ?? body.extraFeatures;
   if (Array.isArray(rawFeatures)) {
-    businessIntegrations = rawFeatures.map(sanitizeSheetValue).filter(Boolean).join(", ");
-  } else if (rawFeatures) {
-    businessIntegrations = sanitizeSheetValue(rawFeatures);
+    businessIntegrations = rawFeatures
+      .slice(0, 20)
+      .filter(isPlainString)
+      .map((f) => sanitizeSheetValue(f).slice(0, 80))
+      .filter(Boolean)
+      .join(", ");
+  } else if (isPlainString(rawFeatures)) {
+    businessIntegrations = sanitizeSheetValue(rawFeatures).slice(0, 500);
   }
 
-  const projectDetails = sanitizeSheetValue(body.projectDetails);
+  const projectDetails = isPlainString(body.projectDetails)
+    ? sanitizeSheetValue(body.projectDetails).slice(0, 4000)
+    : "";
 
-  if (!name) {
-    return { success: false, status: 400, message: "Your Name is required." };
+  if (!name || name.length < 2) {
+    return {
+      success: false,
+      status: 400,
+      message: "A valid Name (minimum 2 characters) is required.",
+    };
   }
-  if (!businessName) {
-    return { success: false, status: 400, message: "Business / Brand Name is required." };
+  if (!businessName || businessName.length < 2) {
+    return { success: false, status: 400, message: "A valid Business or Brand Name is required." };
   }
-  if (!email || !email.includes("@")) {
-    return { success: false, status: 400, message: "A valid Email Address is required." };
+  if (!email || !EMAIL_REGEX.test(email)) {
+    return {
+      success: false,
+      status: 400,
+      message: "A valid, well-formed Email Address is required.",
+    };
   }
-  if (!phone || phone.length < 8) {
-    return { success: false, status: 400, message: "A valid Phone / WhatsApp number is required." };
+  if (!phone || !PHONE_REGEX.test(phone)) {
+    return {
+      success: false,
+      status: 400,
+      message: "A valid Phone or WhatsApp number (8-25 characters) is required.",
+    };
   }
 
   // Backup to disk
@@ -262,13 +410,13 @@ export async function handleProjectSubmission(body: ProjectFormPayload): Promise
       project_type: projectType,
       budget_range: budgetRange,
       timeline: timeline,
-      business_integrations: businessIntegrations,
-      project_details: projectDetails,
+      business_integrations: businessIntegrations || null,
+      project_details: projectDetails || null,
       status: "new",
     });
 
     if (error) {
-      console.warn("[Supabase Backend] Direct project_inquiries insert notice:", error.message);
+      console.warn("[Supabase Backend] Direct project_inquiries insert notice:", error.code);
       // The submission is already safely persisted to disk backup
       return {
         success: true,
@@ -289,8 +437,8 @@ export async function handleProjectSubmission(body: ProjectFormPayload): Promise
         project_type: projectType,
         budget_range: budgetRange,
         timeline: timeline,
-        business_integrations: businessIntegrations,
-        project_details: projectDetails,
+        business_integrations: businessIntegrations || null,
+        project_details: projectDetails || null,
         status: "new",
       });
     } catch {
@@ -304,12 +452,14 @@ export async function handleProjectSubmission(body: ProjectFormPayload): Promise
         "Thank you! Your project brief has been submitted successfully. We will prepare your scope and reach out soon.",
     };
   } catch (err: unknown) {
-    const errorObj = err as Error;
-    console.error("[Supabase Backend] Exception in project submission:", errorObj);
+    console.error(
+      "[Supabase Backend] Exception in project submission:",
+      err instanceof Error ? err.name : "Unknown",
+    );
     return {
       success: false,
       status: 500,
-      message: errorObj.message || "An unexpected error occurred while saving your project brief.",
+      message: "An unexpected error occurred while saving your project brief.",
     };
   }
 }

@@ -2,267 +2,368 @@ import { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Globe,
+  CheckCircle2,
   Target,
-  CalendarCheck,
+  Globe,
   ShoppingBag,
+  Layers,
+  MapPin,
   Cpu,
-  Wrench,
+  TrendingUp,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { coreServiceCategories, coreServicesList } from "@/lib/studioCatalog";
 
 interface WhatWeDoSectionProps {
   onExploreServices: () => void;
   onSelectService?: (serviceId: string) => void;
 }
 
+const serviceIconMap: Record<string, typeof Globe> = {
+  "landing-pages": Target,
+  "business-websites": Globe,
+  "ecommerce-websites": ShoppingBag,
+  "premium-websites": Layers,
+  "google-business-profile": MapPin,
+  "custom-software-systems": Cpu,
+};
+
+const categoryIconMap: Record<string, typeof Globe> = {
+  "website-development": Globe,
+  "business-systems-automation": Cpu,
+  "digital-presence-growth": TrendingUp,
+};
+
 export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDoSectionProps) {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const services = [
-    {
-      id: "business-websites",
-      num: "01",
-      title: "Business Websites",
-      desc: "Comprehensive multi-page digital platforms engineered for brand authority, local search indexing, and customer trust.",
-      tags: ["Multi-Page", "On-Page SEO", "Fast Hosting"],
-      icon: Globe,
-    },
-    {
-      id: "landing-pages",
-      num: "02",
-      title: "Landing Pages",
-      desc: "Hyper-focused single-page conversion funnels engineered for paid ad campaigns, product drops, and high-volume enquiries.",
-      tags: ["Sub-1.2s Load", "A/B Ready", "Direct WhatsApp"],
-      icon: Target,
-    },
-    {
-      id: "booking-websites",
-      num: "03",
-      title: "Booking Websites",
-      desc: "Custom scheduling and reservation platforms tailored for resorts, clinics, salons, coaches, and appointment businesses.",
-      tags: ["Live Calendar", "Zero Fees", "WhatsApp Triggers"],
-      icon: CalendarCheck,
-    },
-    {
-      id: "ecommerce",
-      num: "04",
-      title: "E-commerce",
-      desc: "Frictionless storefronts with secure payment gateway integration, inventory synchronization, and streamlined checkout.",
-      tags: ["UPI / Razorpay", "Fast Catalog", "Mobile Checkout"],
-      icon: ShoppingBag,
-    },
-    {
-      id: "custom-web-systems",
-      num: "05",
-      title: "Custom Web Systems",
-      desc: "Bespoke internal calculators, client portals, quoting engines, and automated lead capture workflows.",
-      tags: ["Custom Logic", "Cloud Database", "API Connectors"],
-      icon: Cpu,
-    },
-    {
-      id: "website-maintenance",
-      num: "06",
-      title: "Website Maintenance",
-      desc: "Proactive security patching, Core Web Vitals monitoring, routine content updates, and zero-downtime management.",
-      tags: ["Daily Backups", "Speed Audits", "Priority Support"],
-      icon: Wrench,
-    },
-  ];
+  const filteredServices =
+    activeCategory === "all"
+      ? coreServicesList
+      : coreServicesList.filter((item) => item.categoryId === activeCategory);
 
-  const handleCardClick = (serviceId: string) => {
+  const handleNavigateTarget = (target: string) => {
     if (onSelectService) {
-      onSelectService(serviceId);
+      onSelectService(target);
     } else {
       onExploreServices();
     }
   };
 
-  // Coordinated header variants
-  const headerContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const headerItemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
   return (
     <section
       id="services"
-      className="py-14 sm:py-20 md:py-32 bg-[#041612] text-white border-t border-[#00D285]/20 relative overflow-hidden"
+      className="py-14 sm:py-20 md:py-28 bg-[#041612] text-white border-t border-[#00D285]/15 relative overflow-hidden"
     >
-      {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/4 w-[36rem] h-[36rem] bg-[#00D285]/5 rounded-full blur-[140px] pointer-events-none -z-10" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header with Coordinated Staggered Reveal */}
+        {/* Section Header with Animated Reveal & Accent Rule */}
         <motion.div
-          variants={headerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-[#00D285]/15"
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] as const }}
+          className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-10 border-b border-[#00D285]/15"
         >
-          <div className="space-y-2 sm:space-y-4">
-            {/* 1. Small label reveals first */}
-            <motion.div variants={headerItemVariants} className="inline-block">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#00D285]/10 px-2.5 sm:px-3.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#00D285] border border-[#00D285]/30">
-                <span>03 / What We Do</span>
-              </div>
-            </motion.div>
+          <div className="space-y-2 sm:space-y-3.5">
+            <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-[#00D285] font-semibold">
+              <motion.span
+                initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
+                className="h-px w-6 bg-[#00D285] origin-left"
+              />
+              <span>03 / Our Core Services</span>
+            </div>
 
-            {/* 2. Main heading reveals with smooth upward movement */}
-            <motion.h2
-              variants={headerItemVariants}
-              className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-white tracking-tight leading-tight"
-            >
-              What We{" "}
+            <h2 className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-white tracking-tight leading-tight">
+              Website Development,{" "}
               <span className="text-[#00D285] underline decoration-[#00D285] decoration-4 underline-offset-8">
-                Build.
+                Systems &amp; Growth.
               </span>
-            </motion.h2>
+            </h2>
 
-            {/* 3. Supporting description follows slightly after */}
-            <motion.p
-              variants={headerItemVariants}
-              className="text-xs sm:text-base font-sans text-[#A4CBB7] max-w-xl"
-            >
-              Six core digital disciplines engineered for measurable commercial outcomes, not vanity
-              metrics. Click any card to explore full specifications.
-            </motion.p>
+            <p className="text-xs sm:text-base font-sans text-[#A4CBB7] max-w-2xl leading-relaxed">
+              From landing pages, business websites, and e-commerce storefronts to business
+              automation systems and Google Business Profile optimization.
+            </p>
           </div>
 
-          <motion.div variants={headerItemVariants}>
-            <button
-              type="button"
-              onClick={onExploreServices}
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-mono font-bold uppercase tracking-wider text-[#00D285] hover:text-white group self-start md:self-end cursor-pointer transition-colors"
-            >
-              <span>EXPLORE ALL SERVICES</span>
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-          </motion.div>
+          <motion.button
+            type="button"
+            onClick={onExploreServices}
+            whileHover={shouldReduceMotion ? undefined : { x: 3 }}
+            transition={{ type: "spring", stiffness: 360, damping: 24 }}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#00D285] hover:text-white group self-start md:self-end cursor-pointer transition-colors shrink-0"
+          >
+            <span>Explore Full Services</span>
+            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          </motion.button>
         </motion.div>
 
-        {/* Interactive Service Cards Grid with Stagger & Settling Motion */}
-        <div className="mt-6 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
-          {services.map((service, idx) => {
-            const IconComponent = service.icon;
-            const isHovered = hoveredIdx === idx;
+        {/* Animated Category Filter Tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] as const }}
+          className="mt-6 sm:mt-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+        >
+          <button
+            type="button"
+            onClick={() => setActiveCategory("all")}
+            className={`relative shrink-0 px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+              activeCategory === "all"
+                ? "text-[#041510]"
+                : "text-[#A4CBB7] hover:text-white bg-[#06211A] border border-[#00D285]/20"
+            }`}
+          >
+            {activeCategory === "all" && (
+              <motion.span
+                layoutId="homeCoreServiceTab"
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                className="absolute inset-0 rounded-lg bg-[#00D285]"
+              />
+            )}
+            <span className="relative z-10">All Core Services (06)</span>
+          </button>
 
+          {coreServiceCategories.map((cat) => {
+            const isSelected = activeCategory === cat.id;
             return (
-              <motion.div
-                key={service.id}
-                initial={{
-                  opacity: 0,
-                  y: shouldReduceMotion ? 0 : 28,
-                  scale: shouldReduceMotion ? 1 : 0.97,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  delay: idx * 0.08,
-                  duration: 0.58,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                onClick={() => handleCardClick(service.id)}
-                className="group relative cursor-pointer"
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                className={`relative shrink-0 px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  isSelected
+                    ? "text-[#041510]"
+                    : "text-[#A4CBB7] hover:text-white bg-[#06211A] border border-[#00D285]/20"
+                }`}
               >
-                {/* Outer Card with Glow and Subtle Hover Lift */}
-                <div
-                  className={`relative p-[1px] rounded-2xl sm:rounded-3xl transition-all duration-300 transform-gpu ${
+                {isSelected && (
+                  <motion.span
+                    layoutId="homeCoreServiceTab"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-[#00D285]"
+                  />
+                )}
+                <span className="relative z-10">{cat.title}</span>
+              </button>
+            );
+          })}
+        </motion.div>
+
+        {/* Animated Core Service Cards Grid with Original Images on Top */}
+        <motion.div
+          layout
+          className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredServices.map((service, idx) => {
+              const IconComponent = serviceIconMap[service.slug] || Globe;
+              const isHovered = hoveredSlug === service.slug;
+
+              return (
+                <motion.button
+                  key={service.slug}
+                  layout
+                  type="button"
+                  initial={{
+                    opacity: 0,
+                    y: shouldReduceMotion ? 0 : 28,
+                    scale: shouldReduceMotion ? 1 : 0.96,
+                  }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.94 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                  transition={{
+                    delay: idx * 0.07,
+                    duration: 0.45,
+                    ease: [0.16, 1, 0.3, 1] as const,
+                  }}
+                  onMouseEnter={() => setHoveredSlug(service.slug)}
+                  onMouseLeave={() => setHoveredSlug(null)}
+                  onClick={() => handleNavigateTarget(service.slug)}
+                  className={`group relative text-left w-full cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between transition-colors duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285] ${
                     isHovered
-                      ? "-translate-y-1 sm:-translate-y-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
-                      : "shadow-lg"
+                      ? "bg-[#082B22] border-[#00D285]/60 shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
+                      : "bg-[#06211A] border-[#00D285]/20"
                   }`}
                 >
-                  {/* Inner Card */}
-                  <div
-                    className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-[250px] sm:min-h-[330px] transition-all duration-300 border backdrop-blur-md ${
-                      isHovered
-                        ? "bg-[#093328]/90 border-[#00D285]/60 shadow-[0_0_24px_rgba(0,210,133,0.15)]"
-                        : "bg-[#06261E]/80 border-[#00D285]/20 hover:border-[#00D285]/40"
-                    }`}
-                  >
-                    {/* Top Row: Service Number & Icon */}
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-[#00D285] transition-colors">
-                        {service.num}
-                      </span>
-                      <div
-                        className={`h-11 w-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
-                          isHovered
-                            ? "bg-[#00D285] text-[#041510] scale-105 shadow-[0_0_16px_rgba(0,210,133,0.4)]"
-                            : "bg-[#0A3326] text-[#00D285] border border-[#00D285]/25"
-                        }`}
-                      >
-                        <IconComponent size={20} />
-                      </div>
+                  <div className="w-full">
+                    {/* Top Exact Uploaded Image Container (Uncropped) */}
+                    <div
+                      className="relative w-full aspect-[16/10] overflow-hidden border-b border-[#00D285]/18 flex items-center justify-center"
+                      style={{ backgroundColor: service.imageBg }}
+                    >
+                      <motion.img
+                        src={service.image}
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        animate={isHovered && !shouldReduceMotion ? { scale: 1.04 } : { scale: 1 }}
+                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
+                        className="w-full h-full object-contain"
+                      />
+
+                      {/* Animated Bottom Accent Reveal Bar */}
+                      <motion.div
+                        initial={false}
+                        animate={{ scaleX: isHovered ? 1 : 0 }}
+                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
+                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#00D285] origin-left"
+                      />
                     </div>
 
-                    {/* Middle: Title & Description */}
-                    <div className="my-4 space-y-2.5">
-                      <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight group-hover:text-[#00D285] transition-colors">
-                        {service.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#A4CBB7] font-sans leading-relaxed line-clamp-3">
-                        {service.desc}
-                      </p>
-                    </div>
+                    {/* Card Content */}
+                    <div className="p-5 sm:p-6 space-y-4">
+                      {/* Index, Pillar Tag & Icon */}
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-mono text-xs font-bold text-[#00D285] tabular-nums shrink-0">
+                            {service.num}
+                          </span>
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#A4CBB7]/85 border border-[#00D285]/20 bg-[#092C22] px-2 py-0.5 rounded truncate">
+                            {service.categoryLabel}
+                          </span>
+                        </div>
 
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#00D285]/15">
-                      {service.tags.map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[0.625rem] font-mono px-2 py-0.5 rounded-full bg-[#0A3326]/60 text-[#00D285] border border-[#00D285]/25"
+                        <motion.div
+                          animate={
+                            isHovered && !shouldReduceMotion
+                              ? { scale: 1.08, rotate: 4 }
+                              : { scale: 1, rotate: 0 }
+                          }
+                          transition={{ type: "spring", stiffness: 320, damping: 20 }}
+                          className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                            isHovered
+                              ? "bg-[#00D285] text-[#041510]"
+                              : "bg-[#092C22] text-[#00D285] border border-[#00D285]/20"
+                          }`}
                         >
-                          {tag}
+                          <IconComponent size={17} strokeWidth={1.85} />
+                        </motion.div>
+                      </div>
+
+                      {/* Title & Description */}
+                      <div className="space-y-2">
+                        <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight leading-snug group-hover:text-[#00D285] transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#A4CBB7] font-sans leading-relaxed">
+                          {service.description}
+                        </p>
+                      </div>
+
+                      {/* Included Elements */}
+                      <ul className="space-y-1.5 pt-3 border-t border-[#00D285]/15">
+                        {service.elements.map((element) => (
+                          <li
+                            key={element}
+                            className="flex items-start gap-2 text-xs font-sans text-[#E8F7EE]/85 leading-snug"
+                          >
+                            <CheckCircle2 size={13} className="text-[#00D285] shrink-0 mt-0.5" />
+                            <span>{element}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Card Footer */}
+                  <div className="w-full px-5 sm:px-6 pb-5 sm:pb-6 pt-3.5 border-t border-[#00D285]/15 flex items-center justify-between">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00D285] group-hover:underline">
+                      Explore Service
+                    </span>
+                    <div
+                      className={`h-8 w-8 rounded-lg flex items-center justify-center border transition-all duration-200 ${
+                        isHovered
+                          ? "bg-[#00D285] text-[#041510] border-[#00D285] translate-x-0.5 -translate-y-0.5"
+                          : "border-[#00D285]/25 text-[#00D285]"
+                      }`}
+                    >
+                      <ArrowUpRight size={15} />
+                    </div>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Animated Service Pillars Overview Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] as const }}
+          className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-[#00D285]/15"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00D285] font-semibold">
+              Service Pillars &amp; Capabilities
+            </span>
+            <span className="font-sans text-xs text-[#A4CBB7]">
+              Select any pillar to explore included deliverables on the Services tab
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {coreServiceCategories.map((cat, idx) => {
+              const CatIcon = categoryIconMap[cat.id] || Globe;
+              return (
+                <motion.button
+                  key={cat.id}
+                  type="button"
+                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  transition={{
+                    delay: idx * 0.08,
+                    duration: 0.4,
+                    ease: [0.16, 1, 0.3, 1] as const,
+                  }}
+                  onClick={() => handleNavigateTarget(cat.id)}
+                  className="group text-left rounded-xl bg-[#06211A] border border-[#00D285]/20 hover:border-[#00D285]/55 p-5 transition-colors duration-200 cursor-pointer flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <div className="h-8 w-8 rounded-lg bg-[#092C22] border border-[#00D285]/20 text-[#00D285] flex items-center justify-center group-hover:bg-[#00D285] group-hover:text-[#041510] transition-colors">
+                          <CatIcon size={16} />
+                        </div>
+                        <h3 className="font-display font-bold text-sm sm:text-base text-white group-hover:text-[#00D285] transition-colors">
+                          {cat.title}
+                        </h3>
+                      </div>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-[#00D285] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {cat.items.map((item) => (
+                        <span
+                          key={item}
+                          className="text-[11px] font-sans text-[#E8F7EE]/85 bg-[#092C22] border border-[#00D285]/15 px-2.5 py-1 rounded-md"
+                        >
+                          {item}
                         </span>
                       ))}
                     </div>
-
-                    {/* Action Arrow Footer with Refined Movement */}
-                    <div className="mt-5 pt-3 border-t border-[#00D285]/15 flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold tracking-wider text-[#00D285] group-hover:underline">
-                        VIEW SERVICE SPECS
-                      </span>
-                      <div
-                        className={`h-8 w-8 rounded-full flex items-center justify-center border transition-all duration-300 ${
-                          isHovered
-                            ? "bg-[#00D285] text-[#041510] border-[#00D285] rotate-45 scale-110 shadow-[0_0_12px_rgba(0,210,133,0.5)] translate-x-1"
-                            : "border-[#00D285]/30 text-[#00D285]"
-                        }`}
-                      >
-                        <ArrowUpRight size={15} />
-                      </div>
-                    </div>
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

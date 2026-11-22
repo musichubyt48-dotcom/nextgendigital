@@ -17,11 +17,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Col 1: Studio Brand & Positioning (5 cols) */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <img
-                src={logo}
-                alt="ZIVDEV"
-                className="h-9 w-9 object-contain rounded-xl shadow-[0_0_15px_rgba(0,210,133,0.35)]"
-              />
+              <img src={logo} alt="ZIVDEV" className="h-9 w-9 object-contain rounded-lg" />
               <span className="font-display font-bold text-xl uppercase tracking-tight text-[#FFFFFF]">
                 ZIVDEV
               </span>
@@ -31,7 +27,7 @@ export function Footer({ onNavigate }: FooterProps) {
               architecture, direct lead flows, and zero vendor lock-in.
             </p>
             <div className="pt-2 flex items-center gap-2 text-xs font-mono text-[#00D285]">
-              <span className="h-2 w-2 rounded-full bg-[#00D285] animate-pulse shadow-[0_0_6px_#00D285]" />
+              <span className="h-2 w-2 rounded-full bg-[#00D285]" />
               <span>Operating Worldwide · Studio HQ India</span>
             </div>
           </div>

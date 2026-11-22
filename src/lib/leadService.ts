@@ -9,6 +9,7 @@ export interface ContactFormData {
   projectType: string;
   budget: string;
   message: string;
+  website_hp?: string;
 }
 
 export interface ProjectFormData {
@@ -21,6 +22,7 @@ export interface ProjectFormData {
   timeline: string;
   extraFeatures: string[];
   projectDetails: string;
+  website_hp?: string;
 }
 
 export interface SubmissionResult {
@@ -29,12 +31,24 @@ export interface SubmissionResult {
   error?: string;
 }
 
+function stripControlChars(input: string): string {
+  let out = "";
+  for (let i = 0; i < input.length; i += 1) {
+    const code = input.charCodeAt(i);
+    if ((code >= 32 && code !== 127) || code === 9 || code === 10 || code === 13) {
+      out += input[i];
+    }
+  }
+  return out;
+}
+
 /**
  * Sanitizes input text before saving
  */
 export function sanitizeClientValue(value: unknown): string {
   if (value === null || value === undefined) return "";
-  return String(value).trim();
+
+  return stripControlChars(String(value)).trim();
 }
 
 /**
@@ -74,13 +88,22 @@ async function fallbackApiSubmit(
  * Submits "Send Us a Message" contact form directly to Supabase contact_messages table
  */
 export async function submitContactForm(data: ContactFormData): Promise<SubmissionResult> {
-  const name = sanitizeClientValue(data.name);
-  const businessName = sanitizeClientValue(data.businessName);
-  const email = sanitizeClientValue(data.email);
-  const phone = sanitizeClientValue(data.phone);
-  const projectType = sanitizeClientValue(data.projectType) || null;
-  const investmentPreference = sanitizeClientValue(data.budget) || null;
-  const projectDetails = sanitizeClientValue(data.message) || null;
+  // Anti-spam honeypot (bots fill this in, humans never see it)
+  if (data.website_hp) {
+    return {
+      success: true,
+      message:
+        "Your message has been received successfully! Our team will get back to you shortly.",
+    };
+  }
+
+  const name = sanitizeClientValue(data.name).slice(0, 100);
+  const businessName = sanitizeClientValue(data.businessName).slice(0, 100);
+  const email = sanitizeClientValue(data.email).slice(0, 254);
+  const phone = sanitizeClientValue(data.phone).slice(0, 25);
+  const projectType = sanitizeClientValue(data.projectType).slice(0, 100) || null;
+  const investmentPreference = sanitizeClientValue(data.budget).slice(0, 100) || null;
+  const projectDetails = sanitizeClientValue(data.message).slice(0, 3000) || null;
 
   if (!name || !businessName || !email || !phone) {
     return {
@@ -120,9 +143,7 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
 
       return {
         success: false,
-        message:
-          error.message || "Failed to submit message. Please try again or reach out on WhatsApp.",
-        error: error.code,
+        message: "Failed to submit message. Please try again or reach out on WhatsApp.",
       };
     }
 
@@ -164,13 +185,9 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
       return fallbackResult;
     }
 
-    const errorObj = err as Error;
     return {
       success: false,
-      message:
-        errorObj.message ||
-        "An unexpected error occurred. Please try again or contact us directly on WhatsApp.",
-      error: errorObj.name,
+      message: "An unexpected error occurred. Please try again or contact us directly on WhatsApp.",
     };
   }
 }
@@ -179,18 +196,27 @@ export async function submitContactForm(data: ContactFormData): Promise<Submissi
  * Submits "Start a Project" questionnaire directly to Supabase project_inquiries table
  */
 export async function submitProjectForm(data: ProjectFormData): Promise<SubmissionResult> {
-  const name = sanitizeClientValue(data.name);
-  const businessName = sanitizeClientValue(data.businessName);
-  const email = sanitizeClientValue(data.email);
-  const phone = sanitizeClientValue(data.contact);
-  const projectType = sanitizeClientValue(data.projectType) || null;
-  const budgetRange = sanitizeClientValue(data.budgetRange) || null;
-  const timeline = sanitizeClientValue(data.timeline) || null;
+  // Anti-spam honeypot (bots fill this in, humans never see it)
+  if (data.website_hp) {
+    return {
+      success: true,
+      message:
+        "Your project brief has been submitted successfully! We will prepare your proposal and reach out soon.",
+    };
+  }
+
+  const name = sanitizeClientValue(data.name).slice(0, 100);
+  const businessName = sanitizeClientValue(data.businessName).slice(0, 100);
+  const email = sanitizeClientValue(data.email).slice(0, 254);
+  const phone = sanitizeClientValue(data.contact).slice(0, 25);
+  const projectType = sanitizeClientValue(data.projectType).slice(0, 100) || null;
+  const budgetRange = sanitizeClientValue(data.budgetRange).slice(0, 100) || null;
+  const timeline = sanitizeClientValue(data.timeline).slice(0, 100) || null;
   const businessIntegrations =
     Array.isArray(data.extraFeatures) && data.extraFeatures.length > 0
-      ? data.extraFeatures.map(sanitizeClientValue).join(", ")
+      ? data.extraFeatures.map((f) => sanitizeClientValue(f).slice(0, 80)).join(", ")
       : null;
-  const projectDetails = sanitizeClientValue(data.projectDetails) || null;
+  const projectDetails = sanitizeClientValue(data.projectDetails).slice(0, 4000) || null;
 
   if (!name || !businessName || !email || !phone) {
     return {
@@ -234,10 +260,7 @@ export async function submitProjectForm(data: ProjectFormData): Promise<Submissi
 
       return {
         success: false,
-        message:
-          error.message ||
-          "Failed to submit project inquiry. Please try again or reach out on WhatsApp.",
-        error: error.code,
+        message: "Failed to submit project inquiry. Please try again or reach out on WhatsApp.",
       };
     }
 
@@ -283,13 +306,9 @@ export async function submitProjectForm(data: ProjectFormData): Promise<Submissi
       return fallbackResult;
     }
 
-    const errorObj = err as Error;
     return {
       success: false,
-      message:
-        errorObj.message ||
-        "An unexpected error occurred. Please try again or contact us directly on WhatsApp.",
-      error: errorObj.name,
+      message: "An unexpected error occurred. Please try again or contact us directly on WhatsApp.",
     };
   }
 }

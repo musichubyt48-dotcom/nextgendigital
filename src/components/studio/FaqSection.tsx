@@ -11,40 +11,32 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
 
   const faqs = [
     {
-      q: "How much does a website cost?",
-      a: "Our standard pricing starts at ₹4,999+ for a single-page conversion website, ₹14,999+ for a multi-page business platform (up to 5 pages), and ₹24,999+ for bespoke web systems, booking engines, or e-commerce storefronts. Advanced custom portals with custom databases or third-party APIs are quoted based on exact feature scope.",
+      q: "How much does a website package cost?",
+      a: "Our five website packages are: Professional Landing Page at ₹2,999 (1 focused single-page site), Starter Website Plan at ₹4,999 (up to 5 standard pages), Online Presence Package at ₹5,999 (our main launch package with Starter Website plus Google Business Profile setup/optimization, review link, and QR print), Business Growth Plan at ₹7,999 (up to 8–10 standard pages with enhanced WhatsApp integration and on-page SEO), and Advanced Growth Plan starting at ₹11,999+ (custom scope quoted separately).",
     },
     {
-      q: "How long does a website take?",
-      a: "Single-page starter websites are typically delivered within 4 to 7 business days. Standard multi-page corporate sites require 10 to 18 business days. Complex custom booking platforms and e-commerce stores take 3 to 5 weeks depending on asset readiness and milestone feedback speed.",
+      q: "Do you offer individual services without a full package?",
+      a: "Yes. Standalone services include Google Business Profile Setup (₹999), Google Business Profile Optimization (₹1,499), Google Review QR System (₹499), Professional Landing Page (₹2,999), Business Website (₹4,999), E-commerce Website (₹9,999+), and Custom Business Systems (Custom Quote).",
     },
     {
-      q: "Is hosting included?",
-      a: "We assist in setting up high-performance, cost-effective hosting tailored to your traffic (e.g. Vercel, Cloudflare, AWS, or your preferred server provider). We configure DNS, SSL certificates, and deployment pipelines directly under your account so you maintain full billing control.",
+      q: "Is domain and hosting included?",
+      a: "Yes. One year of domain and hosting is included in our stated website packages. Renewal after the included one-year period is charged separately.",
     },
     {
-      q: "Is the domain included?",
-      a: "Domain names are registered directly in your business's legal name through registrars like Cloudflare, GoDaddy, or Namecheap. We guide you through the purchase (usually ₹800–₹1,200/year) and handle the full technical DNS setup at zero extra charge.",
+      q: "What are your payment terms?",
+      a: "We follow a clear milestone policy: 50% advance payment to begin a project, and the remaining 50% prior to deployment and handover. Extra features outside the agreed scope are charged separately.",
     },
     {
-      q: "Do you provide maintenance?",
-      a: "Yes. Every engagement includes complimentary post-launch warranty support (14 to 60 days based on package). After that, we offer proactive monthly maintenance retainers covering security audits, content updates, uptime monitoring, and Core Web Vitals checks.",
+      q: "Is monthly maintenance included automatically?",
+      a: "No. Maintenance is not automatically included in website packages and is completely optional. If needed, we offer Basic Maintenance (₹499/month), Business Maintenance (₹999/month), and Advanced Maintenance (₹1,499+/month) based on the selected plan and agreement.",
     },
     {
-      q: "Can you build e-commerce websites?",
-      a: "Yes. We build custom e-commerce storefronts integrated with Razorpay, Cashfree, or Stripe, complete with automated WhatsApp order notifications, product filtering, discount coupons, and lightweight administrative dashboards.",
+      q: "Can you build custom booking, CRM, or industry solutions?",
+      a: "Yes. We build custom solutions for hospitality & hotels, travel agencies, salons & beauty businesses, as well as CRM, enquiry tracking, and workflow automation systems. Advanced features, integrations, and dashboards are subject to feasibility, agreed development scope, and separate quotation.",
     },
     {
-      q: "Can you build booking systems?",
-      a: "Yes. Direct booking and appointment scheduling are core ZIVDEV specialties. We build custom booking workflows for hotels, wellness resorts, dental clinics, fitness studios, and salons that route bookings directly to your staff's WhatsApp or calendar without third-party commission overhead.",
-    },
-    {
-      q: "How many revisions are included?",
-      a: "All projects include structured revision rounds during the design and staging phases (typically 2 to 3 comprehensive review rounds). Our collaborative process ensures you sign off on wireframes and staging demos before live production deployment.",
-    },
-    {
-      q: "Who owns the website after delivery?",
-      a: "You do — 100%. Upon final project milestone settlement, all frontend code, assets, graphics, and deployment keys belong entirely to your business. We never trap clients in proprietary hosting lockdowns or charge hostage licensing fees.",
+      q: "Are advertising budgets or guaranteed leads included?",
+      a: "No. While we provide Digital Advertising & Campaign Support as a service, any advertising budget paid to ad platforms is always separate from our service fees. We also make no guaranteed sales or leads claims.",
     },
   ];
 
@@ -57,8 +49,12 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center space-y-4 pb-14 border-b border-[#00D285]/15">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#00D285]/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-[#00D285] border border-[#00D285]/25">
-            <span>07 / Common Queries</span>
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-6 bg-[#0E744D]/50" />
+            <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#0E744D] font-semibold">
+              07 / Common Queries
+            </span>
+            <span className="h-px w-6 bg-[#0E744D]/50" />
           </div>
           <h2 className="text-fluid-section font-display font-bold uppercase text-[#041510] tracking-tight">
             Frequently Asked <br />
@@ -78,9 +74,9 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                className={`rounded-xl border transition-colors duration-200 overflow-hidden ${
                   isOpen
-                    ? "bg-white border-[#00D285]/40 shadow-card"
+                    ? "bg-white border-[#00D285]/40 shadow-sm"
                     : "bg-[#F8FAF9] border-[#00D285]/15 hover:bg-white"
                 }`}
               >
@@ -93,7 +89,7 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
                     {faq.q}
                   </span>
                   <span
-                    className={`h-8 w-8 rounded-full border border-[#00D285]/20 flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    className={`h-8 w-8 rounded-lg border border-[#00D285]/20 flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen ? "rotate-180 bg-[#00D285] text-[#041510]" : "text-[#0A241D]/60"
                     }`}
                   >
@@ -107,10 +103,10 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] as const }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 sm:px-8 pb-6 pt-1 text-sm sm:text-base text-[#0A241D]/85 leading-relaxed border-t border-[#00D285]/15">
+                      <div className="px-6 sm:px-8 pb-6 pt-3 text-sm sm:text-base text-[#0A241D]/85 leading-relaxed border-t border-[#00D285]/15">
                         {faq.a}
                       </div>
                     </motion.div>
@@ -128,7 +124,7 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
             <button
               type="button"
               onClick={onContactClick}
-              className="text-[#041510] font-bold underline underline-offset-4 hover:text-[#00D285] cursor-pointer transition-colors"
+              className="text-[#041510] font-bold underline underline-offset-4 hover:text-[#0E744D] cursor-pointer transition-colors"
             >
               Ask our studio directly →
             </button>
