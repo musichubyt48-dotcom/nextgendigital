@@ -9,7 +9,7 @@ interface PricingCard3DProps {
 }
 
 export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3DProps) {
-  const isMainLaunch = plan.isMainLaunch;
+  const isFeatured = Boolean(plan.isFeatured);
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -19,7 +19,7 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
       className={`relative rounded-2xl transition-colors duration-200 flex flex-col justify-between w-full ${
         compact ? "p-5" : "p-6 sm:p-7"
       } ${
-        isMainLaunch
+        isFeatured
           ? "bg-[#06211A] text-[#E8F7EE] border-2 border-[#00D285] shadow-md hover:shadow-[0_18px_36px_rgba(4,21,16,0.22)]"
           : "bg-white text-[#0A241D] border border-[#00D285]/20 shadow-sm hover:border-[#00D285]/55 hover:shadow-md"
       }`}
@@ -29,7 +29,7 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
         <div className="flex items-start justify-between gap-2 flex-wrap">
           <span
             className={`font-mono text-[10.5px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-md ${
-              isMainLaunch
+              isFeatured
                 ? "bg-[#00D285]/15 text-[#00D285] border border-[#00D285]/30"
                 : "bg-[#00D285]/10 text-[#041510] border border-[#00D285]/20"
             }`}
@@ -37,13 +37,13 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
             {plan.name}
           </span>
 
-          {isMainLaunch && (
+          {isFeatured && plan.badge && (
             <span className="inline-flex items-center font-mono text-[10px] uppercase tracking-wider text-[#041510] bg-[#00D285] px-2.5 py-0.5 rounded-md font-bold">
-              Main Launch Package
+              {plan.badge}
             </span>
           )}
 
-          {!isMainLaunch && plan.badge && (
+          {!isFeatured && plan.badge && (
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#0A241D]/65 border border-[#00D285]/20 px-2 py-0.5 rounded-md">
               {plan.badge}
             </span>
@@ -55,7 +55,7 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
           <div className="flex items-baseline gap-2 flex-wrap">
             <span
               className={`font-display font-extrabold text-3xl sm:text-3xl xl:text-[1.85rem] tracking-tight leading-none tabular-nums ${
-                isMainLaunch ? "text-white" : "text-[#041510]"
+                isFeatured ? "text-white" : "text-[#041510]"
               }`}
             >
               {plan.price}
@@ -65,16 +65,26 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
           {plan.priceNote && (
             <p
               className={`font-mono text-[11px] font-semibold mt-1.5 ${
-                isMainLaunch ? "text-[#00D285]" : "text-[#0E744D]"
+                isFeatured ? "text-[#00D285]" : "text-[#0E744D]"
               }`}
             >
               {plan.priceNote}
             </p>
           )}
 
+          {plan.title && (
+            <h3
+              className={`font-display font-bold text-base sm:text-lg leading-snug mt-3 ${
+                isFeatured ? "text-white" : "text-[#041510]"
+              }`}
+            >
+              {plan.title}
+            </h3>
+          )}
+
           <p
-            className={`font-sans text-xs sm:text-[13px] mt-2.5 leading-relaxed ${
-              isMainLaunch ? "text-[#A4CBB7]" : "text-[#0A241D]/75"
+            className={`font-sans text-xs sm:text-[13px] mt-2 leading-relaxed ${
+              isFeatured ? "text-[#A4CBB7]" : "text-[#0A241D]/75"
             }`}
           >
             {plan.idealFor}
@@ -84,12 +94,12 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
         {/* Scope Checklist */}
         <div
           className={`pt-4 space-y-2.5 border-t ${
-            isMainLaunch ? "border-[#00D285]/20" : "border-[#00D285]/15"
+            isFeatured ? "border-[#00D285]/20" : "border-[#00D285]/15"
           }`}
         >
           <span
             className={`font-mono text-[11px] uppercase tracking-widest block font-bold ${
-              isMainLaunch ? "text-[#00D285]" : "text-[#041510]"
+              isFeatured ? "text-[#00D285]" : "text-[#041510]"
             }`}
           >
             Included Features
@@ -106,14 +116,12 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
               >
                 <span
                   className={`h-4 w-4 rounded flex items-center justify-center shrink-0 mt-0.5 ${
-                    isMainLaunch ? "bg-[#00D285] text-[#041510]" : "bg-[#00D285]/20 text-[#0E744D]"
+                    isFeatured ? "bg-[#00D285] text-[#041510]" : "bg-[#00D285]/20 text-[#0E744D]"
                   }`}
                 >
                   <Check size={11} strokeWidth={3} />
                 </span>
-                <span className={isMainLaunch ? "text-[#E8F7EE]" : "text-[#0A241D]/85"}>
-                  {item}
-                </span>
+                <span className={isFeatured ? "text-[#E8F7EE]" : "text-[#0A241D]/85"}>{item}</span>
               </motion.li>
             ))}
           </ul>
@@ -123,7 +131,7 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
       {/* CTA Button */}
       <div
         className={`pt-5 mt-6 border-t ${
-          isMainLaunch ? "border-[#00D285]/20" : "border-[#00D285]/15"
+          isFeatured ? "border-[#00D285]/20" : "border-[#00D285]/15"
         }`}
       >
         <motion.button
@@ -131,7 +139,7 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
           whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
           onClick={() => onSelect(plan.name, plan.price)}
           className={`group w-full py-3.5 px-5 rounded-lg font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer ${
-            isMainLaunch
+            isFeatured
               ? "bg-[#00D285] text-[#041510] hover:bg-[#00e599]"
               : "bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510]"
           }`}
@@ -143,11 +151,11 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
           />
         </motion.button>
         <div
-          className={`text-center font-mono text-[10px] mt-2 ${
-            isMainLaunch ? "text-[#E8F7EE]/65" : "text-[#0A241D]/55"
+          className={`text-center font-mono text-[10px] mt-2 leading-snug ${
+            isFeatured ? "text-[#E8F7EE]/70" : "text-[#0A241D]/60"
           }`}
         >
-          1-Year Domain & Hosting Included · 50% Advance
+          {plan.footnote || "1-Year Domain & Hosting Included · 50% Advance"}
         </div>
       </div>
     </motion.div>

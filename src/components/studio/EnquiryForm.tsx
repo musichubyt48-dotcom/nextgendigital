@@ -42,11 +42,15 @@ const projectTypes = [
 ];
 
 const budgetRanges = [
+  "Professional Landing Page (₹2,999)",
   "Starter Website Plan (₹4,999)",
+  "E-commerce Website (₹9,999)",
+  "Business Website Plan (₹10,999)",
+  "Advanced Website Plan (₹15,999+)",
   "Online Presence Package (₹5,999)",
-  "Business Growth Plan (₹7,999)",
-  "Advanced Growth Plan (₹11,999+)",
-  "Individual Service (₹499–₹9,999+)",
+  "Business Growth Package (₹12,999)",
+  "Advanced Growth Package (₹19,999)",
+  "Individual Service (₹499–₹1,499)",
   "Custom Business Systems (Custom Quote)",
 ];
 

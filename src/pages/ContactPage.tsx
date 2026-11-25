@@ -230,7 +230,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               className="lg:col-span-5 flex flex-col items-stretch gap-3.5"
             >
               {/* Full-Scale ZIVDEV + Animated "U" Partnership Showcase Card Above Chat on WhatsApp */}
-              <div className="relative rounded-2xl bg-gradient-to-br from-[#072A20] via-[#06211A] to-[#041510] border border-[#00D285]/35 px-6 py-8 sm:py-10 flex flex-col items-center justify-center gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.42)] overflow-hidden">
+              <div className="relative rounded-2xl bg-gradient-to-br from-[#072A20] via-[#06211A] to-[#041510] border border-[#00D285]/35 px-4 py-6 sm:px-6 sm:py-10 flex flex-col items-center justify-center gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.42)] overflow-hidden">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
@@ -334,7 +334,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <h2 className="font-display font-bold text-2xl text-[#041510]">Direct Channels</h2>
             </motion.div>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
               {contactCards.map((card, idx) => {
                 const IconComponent = card.icon;
                 const CardWrapper = card.link ? "a" : "div";
@@ -422,7 +422,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] as const }}
             className="lg:col-span-7"
           >
-            <div className="bg-white rounded-2xl p-6 sm:p-10 md:p-12 border border-[#00D285]/20 shadow-sm">
+            <div className="bg-white rounded-2xl p-5 sm:p-8 md:p-10 border border-[#00D285]/20 shadow-sm">
               <AnimatePresence mode="wait">
                 {isSuccess ? (
                   <motion.div
@@ -627,12 +627,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         >
                           <option value="Business Website">Professional Business Website</option>
                           <option value="Landing Page">Professional Landing Page (₹2,999)</option>
-                          <option value="E-commerce">E-commerce Website (₹9,999+)</option>
+                          <option value="E-commerce">E-commerce Website (₹9,999)</option>
                           <option value="Booking & Enquiry System">
                             Online Booking &amp; Enquiry System
                           </option>
                           <option value="Google Business & QR">
-                            Google Business Profile &amp; Review QR
+                            Google Business Profile &amp; Digital Review QR
                           </option>
                           <option value="Custom Business Systems">
                             Custom Business Systems / CRM / Dashboard
@@ -658,17 +658,26 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           <option value="Starter Website Plan (₹4,999)">
                             Starter Website Plan (₹4,999)
                           </option>
+                          <option value="E-commerce Website (₹9,999)">
+                            E-commerce Website (₹9,999)
+                          </option>
+                          <option value="Business Website Plan (₹10,999)">
+                            Business Website Plan (₹10,999)
+                          </option>
+                          <option value="Advanced Website Plan (₹15,999+)">
+                            Advanced Website Plan (₹15,999+)
+                          </option>
                           <option value="Online Presence Package (₹5,999)">
-                            Online Presence Package (₹5,999) · Main Launch Package
+                            Online Presence Package (₹5,999)
                           </option>
-                          <option value="Business Growth Plan (₹7,999)">
-                            Business Growth Plan (₹7,999)
+                          <option value="Business Growth Package (₹12,999)">
+                            Business Growth Package (₹12,999)
                           </option>
-                          <option value="Advanced Growth Plan (₹11,999+)">
-                            Advanced Growth Plan (₹11,999+)
+                          <option value="Advanced Growth Package (₹19,999)">
+                            Advanced Growth Package (₹19,999)
                           </option>
-                          <option value="Individual Service (₹499 - ₹9,999+)">
-                            Individual Service (GBP / QR / Landing / E-commerce)
+                          <option value="Individual Service (₹499 - ₹1,499)">
+                            Individual Service (GBP / Digital Review QR)
                           </option>
                           <option value="Custom Business Systems (Custom Quote)">
                             Custom Business Systems (Custom Quote)

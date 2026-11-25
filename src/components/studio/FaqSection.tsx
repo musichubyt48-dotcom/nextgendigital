@@ -11,12 +11,12 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
 
   const faqs = [
     {
-      q: "How much does a website package cost?",
-      a: "Our five website packages are: Professional Landing Page at ₹2,999 (1 focused single-page site), Starter Website Plan at ₹4,999 (up to 5 standard pages), Online Presence Package at ₹5,999 (our main launch package with Starter Website plus Google Business Profile setup/optimization, review link, and QR print), Business Growth Plan at ₹7,999 (up to 8–10 standard pages with enhanced WhatsApp integration and on-page SEO), and Advanced Growth Plan starting at ₹11,999+ (custom scope quoted separately).",
+      q: "How much do website plans and online business packages cost?",
+      a: "Our standalone Website Development plans are Professional Landing Page (₹2,999), Starter Website Plan (₹4,999), E-commerce Website (₹9,999), Business Website Plan (₹10,999), and Advanced Website Plan (₹15,999+). Our Online Business Packages combining website development with digital business services are Online Presence Package (₹5,999 — Starter Website Plan + Google Business Profile optimization + WhatsApp, Instagram, Facebook & Google Maps setup), Business Growth Package (₹12,999 — 9–10 page Business Website + Google Business Profile optimization + digital Google Review QR code & review link setup), and Advanced Growth Package (₹19,999 — everything in Business Growth plus advanced customization and business systems).",
     },
     {
       q: "Do you offer individual services without a full package?",
-      a: "Yes. Standalone services include Google Business Profile Setup (₹999), Google Business Profile Optimization (₹1,499), Google Review QR System (₹499), Professional Landing Page (₹2,999), Business Website (₹4,999), E-commerce Website (₹9,999+), and Custom Business Systems (Custom Quote).",
+      a: "Yes. Standalone services include Google Review QR System (₹499, digital setup), Google Business Profile Setup (₹999), Google Business Profile Optimization (₹1,499), Professional Landing Page (₹2,999), Starter Website Plan (₹4,999), E-commerce Website (₹9,999), Business Website Plan (₹10,999), Advanced Website Plan (₹15,999+), and Custom Business Systems (Custom Quote).",
     },
     {
       q: "Is domain and hosting included?",
@@ -45,10 +45,13 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
   };
 
   return (
-    <section id="faq" className="py-20 md:py-32 bg-[#FAF9F6] border-t border-[#00D285]/15 relative">
+    <section
+      id="faq"
+      className="py-14 sm:py-20 md:py-28 bg-[#FAF9F6] border-t border-[#00D285]/15 relative"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center space-y-4 pb-14 border-b border-[#00D285]/15">
+        <div className="text-center space-y-3 sm:space-y-4 pb-8 sm:pb-12 border-b border-[#00D285]/15">
           <div className="inline-flex items-center gap-3">
             <span className="h-px w-6 bg-[#0E744D]/50" />
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#0E744D] font-semibold">
@@ -83,9 +86,9 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 focus:outline-none cursor-pointer"
+                  className="w-full py-4 px-4 sm:py-5 sm:px-7 flex items-center justify-between text-left gap-3 sm:gap-4 focus:outline-none cursor-pointer"
                 >
-                  <span className="font-display font-bold text-base sm:text-lg text-[#041510] tracking-tight">
+                  <span className="font-display font-bold text-sm sm:text-lg text-[#041510] tracking-tight leading-snug">
                     {faq.q}
                   </span>
                   <span
@@ -106,7 +109,7 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] as const }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 sm:px-8 pb-6 pt-3 text-sm sm:text-base text-[#0A241D]/85 leading-relaxed border-t border-[#00D285]/15">
+                      <div className="px-4 sm:px-7 pb-5 pt-3 text-xs sm:text-base text-[#0A241D]/85 leading-relaxed border-t border-[#00D285]/15">
                         {faq.a}
                       </div>
                     </motion.div>

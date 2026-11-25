@@ -57,7 +57,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
   );
 
   return (
-    <div className="w-full flex flex-col bg-[#FAF9F6]">
+    <div className="w-full overflow-x-clip flex flex-col bg-[#FAF9F6]">
       {/* 1. Centered Engaging Work Hero + Left-to-Right Live Preview Marquee */}
       <section className="pt-28 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 lg:pb-20 bg-[#041510] text-white border-b border-[#00D285]/15 overflow-x-clip">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -143,7 +143,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
         </div>
 
         {/* Clean Project Grid */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
           {filteredProjects.map((project, idx) => (
             <motion.a
               key={project.id}

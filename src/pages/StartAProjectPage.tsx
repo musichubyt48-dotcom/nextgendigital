@@ -32,38 +32,50 @@ const BUDGET_RANGES = [
   {
     id: "Professional Landing Page",
     label: "Professional Landing Page (₹2,999)",
-    tier: "Landing Page",
-    desc: "1 focused high-converting page · 1-Yr Domain & Hosting",
+    tier: "Website Development",
+    desc: "Single-page website to introduce your business & services · 1-Yr Domain & Hosting",
   },
   {
     id: "Starter Website Plan",
     label: "Starter Website Plan (₹4,999)",
-    tier: "Starter Website",
-    desc: "Up to 5 standard pages · 1-Yr Domain & Hosting",
+    tier: "Website Development",
+    desc: "Clean, responsive starter website up to 5 pages · 1-Yr Domain & Hosting",
+  },
+  {
+    id: "E-commerce Website",
+    label: "E-commerce Website (₹9,999)",
+    tier: "Website Development",
+    desc: "Online store to showcase products & online shopping experience · 1-Yr Domain & Hosting",
+  },
+  {
+    id: "Business Website Plan",
+    label: "Business Website Plan (₹10,999)",
+    tier: "Website Development",
+    desc: "Comprehensive multi-page website with detailed service presentation · 1-Yr Domain & Hosting",
+  },
+  {
+    id: "Advanced Website Plan",
+    label: "Advanced Website Plan (₹15,999+)",
+    tier: "Website Development",
+    desc: "Customized design, admin panel, integrations & tailored features · 1-Yr Domain & Hosting",
   },
   {
     id: "Online Presence Package",
     label: "Online Presence Package (₹5,999)",
-    tier: "Main Launch Package",
-    desc: "Starter Website + Google Business Profile + Review QR + Print",
+    tier: "Online Business Package 01",
+    desc: "Starter Website + Google Business Profile optimization + WhatsApp, social & Maps setup",
   },
   {
-    id: "Business Growth Plan",
-    label: "Business Growth Plan (₹7,999)",
-    tier: "Business Growth",
-    desc: "8–10 pages + GBP + Review QR + Enhanced WhatsApp & On-Page SEO",
+    id: "Business Growth Package",
+    label: "Business Growth Package (₹12,999)",
+    tier: "Online Business Package 02",
+    desc: "9–10 page Business Website + GBP optimization + digital Google Review QR & link setup",
   },
   {
-    id: "Advanced Growth Plan",
-    label: "Advanced Growth Plan (₹11,999+)",
-    tier: "Advanced Growth",
-    desc: "Premium custom site, advanced enquiry/booking & admin scope",
-  },
-  {
-    id: "E-commerce Website",
-    label: "E-commerce Website (₹9,999+)",
-    tier: "Individual / Storefront",
-    desc: "Custom e-commerce website · Final quote depends on scope",
+    id: "Advanced Growth Package",
+    label: "Advanced Growth Package (₹19,999)",
+    tier: "Online Business Package 03",
+    desc: "Everything in Business Growth + advanced customization, custom pages & business systems",
   },
   {
     id: "Custom",
@@ -83,7 +95,7 @@ const TIMELINE_OPTIONS = [
 const AVAILABLE_EXTRA_FEATURES = [
   "Google Business Profile Setup (₹999)",
   "Google Business Profile Optimization (₹1,499)",
-  "Google Review QR System (₹499)",
+  "Google Review QR System — Digital (₹499)",
   "Monthly Maintenance Plan (₹499–₹1,499+/mo)",
   "Booking & Enquiry System (Custom)",
   "CRM / Admin Dashboard (Custom)",
@@ -239,7 +251,7 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
   };
 
   return (
-    <div className="w-full flex flex-col bg-[#FAF9F6] min-h-screen">
+    <div className="w-full overflow-x-clip flex flex-col bg-[#FAF9F6] min-h-screen">
       {/* 1. Simple Centered Hero Matching Home & Work Pages (No Live Brief Tracker) */}
       <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-20 bg-[#041510] text-white border-b border-[#00D285]/15">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -599,7 +611,7 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                   <label className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]">
                     Project Type *
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                     {PROJECT_TYPES.map((type) => {
                       const isSelected = formData.projectType === type;
                       return (
@@ -612,7 +624,7 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                             setFormData({ ...formData, projectType: type });
                             if (errors.projectType) setErrors({ ...errors, projectType: "" });
                           }}
-                          className={`p-3.5 rounded-xl border text-xs font-mono font-medium text-left transition-colors cursor-pointer ${
+                          className={`p-3 sm:p-3.5 rounded-xl border text-xs font-mono font-medium text-left transition-colors cursor-pointer ${
                             isSelected
                               ? "bg-[#06211A] text-[#00D285] border-[#00D285] font-bold"
                               : "bg-[#F8FAF9] text-[#041510] border-[#00D285]/15 hover:bg-[#E8F7EE]"
@@ -703,7 +715,7 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                       Expected launch window
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                     {TIMELINE_OPTIONS.map((opt) => {
                       const isSelected = formData.timeline === opt.label;
                       return (

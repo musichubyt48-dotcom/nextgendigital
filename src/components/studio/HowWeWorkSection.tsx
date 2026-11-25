@@ -72,13 +72,13 @@ const lifecyclePhases: LifecyclePhase[] = [
   },
   {
     num: "05",
-    title: "Connecting Online Visibility",
-    subtitle: "Search & Maps Setup",
-    desc: "We set up clean page details for search and, where included in your plan, connect your Google Business Profile and review QR link.",
+    title: "Connecting Digital Presence",
+    subtitle: "Google Profile & Links",
+    desc: "We set up clean page titles and business details and, where included in your package, connect your Google Business Profile and digital review QR link.",
     points: [
-      "Clean titles & page descriptions",
-      "Google Business Profile setup (if included)",
-      "Customer review link & QR ready (if included)",
+      "Clean titles & business information setup",
+      "Google Business Profile optimization (if included)",
+      "Digital review link & QR ready (if included)",
     ],
     icon: MapPin,
   },
@@ -344,7 +344,7 @@ export function HowWeWorkSection() {
               </div>
 
               {/* Quick Step Selector (01–07) */}
-              <div className="grid grid-cols-7 gap-1.5 pt-1">
+              <div className="grid grid-cols-7 gap-1 sm:gap-1.5 pt-1">
                 {lifecyclePhases.map((phase, idx) => {
                   const isSelected = activePhase === idx;
                   const isPassed = idx < activePhase;
@@ -354,7 +354,7 @@ export function HowWeWorkSection() {
                       type="button"
                       onClick={() => scrollToPhase(idx)}
                       aria-label={`Jump to Phase ${phase.num}: ${phase.title}`}
-                      className={`py-2 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                      className={`py-1.5 sm:py-2 rounded-lg font-mono text-[10px] sm:text-xs font-bold transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#041510] text-[#00D285] border border-[#00D285]"
                           : isPassed

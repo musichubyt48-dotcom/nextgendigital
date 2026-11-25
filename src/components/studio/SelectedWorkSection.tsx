@@ -103,7 +103,7 @@ export function SelectedWorkSection({ onViewAllWork }: SelectedWorkSectionProps)
         </motion.div>
 
         {/* Clean Project Grid: Photo + Name + Open Project */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
           {projectsData.map((project, index) => (
             <motion.a
               key={project.id}

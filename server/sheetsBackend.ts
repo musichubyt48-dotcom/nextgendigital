@@ -177,8 +177,8 @@ export async function handleContactSubmission(rawBody: unknown): Promise<Backend
     : "Business Website";
   const rawInvestment = body.investmentPreference ?? body.budget;
   const investmentPreference = isPlainString(rawInvestment)
-    ? sanitizeSheetValue(rawInvestment).slice(0, 100) || "Growth (₹14,999 - ₹24,999)"
-    : "Growth (₹14,999 - ₹24,999)";
+    ? sanitizeSheetValue(rawInvestment).slice(0, 100) || "Online Presence Package (₹5,999)"
+    : "Online Presence Package (₹5,999)";
   const rawDetails = body.projectBrief ?? body.projectDetails ?? body.message;
   const projectDetails = isPlainString(rawDetails)
     ? sanitizeSheetValue(rawDetails).slice(0, 3000)
@@ -339,8 +339,8 @@ export async function handleProjectSubmission(rawBody: unknown): Promise<Backend
     ? sanitizeSheetValue(body.projectType).slice(0, 100) || "Business Website"
     : "Business Website";
   const budgetRange = isPlainString(body.budgetRange)
-    ? sanitizeSheetValue(body.budgetRange).slice(0, 100) || "Growth (₹14,999 - ₹24,999)"
-    : "Growth (₹14,999 - ₹24,999)";
+    ? sanitizeSheetValue(body.budgetRange).slice(0, 100) || "Online Presence Package (₹5,999)"
+    : "Online Presence Package (₹5,999)";
   const timeline = isPlainString(body.timeline)
     ? sanitizeSheetValue(body.timeline).slice(0, 100) || "Standard (2–4 Weeks)"
     : "Standard (2–4 Weeks)";

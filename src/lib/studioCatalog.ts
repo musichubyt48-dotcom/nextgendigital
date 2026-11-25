@@ -5,22 +5,31 @@ import constructionImg from "@/assets/project-construction.webp";
 export interface PricingPlan {
   id: string;
   name: string;
+  title?: string;
   price: string;
   priceNote: string;
   idealFor: string;
   features: string[];
   ctaText: string;
-  isMainLaunch?: boolean;
+  isFeatured?: boolean;
   badge?: string;
+  footnote?: string;
 }
 
 export interface ComparisonRow {
   feature: string;
-  landingPage: boolean | string;
-  starter: boolean | string;
   onlinePresence: boolean | string;
   businessGrowth: boolean | string;
   advancedGrowth: boolean | string;
+}
+
+export interface WebsiteComparisonRow {
+  feature: string;
+  landingPage: boolean | string;
+  starter: boolean | string;
+  ecommerce: boolean | string;
+  business: boolean | string;
+  advanced: boolean | string;
 }
 
 export interface IndividualServiceItem {
@@ -85,19 +94,23 @@ export interface FaqItem {
   category: "Pricing & Scope" | "Technical & Hosting" | "Process & Delivery" | "Capabilities";
 }
 
-export const pricingPlans: PricingPlan[] = [
+/**
+ * Category 1: Website Development (Standalone Website Plans)
+ */
+export const websiteDevelopmentPlans: PricingPlan[] = [
   {
     id: "landing-page",
     name: "Professional Landing Page",
     price: "₹2,999",
     priceNote: "Single Page · 1-Yr Domain & Hosting",
-    idealFor: "High-clarity single-page website built for offers, campaigns, or launches.",
+    idealFor:
+      "A professional single-page website designed to introduce a business, present its services, and provide customers with a clear way to contact the business.",
     badge: "1 Focused Page",
     features: [
-      "High-converting single-page responsive layout",
-      "Clear offer framing & service highlights",
-      "Direct WhatsApp & enquiry contact form",
-      "Fast mobile load & clean SEO structure",
+      "Single-page responsive website layout",
+      "Business & service introduction sections",
+      "Clear customer contact & WhatsApp setup",
+      "Clean mobile-friendly layout & fast load",
       "1 year domain & hosting included",
     ],
     ctaText: "Select Landing Page",
@@ -106,136 +119,287 @@ export const pricingPlans: PricingPlan[] = [
     id: "starter-website",
     name: "Starter Website Plan",
     price: "₹4,999",
-    priceNote: "Includes 1-Yr Domain & Hosting",
-    idealFor: "Ideal for small businesses needing a clean, dependable website quickly.",
+    priceNote: "Up to 5 Pages · 1-Yr Domain & Hosting",
+    idealFor:
+      "A professional starter website for small businesses that need a clean, responsive, and credible online presence.",
     badge: "Up to 5 Pages",
     features: [
       "Up to 5 standard responsive pages",
-      "Clean, mobile-friendly business layout",
+      "Clean & credible business presentation",
       "Direct WhatsApp & enquiry contact form",
-      "Google Maps embed & social links",
+      "Google Maps embed & social profile links",
       "1 year domain & hosting included",
     ],
     ctaText: "Select Starter Plan",
   },
   {
+    id: "business-website-plan",
+    name: "Business Website Plan",
+    price: "₹10,999",
+    priceNote: "Multi-Page · 1-Yr Domain & Hosting",
+    idealFor:
+      "A more comprehensive website designed for businesses that need detailed service presentation, multiple pages, and a professional customer experience.",
+    isFeatured: true,
+    badge: "Popular · Multi-Page",
+    features: [
+      "Detailed multi-page responsive architecture",
+      "Comprehensive service & offerings presentation",
+      "WhatsApp & structured customer enquiry forms",
+      "Professional UI & customer navigation flow",
+      "1 year domain & hosting included",
+    ],
+    ctaText: "Select Business Plan",
+  },
+  {
+    id: "advanced-website-plan",
+    name: "Advanced Website Plan",
+    price: "₹15,999+",
+    priceNote: "Custom Scope · 1-Yr Domain & Hosting",
+    idealFor:
+      "A customized website solution with an integrated admin panel for businesses requiring advanced design, functionality, integrations, and business-specific features.",
+    badge: "Custom Scope + Admin",
+    features: [
+      "Advanced custom website design & architecture",
+      "Dedicated admin panel for easy management",
+      "Business-specific features & interactive modules",
+      "Booking, enquiry workflows, or integrations",
+      "Tailored multi-page user experience",
+      "1 year domain & hosting included",
+    ],
+    ctaText: "Select Advanced Plan",
+  },
+  {
+    id: "ecommerce-website",
+    name: "E-commerce Website",
+    price: "₹9,999",
+    priceNote: "Online Store · 1-Yr Domain & Hosting",
+    idealFor:
+      "A professional online store designed for product-based businesses that want to showcase products and establish an online shopping experience.",
+    badge: "Online Store",
+    features: [
+      "Product showcase & organized categories",
+      "Clean mobile-first online shopping layout",
+      "Product detail views & enquiry/order flow",
+      "WhatsApp & customer contact integration",
+      "1 year domain & hosting included",
+    ],
+    ctaText: "Select E-commerce",
+  },
+];
+
+/**
+ * Category 2: Online Business Packages (Website + Digital Business Services)
+ */
+export const onlineBusinessPackages: PricingPlan[] = [
+  {
     id: "online-presence",
     name: "Online Presence Package",
+    title: "Establish Your Business Online.",
     price: "₹5,999",
-    priceNote: "Main Launch Package · 1-Yr Domain & Hosting",
+    priceNote: "Package 01 · Includes 1-Yr Domain & Hosting",
     idealFor:
-      "Our recommended launch bundle combining a Starter Website with Google Business Profile.",
-    isMainLaunch: true,
-    badge: "Main Launch Package",
+      "A professional starting point for businesses that want to build credibility, establish a stronger digital presence, and make their business information easily accessible to customers.",
+    badge: "Package 01",
     features: [
-      "Complete Starter Website (up to 5 pages)",
-      "Google Business Profile setup & optimization",
-      "Custom Google Review link setup",
-      "Branded Google Review QR print file",
-      "WhatsApp enquiry & 1-Yr Domain + Hosting",
+      "Starter Website Plan",
+      "Google Business Profile optimization",
+      "Business information and contact setup",
+      "WhatsApp contact integration",
+      "Instagram and Facebook profile integration",
+      "Google Maps integration",
+      "Professional business presentation",
+      "Business contact and location setup",
     ],
-    ctaText: "Choose Launch Package",
+    footnote: "Excludes physical or custom review QR products and stands.",
+    ctaText: "Choose Online Presence",
   },
   {
     id: "business-growth",
-    name: "Business Growth Plan",
-    price: "₹7,999",
-    priceNote: "8–10 Pages · 1-Yr Domain & Hosting",
+    name: "Business Growth Package",
+    title: "A Complete Digital Foundation for Your Business.",
+    price: "₹12,999",
+    priceNote: "Package 02 · Includes 1-Yr Domain & Hosting",
     idealFor:
-      "Designed for established brands wanting richer service pages and stronger online visibility.",
-    badge: "8–10 Pages",
+      "Designed for businesses that need a more comprehensive website and practical digital tools to improve their online presentation, customer engagement, and enquiry process. Combines website development with business-focused digital services.",
+    isFeatured: true,
+    badge: "Package 02 · Popular",
     features: [
-      "Up to 8–10 standard structured pages",
-      "Google Business Profile + Review QR setup",
-      "Enhanced WhatsApp routing & enquiry forms",
-      "On-page SEO headings & metadata setup",
-      "1 year domain & hosting included",
+      "Business Website with up to 9–10 pages",
+      "Custom business-focused website design",
+      "Services, products, rooms, facilities, or business offerings presentation",
+      "WhatsApp and enquiry integration",
+      "Google Business Profile optimization",
+      "Google Review QR code, review link & physical QR stand",
+      "Customer review link integration",
+      "Instagram and Facebook integration",
+      "Business contact and location setup",
+      "Professional digital business presentation",
     ],
-    ctaText: "Select Growth Plan",
+    footnote: "Includes 1-Year Domain & Hosting · Review QR link & stand included.",
+    ctaText: "Choose Business Growth",
   },
   {
     id: "advanced-growth",
-    name: "Advanced Growth Plan",
-    price: "₹11,999+",
-    priceNote: "Custom Scope · Separate Quotation",
+    name: "Advanced Growth Package",
+    title: "Everything Your Business Needs to Grow Digitally.",
+    price: "₹19,999",
+    priceNote: "Package 03 · Complete Digital System",
     idealFor:
-      "For businesses requiring custom layouts, online booking, storefronts, or admin dashboards.",
-    badge: "Custom Scope",
+      "Everything in Business Growth, plus advanced customization and additional business systems. A comprehensive digital solution for businesses needing all Business Growth services alongside deeper customization and business-specific workflows.",
+    badge: "Package 03 · Complete",
     features: [
-      "Custom multi-page architecture & interactive UI",
-      "Booking, enquiry workflow, or catalog modules",
-      "Google Business Profile + digital growth setup",
-      "Custom dashboard or backend scoping",
-      "1 year domain & hosting included",
+      "Everything included in the Business Growth Package",
+      "Advanced website customization",
+      "Additional custom pages and sections, according to project scope",
+      "Advanced booking or enquiry workflows",
+      "Business-specific digital systems",
+      "Customized business functionality",
+      "Enhanced customer interaction features",
+      "Advanced WhatsApp integration",
+      "Additional third-party integrations, where required",
+      "Enhanced user experience and website presentation",
+      "Customized digital workflow implementation",
     ],
-    ctaText: "Request Custom Quote",
+    footnote: "Most comprehensive package · Tailored scope finalized before kickoff.",
+    ctaText: "Choose Advanced Growth",
   },
 ];
 
 export const comparisonTable: ComparisonRow[] = [
   {
-    feature: "Pages Included",
-    landingPage: "1 Focused Page",
-    starter: "Up to 5 Pages",
-    onlinePresence: "Up to 5 Pages",
-    businessGrowth: "8–10 Pages",
-    advancedGrowth: "Custom Scope",
+    feature: "Website Included",
+    onlinePresence: "Starter Website Plan",
+    businessGrowth: "Business Website (9–10 Pages)",
+    advancedGrowth: "Business Growth + Custom Pages",
   },
   {
-    feature: "Mobile-Responsive Design",
-    landingPage: true,
-    starter: true,
-    onlinePresence: true,
-    businessGrowth: true,
-    advancedGrowth: true,
+    feature: "Design & Business Presentation",
+    onlinePresence: "Professional Presentation",
+    businessGrowth: "Custom Business Design",
+    advancedGrowth: "Advanced Customization",
   },
   {
     feature: "1-Year Domain & Hosting",
-    landingPage: true,
-    starter: true,
     onlinePresence: true,
     businessGrowth: true,
     advancedGrowth: true,
   },
   {
     feature: "WhatsApp & Enquiry Integration",
-    landingPage: true,
-    starter: true,
-    onlinePresence: true,
-    businessGrowth: "Enhanced",
-    advancedGrowth: "Custom Routing",
+    onlinePresence: "WhatsApp Contact Setup",
+    businessGrowth: "WhatsApp & Enquiry Integration",
+    advancedGrowth: "Advanced WhatsApp & Workflows",
   },
   {
-    feature: "Google Business Profile Setup & Optimization",
-    landingPage: false,
-    starter: false,
+    feature: "Google Business Profile Optimization",
     onlinePresence: true,
     businessGrowth: true,
     advancedGrowth: true,
   },
   {
-    feature: "Google Review Link & QR Print File",
-    landingPage: false,
-    starter: false,
+    feature: "Instagram, Facebook & Google Maps Setup",
     onlinePresence: true,
     businessGrowth: true,
     advancedGrowth: true,
   },
   {
-    feature: "On-Page SEO Structure",
-    landingPage: "Basic",
-    starter: "Basic",
-    onlinePresence: "Standard",
-    businessGrowth: "Full On-Page",
-    advancedGrowth: "Full + Custom",
+    feature: "Google Review QR Code & Link Setup (Digital)",
+    onlinePresence: false,
+    businessGrowth: true,
+    advancedGrowth: true,
   },
   {
-    feature: "Booking / CRM / Custom Admin Modules",
-    landingPage: false,
-    starter: false,
+    feature: "Physical QR Stand / Printed Review Materials",
+    onlinePresence: false,
+    businessGrowth: true,
+    advancedGrowth: true,
+  },
+  {
+    feature: "Advanced Booking Workflows & Business Systems",
     onlinePresence: false,
     businessGrowth: false,
-    advancedGrowth: "Scoped Separately",
+    advancedGrowth: true,
+  },
+  {
+    feature: "Third-Party Integrations & Custom Functionality",
+    onlinePresence: false,
+    businessGrowth: false,
+    advancedGrowth: true,
+  },
+];
+
+export const websiteComparisonTable: WebsiteComparisonRow[] = [
+  {
+    feature: "Page Scope",
+    landingPage: "Single Page",
+    starter: "Up to 5 Pages",
+    ecommerce: "Online Store",
+    business: "Multi-Page",
+    advanced: "Custom Scope",
+  },
+  {
+    feature: "Mobile & Tablet Responsive Layout",
+    landingPage: true,
+    starter: true,
+    ecommerce: true,
+    business: true,
+    advanced: true,
+  },
+  {
+    feature: "1-Year Domain & Hosting Included",
+    landingPage: true,
+    starter: true,
+    ecommerce: true,
+    business: true,
+    advanced: true,
+  },
+  {
+    feature: "WhatsApp & Customer Enquiry Setup",
+    landingPage: true,
+    starter: true,
+    ecommerce: true,
+    business: true,
+    advanced: true,
+  },
+  {
+    feature: "Google Maps & Social Profile Links",
+    landingPage: false,
+    starter: true,
+    ecommerce: true,
+    business: true,
+    advanced: true,
+  },
+  {
+    feature: "Detailed Service & Offerings Pages",
+    landingPage: false,
+    starter: "Standard",
+    ecommerce: "Catalog Focus",
+    business: true,
+    advanced: true,
+  },
+  {
+    feature: "Product Catalog & Online Shopping Flow",
+    landingPage: false,
+    starter: false,
+    ecommerce: true,
+    business: false,
+    advanced: true,
+  },
+  {
+    feature: "Dedicated Admin Panel",
+    landingPage: false,
+    starter: false,
+    ecommerce: false,
+    business: false,
+    advanced: true,
+  },
+  {
+    feature: "Custom Workflows & Integrations",
+    landingPage: false,
+    starter: false,
+    ecommerce: false,
+    business: false,
+    advanced: true,
   },
 ];
 
@@ -245,7 +409,7 @@ export const individualServices: IndividualServiceItem[] = [
     name: "Google Review QR System",
     category: "Digital Presence",
     price: "₹499",
-    note: "Direct Google Review link plus print-ready branded QR design.",
+    note: "Digital Google Review link setup and branded QR design.",
   },
   {
     id: "gbp-setup",
@@ -259,28 +423,42 @@ export const individualServices: IndividualServiceItem[] = [
     name: "Google Business Profile Optimization",
     category: "Digital Presence",
     price: "₹1,499",
-    note: "Keyword-structured service descriptions, photo organization, and search visibility tuning.",
+    note: "Structured business service descriptions, categories, photo organization, and profile tuning.",
   },
   {
     id: "landing-page",
     name: "Professional Landing Page",
     category: "Website Development",
     price: "₹2,999",
-    note: "High-clarity single-page website built for offers, campaigns, or service launches.",
+    note: "Single-page website to introduce your business, present services, and capture enquiries.",
   },
   {
-    id: "business-website",
-    name: "Business Website",
+    id: "starter-website",
+    name: "Starter Website Plan",
     category: "Website Development",
     price: "₹4,999",
-    note: "Up to 5 responsive pages with 1-year domain and hosting included.",
+    note: "Clean, responsive starter website with 1-year domain and hosting included.",
   },
   {
     id: "ecommerce-website",
     name: "E-commerce Website",
     category: "Website Development",
-    price: "₹9,999+",
-    note: "Product storefront and ordering workflow; final cost depends on catalog & payment scope.",
+    price: "₹9,999",
+    note: "Online store designed to showcase products and establish an online shopping experience.",
+  },
+  {
+    id: "business-website",
+    name: "Business Website Plan",
+    category: "Website Development",
+    price: "₹10,999",
+    note: "Comprehensive multi-page website with detailed service presentation and customer flow.",
+  },
+  {
+    id: "advanced-website",
+    name: "Advanced Website Plan",
+    category: "Website Development",
+    price: "₹15,999+",
+    note: "Customized website with dedicated admin panel, advanced design, functionality, integrations, and tailored features.",
   },
   {
     id: "custom-systems",
@@ -320,11 +498,11 @@ export const monthlyMaintenancePlans: MonthlyMaintenancePlan[] = [
 
 export const pricingPolicies: string[] = [
   "Projects begin with 50% advance payment against an agreed scope, with the remaining 50% due before final deployment and handover.",
-  "All five website packages include 1 year of domain and hosting; subsequent annual renewals are billed separately.",
+  "Stated website plans and online business packages include 1 year of domain and hosting; subsequent annual renewals are billed separately.",
   "Monthly maintenance is strictly optional and not forced into package pricing.",
+  "Physical QR stands and review materials are included in Business Growth and Advanced Growth packages; otherwise offered separately.",
   "Additional pages, third-party integrations, or extra features outside the agreed written scope are quoted separately.",
-  "Advertising spend for Meta/Google campaigns is always paid separately from ZivDev service fees.",
-  "We follow transparent engineering and visibility practices with no exaggerated or guaranteed lead claims.",
+  "We follow transparent engineering and delivery practices with no exaggerated or guaranteed lead claims.",
 ];
 
 export const coreServiceCategories: CoreServiceCategory[] = [
@@ -360,7 +538,7 @@ export const coreServicesList: CoreServiceItem[] = [
     categoryLabel: "Website Development",
     title: "Landing Pages",
     description:
-      "Focused single-page websites structured to present a clear offer, build customer confidence, and capture WhatsApp or form enquiries.",
+      "Focused single-page websites structured to introduce your business, present services clearly, and capture WhatsApp or form enquiries.",
     elements: [
       "Clear above-the-fold headline & offer framing",
       "Fast mobile load & responsive layout",
@@ -369,7 +547,7 @@ export const coreServicesList: CoreServiceItem[] = [
     image: "/assets/aistudio/landing_page_1_7f2ec674.jpg",
     imageBg: "#041510",
     ctaLabel: "Enquire Landing Page",
-    ctaPath: "/start-a-project?bundle=Starter%20Website%20Plan",
+    ctaPath: "/start-a-project?bundle=Professional%20Landing%20Page",
   },
   {
     slug: "business-websites",
@@ -382,11 +560,11 @@ export const coreServicesList: CoreServiceItem[] = [
     elements: [
       "Dedicated Home, About, Services & Contact structure",
       "Google Maps & enquiry routing setup",
-      "1-year domain & hosting included in packages",
+      "1-year domain & hosting included in plans",
     ],
     image: "/assets/aistudio/business_website_b2a38a8a.jpg",
     imageBg: "#041510",
-    ctaLabel: "View Website Packages",
+    ctaLabel: "View Website Plans",
     ctaPath: "/pricing",
   },
   {
@@ -396,10 +574,10 @@ export const coreServicesList: CoreServiceItem[] = [
     categoryLabel: "Website Development",
     title: "E-commerce Websites",
     description:
-      "Clean online storefronts designed for browsing products effortlessly, organizing categories, and managing customer orders smoothly.",
+      "Clean online storefronts designed for browsing products effortlessly, organizing categories, and establishing a smooth online shopping experience.",
     elements: [
       "Structured product catalog & category filters",
-      "Mobile-first shopping & checkout/WhatsApp order flow",
+      "Mobile-first shopping & order/WhatsApp flow",
       "Manageable inventory & product showcase",
     ],
     image: "/assets/aistudio/queen_gallery_9443f701.png",
@@ -414,7 +592,7 @@ export const coreServicesList: CoreServiceItem[] = [
     categoryLabel: "Website Development",
     title: "Premium Websites",
     description:
-      "Distinctive, motion-crafted web experiences built from scratch for ambitious brands that want standout presentation and polish.",
+      "Distinctive, motion-crafted web experiences built from scratch for ambitious brands that want standout presentation and tailored workflows.",
     elements: [
       "Bespoke visual direction & editorial typography",
       "Smooth GPU-friendly interactive animations",
@@ -423,7 +601,7 @@ export const coreServicesList: CoreServiceItem[] = [
     image: "/assets/aistudio/premium_websitre_1_494c4b9b.jpg",
     imageBg: "#041510",
     ctaLabel: "Plan Custom Website",
-    ctaPath: "/start-a-project?bundle=Advanced%20Growth%20Plan",
+    ctaPath: "/start-a-project?bundle=Advanced%20Website%20Plan",
   },
   {
     slug: "google-business-profile",
@@ -432,16 +610,16 @@ export const coreServicesList: CoreServiceItem[] = [
     categoryLabel: "Digital Presence",
     title: "Google Business Profile & Growth",
     description:
-      "Complete Google Business Profile creation, search optimization, and branded Google Review QR systems so customers find and trust you online.",
+      "Complete Google Business Profile optimization and digital Google Review QR & link systems so customers find your business details and leave verified reviews easily.",
     elements: [
       "Profile setup, categories & service listings",
-      "Print-ready Google Review QR & short link",
-      "Google Search visibility & campaign support",
+      "Digital Google Review QR code & short link setup",
+      "Google Maps & social profile integration",
     ],
     image: "/assets/aistudio/google_business_profile_17e2b124.jpg",
     imageBg: "#FFFFFF",
-    ctaLabel: "Boost Online Presence",
-    ctaPath: "/start-a-project?bundle=Online%20Presence%20Package",
+    ctaLabel: "Explore Online Packages",
+    ctaPath: "/start-a-project?bundle=Business%20Growth%20Package",
   },
   {
     slug: "custom-software-systems",
@@ -589,7 +767,7 @@ export const processSteps: ProcessStep[] = [
       "Every page, button, link, and form is tested across mobile and desktop screens with your feedback applied.",
     deliverables: [
       "Mobile & browser compatibility check",
-      "On-page metadata & SEO structure verification",
+      "Page layout, speed & link verification",
       "Agreed scope refinement round",
     ],
   },
@@ -627,16 +805,16 @@ export const faqData: FaqItem[] = [
   {
     id: "faq-cost",
     category: "Pricing & Scope",
-    question: "How much does a website package cost?",
+    question: "How much do website plans and online business packages cost?",
     answer:
-      "Our five website packages are Professional Landing Page (₹2,999 for 1 focused page), Starter Website Plan (₹4,999 for up to 5 pages), Online Presence Package (₹5,999 — our Main Launch Package with Website + Google Business Profile + Review QR), Business Growth Plan (₹7,999 for 8–10 pages), and Advanced Growth Plan (₹11,999+ for custom scope). Standalone services start at ₹499.",
+      "Standalone Website Development plans include Professional Landing Page (₹2,999), Starter Website Plan (₹4,999), E-commerce Website (₹9,999), Business Website Plan (₹10,999), and Advanced Website Plan (₹15,999+). Online Business Packages combining websites and digital business services are Online Presence Package (₹5,999), Business Growth Package (₹12,999 — 9–10 page website + Google Business Profile + digital Google Review QR/link setup), and Advanced Growth Package (₹19,999 — everything in Business Growth plus advanced customization and business systems).",
   },
   {
     id: "faq-hosting",
     category: "Technical & Hosting",
     question: "Is domain and hosting included in the package?",
     answer:
-      "Yes. All stated website packages include 1 year of domain and hosting with SSL setup. Renewal charges apply separately after the included first year.",
+      "Yes. All stated website plans and online business packages include 1 year of domain and hosting with SSL setup. Renewal charges apply separately after the included first year.",
   },
   {
     id: "faq-payment",
@@ -657,7 +835,7 @@ export const faqData: FaqItem[] = [
     category: "Process & Delivery",
     question: "How long does it take to launch a business website?",
     answer:
-      "Most landing pages and starter business websites launch within 1–2 weeks once content and business details are shared. Larger 8–10 page or custom-scoped builds generally take 2–4 weeks.",
+      "Most landing pages and starter business websites launch within 1–2 weeks once content and business details are shared. Larger 9–10 page or custom-scoped builds generally take 2–4 weeks.",
   },
   {
     id: "faq-custom",

@@ -13,9 +13,9 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-[#041510] text-[#E8F7EE] border-t border-[#00D285]/20 pt-10 sm:pt-16 pb-8 sm:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-14 border-b border-[#00D285]/15">
-          {/* Col 1: Studio Brand & Positioning (5 cols) */}
-          <div className="md:col-span-5 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-14 border-b border-[#00D285]/15">
+          {/* Col 1: Studio Brand & Positioning */}
+          <div className="sm:col-span-2 md:col-span-12 lg:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
               <img src={logo} alt="ZIVDEV" className="h-9 w-9 object-contain rounded-lg" />
               <span className="font-display font-bold text-xl uppercase tracking-tight text-[#FFFFFF]">
@@ -32,8 +32,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          {/* Col 2: Navigation Links (3 cols) */}
-          <div className="md:col-span-3 space-y-3">
+          {/* Col 2: Navigation Links */}
+          <div className="sm:col-span-1 md:col-span-4 lg:col-span-3 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
               Navigation
             </span>
@@ -60,8 +60,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 3: Legal & Governance (2 cols) */}
-          <div className="md:col-span-2 space-y-3">
+          {/* Col 3: Legal & Governance */}
+          <div className="sm:col-span-1 md:col-span-4 lg:col-span-2 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
               Legal & Terms
             </span>
@@ -96,8 +96,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 4: Contact & Social (2 cols) */}
-          <div className="md:col-span-2 space-y-3">
+          {/* Col 4: Contact & Social */}
+          <div className="sm:col-span-2 md:col-span-4 lg:col-span-2 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
               Connect
             </span>

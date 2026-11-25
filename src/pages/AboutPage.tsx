@@ -330,10 +330,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   let runningCharIdx = 0;
 
   return (
-    <div className="w-full flex flex-col bg-[#FAF9F6]">
+    <div className="w-full overflow-x-clip flex flex-col bg-[#FAF9F6]">
       {/* 1. Centered Full-Height Dark Emerald About Hero with 3D Corner Objects & Scroll Character Reveal */}
       <section
-        className="min-h-screen px-5 sm:px-8 md:px-10 py-20 pt-28 bg-[#041510] text-white border-b border-[#00D285]/15 relative overflow-hidden flex flex-col items-center justify-center"
+        className="min-h-[88vh] sm:min-h-screen px-4 sm:px-8 md:px-10 pt-28 pb-16 sm:py-24 sm:pt-32 bg-[#041510] text-white border-b border-[#00D285]/15 relative overflow-hidden flex flex-col items-center justify-center"
         style={{ fontFamily: "'Kanit', var(--font-sans)" }}
       >
         {/* Ambient ZivDev Emerald Backdrop Glow */}
@@ -351,7 +351,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             shouldReduceMotion ? undefined : { scale: [1, 1.06, 1], opacity: [0.14, 0.22, 0.14] }
           }
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-[#00D285] blur-[170px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] h-[320px] sm:h-[480px] rounded-full bg-[#00D285] blur-[150px] sm:blur-[170px]"
         />
 
         {/* Top-Left 3D Moon Icon */}
@@ -360,7 +360,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           x={-80}
           y={0}
           duration={0.9}
-          className="pointer-events-none select-none absolute top-[6%] sm:top-[4%] left-[1%] sm:left-[2%] md:left-[4%] z-0"
+          className="pointer-events-none select-none absolute top-[12%] sm:top-[5%] left-[2%] md:left-[4%] z-0"
         >
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
@@ -368,7 +368,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.22)]"
+            className="w-[74px] sm:w-[140px] md:w-[180px] lg:w-[210px] h-auto object-contain opacity-65 sm:opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.22)]"
           />
         </FadeIn>
 
@@ -378,7 +378,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           x={-80}
           y={0}
           duration={0.9}
-          className="pointer-events-none select-none absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] z-0"
+          className="pointer-events-none select-none absolute bottom-[6%] left-[2%] sm:left-[6%] md:left-[10%] z-0"
         >
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
@@ -386,7 +386,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, 9, 0] }}
             transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-            className="w-[100px] sm:w-[140px] md:w-[180px] h-auto object-contain opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.2)]"
+            className="w-[68px] sm:w-[125px] md:w-[160px] lg:w-[180px] h-auto object-contain opacity-65 sm:opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.2)]"
           />
         </FadeIn>
 
@@ -396,7 +396,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           x={80}
           y={0}
           duration={0.9}
-          className="pointer-events-none select-none absolute top-[6%] sm:top-[4%] right-[1%] sm:right-[2%] md:right-[4%] z-0"
+          className="pointer-events-none select-none absolute top-[12%] sm:top-[5%] right-[2%] md:right-[4%] z-0"
         >
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
@@ -404,7 +404,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, -9, 0] }}
             transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-            className="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.22)]"
+            className="w-[74px] sm:w-[140px] md:w-[180px] lg:w-[210px] h-auto object-contain opacity-65 sm:opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.22)]"
           />
         </FadeIn>
 
@@ -414,7 +414,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           x={80}
           y={0}
           duration={0.9}
-          className="pointer-events-none select-none absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] z-0"
+          className="pointer-events-none select-none absolute bottom-[6%] right-[2%] sm:right-[6%] md:right-[10%] z-0"
         >
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
@@ -422,17 +422,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, 10, 0] }}
             transition={{ duration: 6.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-            className="w-[130px] sm:w-[170px] md:w-[220px] h-auto object-contain opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.22)]"
+            className="w-[82px] sm:w-[145px] md:w-[185px] lg:w-[220px] h-auto object-contain opacity-65 sm:opacity-90 drop-shadow-[0_18px_38px_rgba(0,210,133,0.22)]"
           />
         </FadeIn>
 
         {/* Centered Editorial Content Stack */}
-        <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col items-center text-center gap-16 sm:gap-20 md:gap-24">
-          <div className="flex flex-col items-center text-center gap-10 sm:gap-14 md:gap-16">
+        <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col items-center text-center gap-10 sm:gap-16 md:gap-20">
+          <div className="flex flex-col items-center text-center gap-6 sm:gap-12 md:gap-14">
             <FadeIn delay={0} y={40}>
               <h1
                 className="hero-heading font-black uppercase leading-none tracking-tight text-center select-none"
-                style={{ fontSize: "clamp(3rem, 12vw, 160px)" }}
+                style={{ fontSize: "clamp(2.35rem, 11vw, 150px)" }}
               >
                 About ZivDev
               </h1>
@@ -440,8 +440,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
             <p
               ref={paragraphRef}
-              className="text-[#E8F7EE] font-medium text-center leading-relaxed max-w-[560px]"
-              style={{ fontSize: "clamp(1rem, 2vw, 1.35rem)" }}
+              className="text-[#E8F7EE] font-medium text-center leading-relaxed max-w-[540px] px-2 sm:px-0"
+              style={{ fontSize: "clamp(0.95rem, 2vw, 1.3rem)" }}
             >
               {words.map((word, wIdx) => {
                 const chars = word.split("");
@@ -534,7 +534,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h2>
           </motion.div>
 
-          <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {whatWeDoItems.map((item, idx) => {
               const IconComp = item.icon;
               return (
@@ -658,7 +658,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   />
                 </div>
 
-                <div className="grid grid-cols-6 gap-1.5 pt-1">
+                <div className="grid grid-cols-6 gap-1 sm:gap-1.5 pt-1">
                   {approachSteps.map((step, idx) => {
                     const isSelected = activeApproach === idx;
                     const isPassed = idx < activeApproach;
@@ -668,7 +668,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                         type="button"
                         onClick={() => jumpToStep(idx)}
                         aria-label={`Jump to ${step.num} ${step.title}`}
-                        className={`py-2 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                        className={`py-1.5 sm:py-2 rounded-lg font-mono text-[10px] sm:text-xs font-bold transition-colors cursor-pointer ${
                           isSelected
                             ? "bg-[#041510] text-[#00D285] border border-[#00D285]"
                             : isPassed
@@ -744,7 +744,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </motion.div>
 
           {/* Asymmetric 3-Column Bento Grid matching reference composition */}
-          <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
             {/* Column 1: Photo Canvas Card + Top Wordmark/Icon + Floating Rounded White Card */}
             <motion.div
               initial={{
@@ -887,7 +887,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </motion.div>
 
             {/* Column 3: Stacked Vibrant Emerald Card (#00D285) + Compact Dark Auto-Cycling Bar (#06211A) */}
-            <div className="flex flex-col gap-5 sm:gap-6 h-full">
+            <div className="md:col-span-2 lg:col-span-1 flex flex-col gap-5 sm:gap-6 h-full">
               {/* Top Vibrant ZivDev Emerald Accent Card */}
               <motion.div
                 initial={{

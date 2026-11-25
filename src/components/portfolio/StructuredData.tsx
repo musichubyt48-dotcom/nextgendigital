@@ -94,9 +94,9 @@ const professionalService = {
   serviceType: [
     "Website Design",
     "Website Development",
-    "SEO Optimization",
+    "Google Business Profile Optimization",
     "UI/UX Design",
-    "AI Website Development",
+    "Business Systems & Automation",
   ],
   provider: { "@id": `${SITE_URL}/#organization` },
   address: {
@@ -157,11 +157,12 @@ const services = [
   },
   {
     "@type": "Service",
-    "@id": `${SITE_URL}/#service-seo`,
-    name: "SEO Optimization",
-    description: "On-page SEO baked in from day one so Google can actually find you.",
+    "@id": `${SITE_URL}/#service-gbp`,
+    name: "Google Business Profile Optimization",
+    description:
+      "Structured Google Business Profile setup, digital review QR links, and business presentation.",
     provider: { "@id": `${SITE_URL}/#organization` },
-    serviceType: "Search Engine Optimization",
+    serviceType: "Digital Presence & Growth",
     areaServed: ["Global"],
     url: `${SITE_URL}/#services`,
   },
@@ -221,8 +222,8 @@ const faqs = [
     a: "Every ZIVDEV website is hand-crafted rather than templated. We combine premium design, modern frameworks like React and Next.js, and clean code to deliver business websites that feel expensive and perform under real traffic.",
   },
   {
-    q: "How much does a premium business website cost?",
-    a: "Our transparent website packages include: Starter Website Plan (₹4,999), Online Presence Package (₹5,999 — Main Launch Package), Business Growth Plan (₹7,999), and Advanced Growth Plan (₹11,999+ with custom requirements quoted separately). Individual services start at ₹499, and optional monthly maintenance plans start at ₹499/month. Website packages include 1 year of domain and hosting.",
+    q: "How much does a business website or package cost?",
+    a: "Standalone Website Development plans include Professional Landing Page (₹2,999), Starter Website Plan (₹4,999), E-commerce Website (₹9,999), Business Website Plan (₹10,999), and Advanced Website Plan (₹15,999+). Online Business Packages are Online Presence Package (₹5,999), Business Growth Package (₹12,999), and Advanced Growth Package (₹19,999). Individual services start at ₹499, and optional monthly maintenance plans start at ₹499/month. Stated website plans and packages include 1 year of domain and hosting.",
   },
   {
     q: "Do you offer custom website development?",
@@ -233,8 +234,8 @@ const faqs = [
     a: "A typical business website from ZIVDEV takes two to four weeks from kickoff to launch, depending on how quickly content, images and feedback are shared.",
   },
   {
-    q: "Are your websites SEO friendly?",
-    a: "Absolutely. Every project ships with semantic HTML, structured data, optimised Core Web Vitals, and clean canonical URLs so search engines can index and rank your pages correctly.",
+    q: "Are your websites fast and mobile-friendly?",
+    a: "Absolutely. Every project ships with responsive mobile-first layouts, optimised Core Web Vitals, and clean page structure across mobile and desktop screens.",
   },
   {
     q: "Do you work with clients internationally?",
@@ -376,7 +377,7 @@ const articleTemplate = {
   },
   inLanguage: "en",
   articleSection: "Web Development",
-  keywords: ["website development", "SEO", "React", "Next.js"],
+  keywords: ["website development", "business systems", "React", "TypeScript"],
 };
 
 const graph = {

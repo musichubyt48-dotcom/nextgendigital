@@ -75,15 +75,15 @@ const categoryDetails: ServiceCategoryDetail[] = [
     id: coreServiceCategories[2].id,
     num: coreServiceCategories[2].num,
     title: coreServiceCategories[2].title,
-    tagline: "Google Business Profile Creation & Optimization, Review QR & Search Visibility",
+    tagline: "Google Business Profile Optimization, Digital Review QR & Online Growth",
     overview:
-      "Strengthen how customers discover and trust your business on Google Search and Maps through complete profile setup, optimization, review QR workflows, and campaign support.",
+      "Strengthen how customers discover and trust your business online through Google Business Profile optimization, digital review QR workflows, and campaign support.",
     whoItsFor:
       "Shops, restaurants, clinics, salons, resorts, and service brands seeking stronger online visibility.",
     items: coreServiceCategories[2].items,
     note: "Advertising budget is always separate from service fees. No guaranteed sales or leads claims.",
     ctaText: "Explore Growth Packages",
-    bundle: "Business Growth Plan",
+    bundle: "Business Growth Package",
     icon: TrendingUp,
   },
 ];
@@ -269,7 +269,7 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
               transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] as const }}
               className="lg:col-span-6 flex items-center justify-center py-2 sm:py-4"
             >
-              <div className="relative w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[410px] lg:h-[410px] max-w-full flex items-center justify-center">
+              <div className="relative w-[256px] h-[256px] sm:w-[340px] sm:h-[340px] lg:w-[410px] lg:h-[410px] max-w-full flex items-center justify-center">
                 {/* Subtle Central Ambient Ring Glow */}
                 <div
                   aria-hidden="true"
@@ -755,7 +755,7 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
           </p>
         </motion.div>
 
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
           {filteredServices.map((service, idx) => {
             const IconComponent = service.icon;
 

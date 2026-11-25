@@ -85,15 +85,15 @@ const skillCategories = [
     ],
   },
   {
-    category: "06 / Search Engine Optimization & Security",
-    title: "Technical SEO & Long-Term Resilience",
+    category: "06 / Performance, Accessibility & Security",
+    title: "Speed, Clean Markup & Long-Term Resilience",
     description:
-      "Built from day one so Google indexes your pages properly and customers can find you without expensive ad spending.",
+      "Built from day one so pages load fast across devices, remain accessible, and stay protected against common web vulnerabilities.",
     skills: [
       "95+ Google Core Web Vitals Optimization",
-      "On-Page Semantic Metadata & OpenGraph Tags",
-      "Automated XML Sitemap & Robots.txt Generation",
-      "Schema.org Structured Data (Business & Organization)",
+      "Clean Semantic HTML & OpenGraph Tags",
+      "Accessible Navigation & Keyboard Focus Support",
+      "Structured Business Information & Metadata",
       "Security Audits & Content Delivery Hardening",
     ],
   },

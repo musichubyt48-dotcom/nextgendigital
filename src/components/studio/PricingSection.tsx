@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { PricingCard3D } from "@/components/studio/PricingCard3D";
-import { pricingPlans } from "@/lib/studioCatalog";
+import { websiteDevelopmentPlans, onlineBusinessPackages } from "@/lib/studioCatalog";
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string, budgetRange: string) => void;
@@ -34,19 +34,20 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
                 transition={{ duration: 0.45 }}
                 className="h-px w-6 bg-[#00D285] origin-left"
               />
-              <span>06 / Website Packages &amp; Pricing</span>
+              <span>06 / Website Plans &amp; Business Packages</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl md:text-fluid-section font-display font-bold uppercase text-[#041510] tracking-tight leading-tight">
-              Clear Website{" "}
+              Clear Plans &amp;{" "}
               <span className="underline decoration-[#00D285] decoration-4 underline-offset-8">
                 Packages.
               </span>
             </h2>
 
             <p className="text-xs sm:text-base font-sans text-[#0A241D]/75 max-w-2xl leading-relaxed">
-              Five structured website packages with 1 year domain and hosting included. Maintenance
-              is optional and separate; custom business systems are quoted according to scope.
+              Choose between standalone Website Development plans or complete Online Business
+              Packages — with 1 year domain and hosting included. Maintenance is optional and
+              separate.
             </p>
           </div>
 
@@ -58,7 +59,7 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
             onClick={onExploreFullPricing}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] text-xs font-mono font-bold uppercase tracking-wider group self-start md:self-end cursor-pointer transition-colors shrink-0"
           >
-            <span>Compare Plans &amp; Full Rates</span>
+            <span>Compare Packages &amp; Full Rates</span>
             <ArrowRight
               size={14}
               className="group-hover:translate-x-1 transition-transform text-[#00D285] group-hover:text-[#041510]"
@@ -66,32 +67,89 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
           </motion.button>
         </motion.div>
 
-        {/* Staggered Animated 5 Website Package Cards */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch">
-          {pricingPlans.map((pkg, idx) => (
-            <motion.div
-              key={pkg.id}
-              initial={{
-                opacity: 0,
-                y: shouldReduceMotion ? 0 : 32,
-                scale: shouldReduceMotion ? 1 : 0.96,
-              }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{
-                delay: idx * 0.09,
-                duration: 0.5,
-                ease: [0.16, 1, 0.3, 1] as const,
-              }}
-              className="flex"
-            >
-              <PricingCard3D
-                plan={pkg}
-                compact={true}
-                onSelect={(name, price) => onSelectPlan(name, price)}
-              />
-            </motion.div>
-          ))}
+        {/* Category 1: Standalone Website Development Plans */}
+        <div className="mt-8 sm:mt-12 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#00D285]/12">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#0E744D] font-bold block">
+                Category 01
+              </span>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#041510]">
+                Website Development
+              </h3>
+            </div>
+            <p className="text-xs font-sans text-[#0A241D]/70">
+              Standalone website development plans tailored to your stage and page requirements.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch">
+            {websiteDevelopmentPlans.map((pkg, idx) => (
+              <motion.div
+                key={pkg.id}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 28,
+                  scale: shouldReduceMotion ? 1 : 0.96,
+                }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  delay: idx * 0.07,
+                  duration: 0.48,
+                  ease: [0.16, 1, 0.3, 1] as const,
+                }}
+                className="flex"
+              >
+                <PricingCard3D
+                  plan={pkg}
+                  compact={true}
+                  onSelect={(name, price) => onSelectPlan(name, price)}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Category 2: Online Business Packages */}
+        <div className="mt-12 sm:mt-14 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#00D285]/12">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#0E744D] font-bold block">
+                Category 02
+              </span>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#041510]">
+                Online Business Packages
+              </h3>
+            </div>
+            <p className="text-xs font-sans text-[#0A241D]/70">
+              Complete digital solutions combining website development with business-focused digital
+              services.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+            {onlineBusinessPackages.map((pkg, idx) => (
+              <motion.div
+                key={pkg.id}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 28,
+                  scale: shouldReduceMotion ? 1 : 0.96,
+                }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  delay: idx * 0.09,
+                  duration: 0.5,
+                  ease: [0.16, 1, 0.3, 1] as const,
+                }}
+                className="flex"
+              >
+                <PricingCard3D plan={pkg} onSelect={(name, price) => onSelectPlan(name, price)} />
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* Animated Individual Services, Maintenance & Comparison Callout */}
@@ -108,8 +166,9 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
               Looking for individual services, monthly maintenance, or side-by-side comparison?
             </h4>
             <p className="text-xs sm:text-sm text-[#0A241D]/75 max-w-2xl">
-              View standalone rates starting at ₹499 (Google Review QR System, GBP Setup, Landing
-              Pages), optional Monthly Maintenance plans from ₹499/mo, and full payment policies.
+              View standalone rates starting at ₹499 (Google Review QR System, GBP Setup, Website
+              Development plans), optional Monthly Maintenance plans from ₹499/mo, and full payment
+              policies.
             </p>
           </div>
           <motion.button

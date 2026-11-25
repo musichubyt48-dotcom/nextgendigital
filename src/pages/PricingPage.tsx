@@ -12,8 +12,10 @@ import { FaqSection } from "@/components/studio/FaqSection";
 import { PricingCard3D } from "@/components/studio/PricingCard3D";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import {
-  pricingPlans,
+  websiteDevelopmentPlans,
+  onlineBusinessPackages,
   comparisonTable,
+  websiteComparisonTable,
   individualServices,
   monthlyMaintenancePlans,
   pricingPolicies,
@@ -47,7 +49,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   };
 
   return (
-    <div className="w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00D285] selection:text-[#041510]">
+    <div className="w-full overflow-x-clip flex flex-col bg-[#FAF9F6] selection:bg-[#00D285] selection:text-[#041510]">
       {/* 1. Centered Spotlight Pricing Hero with Subtle Growth Sign Background */}
       <section className="pt-28 pb-16 sm:pt-36 sm:pb-22 md:pt-40 md:pb-26 bg-[#041510] text-white border-b border-[#00D285]/15 relative overflow-hidden">
         {/* Background Growth Sign SVG (Ascending Bars + Rising Growth Trendline Arrow) */}
@@ -218,9 +220,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] as const }}
             className="text-sm sm:text-base md:text-lg font-sans text-[#E8F7EE]/90 max-w-2xl mx-auto leading-relaxed"
           >
-            Straightforward website packages, individual digital presence services, and optional
-            monthly support — tailored for businesses at any stage. One year of domain and hosting
-            included in every website package.
+            Standalone Website Development plans, complete Online Business Packages, individual
+            services, and optional monthly support — tailored for businesses at any stage. One year
+            of domain and hosting included in stated website plans and packages.
           </motion.p>
 
           <motion.div
@@ -250,7 +252,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
         </div>
       </section>
 
-      {/* 2. WEBSITE PACKAGES GRID */}
+      {/* 2. CATEGORY 1: WEBSITE DEVELOPMENT */}
       <section
         id="pricing-packages-grid"
         className="py-12 sm:py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full scroll-mt-20"
@@ -264,19 +266,23 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
         >
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#0E744D] font-bold block">
-              01 / Website Packages
+              01 / Website Development
             </span>
             <h2 className="font-display font-bold text-xl sm:text-2xl text-[#041510]">
-              Choose Your Website Package
+              Website Development
             </h2>
+            <p className="text-xs sm:text-sm font-sans text-[#0A241D]/75 mt-1">
+              Standalone website development plans structured around your pages, features, and
+              business goals.
+            </p>
           </div>
-          <div className="text-xs font-mono text-[#0A241D]/70">
+          <div className="text-xs font-mono text-[#0A241D]/70 shrink-0">
             50% advance to start · Remaining 50% before handover
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch">
-          {pricingPlans.map((pkg, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch">
+          {websiteDevelopmentPlans.map((pkg, idx) => (
             <motion.div
               key={pkg.id}
               initial={{
@@ -303,186 +309,198 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
         </div>
       </section>
 
-      {/* 3. COMPARE PLANS TABLE */}
-      <section className="py-10 sm:py-16 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 w-full">
+      {/* 3. CATEGORY 2: ONLINE BUSINESS PACKAGES */}
+      <section className="py-12 sm:py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#00D285]/15">
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] as const }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#00D285]/15 pb-4 mb-8"
+        >
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0E744D] font-bold block">
+              02 / Online Business Packages
+            </span>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#041510]">
+              Online Business Packages
+            </h2>
+            <p className="text-xs sm:text-sm font-sans text-[#0A241D]/75 mt-1">
+              Complete digital solutions combining website development with business-focused digital
+              services.
+            </p>
+          </div>
+          <div className="text-xs font-mono text-[#0A241D]/70 shrink-0">
+            1-Year Domain &amp; Hosting Included · Digital Services Integrated
+          </div>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+          {onlineBusinessPackages.map((pkg, idx) => (
+            <motion.div
+              key={pkg.id}
+              initial={{
+                opacity: 0,
+                y: shouldReduceMotion ? 0 : 28,
+                scale: shouldReduceMotion ? 1 : 0.96,
+              }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                delay: idx * 0.09,
+                duration: 0.5,
+                ease: [0.16, 1, 0.3, 1] as const,
+              }}
+              className="flex"
+            >
+              <PricingCard3D
+                plan={pkg}
+                onSelect={(planName, price) => handleSelectPlan(planName, price)}
+              />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. COMPARE PACKAGES & WEBSITE PLANS TABLES */}
+      <section className="py-10 sm:py-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full space-y-8 sm:space-y-10">
+        {/* Table A: Online Business Packages Comparison (Real Table on Mobile, Tablet & Desktop) */}
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] as const }}
-          className="bg-white rounded-2xl p-4 sm:p-8 md:p-10 border border-[#00D285]/20 shadow-sm"
+          className="bg-white rounded-2xl p-3 sm:p-7 md:p-10 border border-[#00D285]/20 shadow-sm"
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[#00D285]/15">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-8 pb-4 border-b border-[#00D285]/15">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-px w-5 bg-[#0E744D]/60" />
                 <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0E744D]">
-                  02 / Compare Packages
+                  03 / Compare Packages
                 </span>
               </div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#041510] tracking-tight">
-                Side-by-Side Package Comparison
+              <h3 className="font-display font-bold text-xl sm:text-3xl text-[#041510] tracking-tight">
+                Side-by-Side Online Business Package Comparison
               </h3>
               <p className="text-xs sm:text-sm text-[#0A241D]/75 font-sans max-w-2xl">
-                Compare included deliverables across our five website packages. Optional maintenance
-                and custom integrations are quoted separately.
+                Compare deliverables across our three Online Business Packages. Optional maintenance
+                and custom systems outside package scope are quoted separately.
               </p>
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-md bg-[#00D285]/10 border border-[#00D285]/20 px-3 py-1 text-xs font-mono font-bold text-[#0E744D] md:hidden select-none">
-              <span>← Swipe to compare all 5 plans →</span>
             </div>
           </div>
 
-          <div className="w-full max-w-full overflow-x-auto overscroll-x-contain touch-pan-x rounded-xl pb-2">
-            <table className="w-full text-left text-xs font-mono min-w-[900px] border-collapse">
+          <div className="w-full rounded-xl border border-[#00D285]/20 overflow-hidden">
+            <table className="w-full table-fixed sm:table-auto text-left font-mono border-collapse">
               <thead>
-                <tr className="border-b border-[#00D285]/20 text-[#041510] uppercase">
-                  <th className="py-4 px-3 sm:px-4 font-bold w-[22%] min-w-[180px] align-bottom">
-                    <span className="text-[11px] text-[#0A241D]/60 block font-semibold">
+                <tr className="border-b border-[#00D285]/20 text-[#041510] uppercase bg-[#F4FAF6]">
+                  <th className="py-2.5 px-1.5 sm:py-4 sm:px-4 font-bold w-[36%] sm:w-[34%] align-bottom border-r border-[#00D285]/15">
+                    <span className="hidden sm:block text-[10px] text-[#0A241D]/60 font-semibold">
                       PACKAGE COMPARISON
                     </span>
-                    <span className="text-sm font-bold text-[#041510]">Included Feature</span>
-                  </th>
-
-                  <th className="py-4 px-3 sm:px-4 text-center w-[15%] min-w-[130px] align-bottom">
-                    <span className="text-[10px] text-[#0A241D]/60 block">1 FOCUSED PAGE</span>
-                    <div className="font-display font-bold text-sm sm:text-base text-[#041510]">
-                      Landing Page
-                    </div>
-                    <div className="mt-1 font-bold text-base text-[#041510] tabular-nums">
-                      ₹2,999
-                    </div>
-                  </th>
-
-                  <th className="py-4 px-3 sm:px-4 text-center w-[15%] min-w-[130px] align-bottom">
-                    <span className="text-[10px] text-[#0A241D]/60 block">UP TO 5 PAGES</span>
-                    <div className="font-display font-bold text-sm sm:text-base text-[#041510]">
-                      Starter Website
-                    </div>
-                    <div className="mt-1 font-bold text-base text-[#041510] tabular-nums">
-                      ₹4,999
-                    </div>
-                  </th>
-
-                  <th className="py-4 px-3 sm:px-4 text-center w-[17%] min-w-[145px] bg-[#06211A] text-white rounded-t-xl border-t-2 border-x-2 border-[#00D285] align-bottom">
-                    <span className="inline-block text-[9px] font-bold text-[#041510] bg-[#00D285] px-2 py-0.5 rounded mb-1">
-                      MAIN LAUNCH PACKAGE
+                    <span className="text-[10px] sm:text-sm font-bold text-[#041510] leading-tight block">
+                      Feature
                     </span>
-                    <div className="font-display font-extrabold text-sm sm:text-base text-white">
+                  </th>
+
+                  <th className="py-2.5 px-1 sm:py-4 sm:px-4 text-center w-[21%] sm:w-[22%] align-bottom border-r border-[#00D285]/15">
+                    <span className="text-[8px] sm:text-[10px] text-[#0A241D]/60 block">
+                      PKG 01
+                    </span>
+                    <div className="font-display font-bold text-[10px] sm:text-sm md:text-base text-[#041510] leading-tight">
                       Online Presence
                     </div>
-                    <div className="mt-1 font-extrabold text-base text-[#00D285] tabular-nums">
+                    <div className="mt-0.5 sm:mt-1 font-bold text-[11px] sm:text-base text-[#041510] tabular-nums">
                       ₹5,999
                     </div>
                   </th>
 
-                  <th className="py-4 px-3 sm:px-4 text-center w-[15%] min-w-[130px] align-bottom">
-                    <span className="text-[10px] text-[#0A241D]/60 block">8–10 PAGES</span>
-                    <div className="font-display font-bold text-sm sm:text-base text-[#041510]">
+                  <th className="py-2.5 px-1 sm:py-4 sm:px-4 text-center w-[22%] sm:w-[22%] bg-[#06211A] text-white border-x-2 border-t-2 border-[#00D285] align-bottom">
+                    <span className="inline-block text-[7.5px] sm:text-[9px] font-bold text-[#041510] bg-[#00D285] px-1 sm:px-2 py-0.5 rounded mb-0.5 sm:mb-1">
+                      <span className="sm:hidden">POPULAR</span>
+                      <span className="hidden sm:inline">PACKAGE 02 · POPULAR</span>
+                    </span>
+                    <div className="font-display font-extrabold text-[10px] sm:text-sm md:text-base text-white leading-tight">
                       Business Growth
                     </div>
-                    <div className="mt-1 font-bold text-base text-[#041510] tabular-nums">
-                      ₹7,999
+                    <div className="mt-0.5 sm:mt-1 font-extrabold text-[11px] sm:text-base text-[#00D285] tabular-nums">
+                      ₹12,999
                     </div>
                   </th>
 
-                  <th className="py-4 px-3 sm:px-4 text-center w-[16%] min-w-[130px] align-bottom">
-                    <span className="text-[10px] text-[#0A241D]/60 block">CUSTOM SCOPE</span>
-                    <div className="font-display font-bold text-sm sm:text-base text-[#041510]">
+                  <th className="py-2.5 px-1 sm:py-4 sm:px-4 text-center w-[21%] sm:w-[22%] align-bottom">
+                    <span className="text-[8px] sm:text-[10px] text-[#0A241D]/60 block">
+                      <span className="sm:hidden">PKG 03</span>
+                      <span className="hidden sm:inline">PACKAGE 03 · COMPLETE</span>
+                    </span>
+                    <div className="font-display font-bold text-[10px] sm:text-sm md:text-base text-[#041510] leading-tight">
                       Advanced Growth
                     </div>
-                    <div className="mt-1 font-bold text-base text-[#041510] tabular-nums">
-                      ₹11,999+
+                    <div className="mt-0.5 sm:mt-1 font-bold text-[11px] sm:text-base text-[#041510] tabular-nums">
+                      ₹19,999
                     </div>
                   </th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#00D285]/10 font-mono text-xs">
+              <tbody className="divide-y divide-[#00D285]/12 font-mono text-[9.5px] sm:text-xs">
                 {comparisonTable.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#F4FAF6] transition-colors">
-                    <td className="py-3 px-3 sm:px-4 font-medium text-[#041510] leading-snug">
+                  <tr key={idx} className="hover:bg-[#F4FAF6]/80 transition-colors">
+                    <td className="py-2 px-1.5 sm:py-3 sm:px-4 font-semibold sm:font-medium text-[#041510] leading-tight sm:leading-snug border-r border-[#00D285]/12 break-words">
                       {row.feature}
                     </td>
 
-                    <td className="py-3 px-3 sm:px-4 text-center text-[#0A241D]/80">
-                      {typeof row.landingPage === "boolean" ? (
-                        row.landingPage ? (
-                          <div className="flex justify-center">
-                            <span className="h-5 w-5 rounded-md bg-[#00D285]/15 text-[#0E744D] flex items-center justify-center">
-                              <Check size={13} strokeWidth={3} />
-                            </span>
-                          </div>
-                        ) : (
-                          <span className="text-[#0A241D]/30 font-bold">—</span>
-                        )
-                      ) : (
-                        <span className="font-semibold text-[#041510]">{row.landingPage}</span>
-                      )}
-                    </td>
-
-                    <td className="py-3 px-3 sm:px-4 text-center text-[#0A241D]/80">
-                      {typeof row.starter === "boolean" ? (
-                        row.starter ? (
-                          <div className="flex justify-center">
-                            <span className="h-5 w-5 rounded-md bg-[#00D285]/15 text-[#0E744D] flex items-center justify-center">
-                              <Check size={13} strokeWidth={3} />
-                            </span>
-                          </div>
-                        ) : (
-                          <span className="text-[#0A241D]/30 font-bold">—</span>
-                        )
-                      ) : (
-                        <span className="font-semibold text-[#041510]">{row.starter}</span>
-                      )}
-                    </td>
-
-                    <td className="py-3 px-3 sm:px-4 text-center bg-[#06211A] text-white border-x-2 border-[#00D285]/80 font-semibold">
+                    <td className="py-2 px-1 sm:py-3 sm:px-4 text-center text-[#0A241D]/80 border-r border-[#00D285]/12 align-middle">
                       {typeof row.onlinePresence === "boolean" ? (
                         row.onlinePresence ? (
                           <div className="flex justify-center">
-                            <span className="h-5 w-5 rounded-md bg-[#00D285] text-[#041510] flex items-center justify-center">
-                              <Check size={13} strokeWidth={3.5} />
+                            <span className="h-4 w-4 sm:h-5 sm:w-5 rounded bg-[#00D285]/15 text-[#0E744D] flex items-center justify-center">
+                              <Check size={11} strokeWidth={3} />
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-[#0A241D]/30 font-bold">—</span>
+                        )
+                      ) : (
+                        <span className="font-semibold text-[#041510] leading-tight block break-words">
+                          {row.onlinePresence}
+                        </span>
+                      )}
+                    </td>
+
+                    <td className="py-2 px-1 sm:py-3 sm:px-4 text-center bg-[#06211A] text-white border-x-2 border-[#00D285]/80 font-semibold align-middle">
+                      {typeof row.businessGrowth === "boolean" ? (
+                        row.businessGrowth ? (
+                          <div className="flex justify-center">
+                            <span className="h-4 w-4 sm:h-5 sm:w-5 rounded bg-[#00D285] text-[#041510] flex items-center justify-center">
+                              <Check size={11} strokeWidth={3.5} />
                             </span>
                           </div>
                         ) : (
                           <span className="text-white/30 font-bold">—</span>
                         )
                       ) : (
-                        <span className="text-[#00D285] font-bold">{row.onlinePresence}</span>
+                        <span className="text-[#00D285] font-bold leading-tight block break-words">
+                          {row.businessGrowth}
+                        </span>
                       )}
                     </td>
 
-                    <td className="py-3 px-3 sm:px-4 text-center text-[#0A241D]/80">
-                      {typeof row.businessGrowth === "boolean" ? (
-                        row.businessGrowth ? (
-                          <div className="flex justify-center">
-                            <span className="h-5 w-5 rounded-md bg-[#00D285]/15 text-[#0E744D] flex items-center justify-center">
-                              <Check size={13} strokeWidth={3} />
-                            </span>
-                          </div>
-                        ) : (
-                          <span className="text-[#0A241D]/30 font-bold">—</span>
-                        )
-                      ) : (
-                        <span className="font-semibold text-[#041510]">{row.businessGrowth}</span>
-                      )}
-                    </td>
-
-                    <td className="py-3 px-3 sm:px-4 text-center text-[#0A241D]/80">
+                    <td className="py-2 px-1 sm:py-3 sm:px-4 text-center text-[#0A241D]/80 align-middle">
                       {typeof row.advancedGrowth === "boolean" ? (
                         row.advancedGrowth ? (
                           <div className="flex justify-center">
-                            <span className="h-5 w-5 rounded-md bg-[#00D285]/15 text-[#0E744D] flex items-center justify-center">
-                              <Check size={13} strokeWidth={3} />
+                            <span className="h-4 w-4 sm:h-5 sm:w-5 rounded bg-[#00D285]/15 text-[#0E744D] flex items-center justify-center">
+                              <Check size={11} strokeWidth={3} />
                             </span>
                           </div>
                         ) : (
                           <span className="text-[#0A241D]/30 font-bold">—</span>
                         )
                       ) : (
-                        <span className="font-semibold text-[#041510]">{row.advancedGrowth}</span>
+                        <span className="font-semibold text-[#041510] leading-tight block break-words">
+                          {row.advancedGrowth}
+                        </span>
                       )}
                     </td>
                   </tr>
@@ -490,58 +508,270 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               </tbody>
 
               <tfoot>
-                <tr className="border-t-2 border-[#00D285]/20">
-                  <td className="py-4 px-3 sm:px-4 text-xs font-mono text-[#0A241D]/65 font-medium">
-                    Select package to enquire
+                <tr className="border-t-2 border-[#00D285]/20 bg-[#F4FAF6]">
+                  <td className="py-2.5 px-1.5 sm:py-4 sm:px-4 text-[9.5px] sm:text-xs font-mono text-[#0A241D]/70 font-semibold border-r border-[#00D285]/12">
+                    <span className="sm:hidden">Choose plan</span>
+                    <span className="hidden sm:inline">Select package to enquire</span>
                   </td>
 
-                  <td className="py-4 px-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Professional Landing Page", "₹2,999")}
-                      className="w-full py-2 px-2.5 rounded-lg font-mono text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
-                    >
-                      Select
-                    </button>
-                  </td>
-
-                  <td className="py-4 px-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Starter Website Plan", "₹4,999")}
-                      className="w-full py-2 px-2.5 rounded-lg font-mono text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
-                    >
-                      Select
-                    </button>
-                  </td>
-
-                  <td className="py-4 px-2 text-center bg-[#06211A] border-x-2 border-b-2 border-[#00D285] rounded-b-xl">
+                  <td className="py-2.5 px-1 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
                     <button
                       type="button"
                       onClick={() => handleSelectPlan("Online Presence Package", "₹5,999")}
-                      className="w-full py-2.5 px-3 rounded-lg font-mono text-[11px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer"
+                      className="w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer leading-tight"
                     >
-                      Select Launch Pack
+                      <span className="sm:hidden">Select</span>
+                      <span className="hidden sm:inline">Select Online Presence</span>
                     </button>
                   </td>
 
-                  <td className="py-4 px-2 text-center">
+                  <td className="py-2.5 px-1 sm:py-4 sm:px-2 text-center bg-[#06211A] border-x-2 border-b-2 border-[#00D285]">
                     <button
                       type="button"
-                      onClick={() => handleSelectPlan("Business Growth Plan", "₹7,999")}
-                      className="w-full py-2 px-2.5 rounded-lg font-mono text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                      onClick={() => handleSelectPlan("Business Growth Package", "₹12,999")}
+                      className="w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer leading-tight"
+                    >
+                      <span className="sm:hidden">Select</span>
+                      <span className="hidden sm:inline">Select Business Growth</span>
+                    </button>
+                  </td>
+
+                  <td className="py-2.5 px-1 sm:py-4 sm:px-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPlan("Advanced Growth Package", "₹19,999")}
+                      className="w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer leading-tight"
+                    >
+                      <span className="sm:hidden">Select</span>
+                      <span className="hidden sm:inline">Select Advanced Growth</span>
+                    </button>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </motion.div>
+
+        {/* Table B: Website Development Plans Comparison Table */}
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] as const }}
+          className="bg-white rounded-2xl p-3 sm:p-7 md:p-10 border border-[#00D285]/20 shadow-sm"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 sm:mb-8 pb-4 border-b border-[#00D285]/15">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-px w-5 bg-[#0E744D]/60" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0E744D]">
+                  04 / Compare Website Plans
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-xl sm:text-3xl text-[#041510] tracking-tight">
+                Side-by-Side Website Development Plan Comparison
+              </h3>
+              <p className="text-xs sm:text-sm text-[#0A241D]/75 font-sans max-w-2xl">
+                Compare all 5 standalone Website Development plans — from single-page landing sites
+                to our popular multi-page Business Website Plan and custom Advanced Website Plan
+                with a dedicated admin panel.
+              </p>
+            </div>
+            <span className="lg:hidden text-[10px] font-mono uppercase tracking-wider text-[#0E744D] font-bold shrink-0">
+              Swipe table to view all 5 plans →
+            </span>
+          </div>
+
+          <div className="w-full overflow-x-auto overscroll-x-contain rounded-xl border border-[#00D285]/20">
+            <table className="w-full min-w-[600px] lg:min-w-full text-left font-mono border-collapse">
+              <thead>
+                <tr className="border-b border-[#00D285]/20 text-[#041510] uppercase bg-[#F4FAF6]">
+                  <th className="sticky left-0 z-10 bg-[#F4FAF6] py-3 px-2.5 sm:py-4 sm:px-4 font-bold w-[145px] sm:w-[200px] lg:w-[24%] align-bottom border-r border-[#00D285]/20 shadow-[2px_0_8px_rgba(4,21,16,0.04)]">
+                    <span className="text-[9px] sm:text-[10px] text-[#0A241D]/60 block font-semibold">
+                      WEBSITE PLANS
+                    </span>
+                    <span className="text-[11px] sm:text-sm font-bold text-[#041510]">
+                      Included Feature
+                    </span>
+                  </th>
+
+                  <th className="py-3 px-2 sm:py-4 sm:px-3 text-center w-[95px] sm:w-[15%] align-bottom border-r border-[#00D285]/12">
+                    <span className="text-[8.5px] sm:text-[9.5px] text-[#0A241D]/60 block">
+                      1 PAGE
+                    </span>
+                    <div className="font-display font-bold text-[11px] sm:text-sm text-[#041510] leading-tight">
+                      Landing Page
+                    </div>
+                    <div className="mt-1 font-bold text-xs sm:text-base text-[#041510] tabular-nums">
+                      ₹2,999
+                    </div>
+                  </th>
+
+                  <th className="py-3 px-2 sm:py-4 sm:px-3 text-center w-[95px] sm:w-[15%] align-bottom border-r border-[#00D285]/12">
+                    <span className="text-[8.5px] sm:text-[9.5px] text-[#0A241D]/60 block">
+                      UP TO 5 PAGES
+                    </span>
+                    <div className="font-display font-bold text-[11px] sm:text-sm text-[#041510] leading-tight">
+                      Starter Plan
+                    </div>
+                    <div className="mt-1 font-bold text-xs sm:text-base text-[#041510] tabular-nums">
+                      ₹4,999
+                    </div>
+                  </th>
+
+                  <th className="py-3 px-2 sm:py-4 sm:px-3 text-center w-[95px] sm:w-[15%] align-bottom border-r border-[#00D285]/12">
+                    <span className="text-[8.5px] sm:text-[9.5px] text-[#0A241D]/60 block">
+                      ONLINE STORE
+                    </span>
+                    <div className="font-display font-bold text-[11px] sm:text-sm text-[#041510] leading-tight">
+                      E-commerce
+                    </div>
+                    <div className="mt-1 font-bold text-xs sm:text-base text-[#041510] tabular-nums">
+                      ₹9,999
+                    </div>
+                  </th>
+
+                  <th className="py-3 px-2 sm:py-4 sm:px-3 text-center w-[110px] sm:w-[16%] bg-[#06211A] text-white border-x-2 border-t-2 border-[#00D285] align-bottom">
+                    <span className="inline-block text-[8px] sm:text-[9px] font-bold text-[#041510] bg-[#00D285] px-1.5 py-0.5 rounded mb-1">
+                      POPULAR
+                    </span>
+                    <div className="font-display font-extrabold text-[11px] sm:text-sm text-white leading-tight">
+                      Business Website
+                    </div>
+                    <div className="mt-1 font-extrabold text-xs sm:text-base text-[#00D285] tabular-nums">
+                      ₹10,999
+                    </div>
+                  </th>
+
+                  <th className="py-3 px-2 sm:py-4 sm:px-3 text-center w-[105px] sm:w-[15%] align-bottom">
+                    <span className="text-[8.5px] sm:text-[9.5px] text-[#0E744D] font-bold block">
+                      + ADMIN PANEL
+                    </span>
+                    <div className="font-display font-bold text-[11px] sm:text-sm text-[#041510] leading-tight">
+                      Advanced Plan
+                    </div>
+                    <div className="mt-1 font-bold text-xs sm:text-base text-[#041510] tabular-nums">
+                      ₹15,999+
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-[#00D285]/12 font-mono text-[10px] sm:text-xs">
+                {websiteComparisonTable.map((row, idx) => {
+                  const renderCell = (val: boolean | string, isHighlighted: boolean) => {
+                    if (typeof val === "boolean") {
+                      if (val) {
+                        return (
+                          <div className="flex justify-center">
+                            <span
+                              className={`h-4 w-4 sm:h-5 sm:w-5 rounded flex items-center justify-center ${
+                                isHighlighted
+                                  ? "bg-[#00D285] text-[#041510]"
+                                  : "bg-[#00D285]/15 text-[#0E744D]"
+                              }`}
+                            >
+                              <Check size={11} strokeWidth={isHighlighted ? 3.5 : 3} />
+                            </span>
+                          </div>
+                        );
+                      }
+                      return (
+                        <span
+                          className={`font-bold ${
+                            isHighlighted ? "text-white/30" : "text-[#0A241D]/30"
+                          }`}
+                        >
+                          —
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        className={`leading-tight block ${
+                          isHighlighted
+                            ? "text-[#00D285] font-bold"
+                            : "font-semibold text-[#041510]"
+                        }`}
+                      >
+                        {val}
+                      </span>
+                    );
+                  };
+
+                  return (
+                    <tr key={idx} className="group hover:bg-[#F4FAF6] transition-colors">
+                      <td className="sticky left-0 z-10 bg-white group-hover:bg-[#F4FAF6] transition-colors py-2.5 px-2.5 sm:py-3 sm:px-4 font-semibold sm:font-medium text-[#041510] leading-tight sm:leading-snug border-r border-[#00D285]/20 shadow-[2px_0_8px_rgba(4,21,16,0.04)]">
+                        {row.feature}
+                      </td>
+                      <td className="py-2.5 px-2 sm:py-3 sm:px-3 text-center border-r border-[#00D285]/12">
+                        {renderCell(row.landingPage, false)}
+                      </td>
+                      <td className="py-2.5 px-2 sm:py-3 sm:px-3 text-center border-r border-[#00D285]/12">
+                        {renderCell(row.starter, false)}
+                      </td>
+                      <td className="py-2.5 px-2 sm:py-3 sm:px-3 text-center border-r border-[#00D285]/12">
+                        {renderCell(row.ecommerce, false)}
+                      </td>
+                      <td className="py-2.5 px-2 sm:py-3 sm:px-3 text-center bg-[#06211A] text-white border-x-2 border-[#00D285]/80">
+                        {renderCell(row.business, true)}
+                      </td>
+                      <td className="py-2.5 px-2 sm:py-3 sm:px-3 text-center">
+                        {renderCell(row.advanced, false)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+
+              <tfoot>
+                <tr className="border-t-2 border-[#00D285]/20 bg-[#F4FAF6]">
+                  <td className="sticky left-0 z-10 bg-[#F4FAF6] py-3 px-2.5 sm:py-4 sm:px-4 text-[10px] sm:text-xs font-mono text-[#0A241D]/70 font-semibold border-r border-[#00D285]/20 shadow-[2px_0_8px_rgba(4,21,16,0.04)]">
+                    Select website plan
+                  </td>
+                  <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPlan("Professional Landing Page", "₹2,999")}
+                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                     >
                       Select
                     </button>
                   </td>
-
-                  <td className="py-4 px-2 text-center">
+                  <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
                     <button
                       type="button"
-                      onClick={() => handleSelectPlan("Advanced Growth Plan", "₹11,999+")}
-                      className="w-full py-2 px-2.5 rounded-lg font-mono text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                      onClick={() => handleSelectPlan("Starter Website Plan", "₹4,999")}
+                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                     >
-                      Custom Quote
+                      Select
+                    </button>
+                  </td>
+                  <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPlan("E-commerce Website", "₹9,999")}
+                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    >
+                      Select
+                    </button>
+                  </td>
+                  <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center bg-[#06211A] border-x-2 border-b-2 border-[#00D285]">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPlan("Business Website Plan", "₹10,999")}
+                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer"
+                    >
+                      Select
+                    </button>
+                  </td>
+                  <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPlan("Advanced Website Plan", "₹15,999+")}
+                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    >
+                      Select
                     </button>
                   </td>
                 </tr>
@@ -551,7 +781,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
         </motion.div>
       </section>
 
-      {/* 4. INDIVIDUAL SERVICES & PRICING */}
+      {/* 5. INDIVIDUAL SERVICES & PRICING */}
       <section className="py-12 sm:py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#00D285]/15">
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
@@ -564,15 +794,15 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             <div className="inline-flex items-center gap-2.5">
               <span className="h-px w-6 bg-[#0E744D]/60" />
               <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#0E744D] font-bold">
-                03 / Individual Services &amp; Pricing
+                05 / Individual Services &amp; Pricing
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold uppercase text-[#041510] tracking-tight">
               Standalone Services &amp; Rates
             </h2>
             <p className="text-xs sm:text-sm md:text-base font-sans text-[#0A241D]/75 max-w-2xl">
-              Need a single landing page, Google Business Profile setup, review QR system, or
-              bespoke software quote? Book individual services directly.
+              Need a single website plan, Google Business Profile setup, digital review QR system,
+              or custom system quote? Book individual services directly.
             </p>
           </div>
         </motion.div>
@@ -629,7 +859,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
         </div>
       </section>
 
-      {/* 5. MONTHLY MAINTENANCE PLANS */}
+      {/* 6. MONTHLY MAINTENANCE PLANS */}
       <section className="py-12 sm:py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#00D285]/15">
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
@@ -641,7 +871,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <div className="inline-flex items-center gap-2.5">
             <span className="h-px w-6 bg-[#0E744D]/60" />
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#0E744D] font-bold">
-              04 / Monthly Maintenance Plans
+              06 / Monthly Maintenance Plans
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold uppercase text-[#041510] tracking-tight">
@@ -653,7 +883,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {monthlyMaintenancePlans.map((plan, idx) => (
             <motion.div
               key={plan.id}
@@ -709,7 +939,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
         </div>
       </section>
 
-      {/* 6. PRICING & BUSINESS POLICIES */}
+      {/* 7. PRICING & BUSINESS POLICIES */}
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-[#00D285]/15">
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
@@ -723,7 +953,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <FileText size={18} className="text-[#0E744D] shrink-0" />
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-[#0E744D] font-bold block">
-                  05 / Pricing &amp; Business Policies
+                  07 / Pricing &amp; Business Policies
                 </span>
                 <h2 className="font-display font-bold text-xl sm:text-2xl text-[#041510]">
                   Payment Terms &amp; Scope Policy
