@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X, ArrowRight, Phone, MessageCircle, Instagram } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
@@ -18,18 +18,42 @@ const navLinks = [
 
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastScrollYRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    lastScrollYRef.current = Math.max(0, window.scrollY);
+    setIsVisible(true);
+  }, [currentPath]);
+
+  useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      const currentScrollY = Math.max(0, window.scrollY);
+      setIsScrolled(currentScrollY > 24);
+
+      if (mobileMenuOpen || currentScrollY < 72) {
+        setIsVisible(true);
+        lastScrollYRef.current = currentScrollY;
+        return;
+      }
+
+      const delta = currentScrollY - lastScrollYRef.current;
+      if (delta > 6) {
+        setIsVisible(false);
+        lastScrollYRef.current = currentScrollY;
+      } else if (delta < -6) {
+        setIsVisible(true);
+        lastScrollYRef.current = currentScrollY;
+      }
     };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -43,9 +67,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   }, [mobileMenuOpen]);
 
   const cleanCurrentPath = currentPath.split("?")[0].split("#")[0] || "/";
+  const isNavVisible = isVisible || mobileMenuOpen;
 
   const handleLinkClick = (path: string) => {
     setMobileMenuOpen(false);
+    setIsVisible(true);
     onNavigate(path);
   };
 
@@ -54,10 +80,21 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
       {/* Centered Floating White Capsule Navigation Bar */}
       <header className="fixed top-3.5 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none flex justify-center">
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -20, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ type: "spring", stiffness: 280, damping: 26 }}
-          className={`pointer-events-auto relative w-full max-w-5xl rounded-full p-1.5 sm:p-2 backdrop-blur-xl transition-all duration-300 flex items-center justify-between gap-2 sm:gap-4 ${
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -24, scale: 0.97 }}
+          animate={
+            isNavVisible
+              ? { opacity: 1, y: 0, scale: 1 }
+              : shouldReduceMotion
+                ? { opacity: 0, y: 0, scale: 1 }
+                : { opacity: 0, y: -110, scale: 0.97 }
+          }
+          transition={
+            shouldReduceMotion ? { duration: 0.15 } : { duration: 0.34, ease: [0.16, 1, 0.3, 1] }
+          }
+          aria-hidden={!isNavVisible}
+          className={`relative w-full max-w-5xl rounded-full p-1.5 sm:p-2 backdrop-blur-xl transition-colors duration-300 flex items-center justify-between gap-2 sm:gap-4 ${
+            isNavVisible ? "pointer-events-auto" : "pointer-events-none"
+          } ${
             isScrolled
               ? "bg-white/95 border border-[#041510]/15 shadow-[0_18px_46px_rgba(4,21,16,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]"
               : "bg-white/98 border border-[#041510]/10 shadow-[0_14px_38px_rgba(4,21,16,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
