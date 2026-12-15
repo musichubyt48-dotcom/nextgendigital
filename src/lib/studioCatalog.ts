@@ -1,5 +1,5 @@
-import infinityStoreImg from "@/assets/images/regenerated_image_1795359940082.png";
-import fitnessGymImg from "@/assets/images/regenerated_image_1795359942627.png";
+import infinityStoreImg from "@/assets/opt/infinity_store.webp";
+import fitnessGymImg from "@/assets/opt/fitness_gym.webp";
 import constructionImg from "@/assets/project-construction.webp";
 
 export interface PricingPlan {
@@ -544,7 +544,7 @@ export const coreServicesList: CoreServiceItem[] = [
       "Fast mobile load & responsive layout",
       "Direct WhatsApp & enquiry capture",
     ],
-    image: "/assets/aistudio/landing_page_1_7f2ec674.jpg",
+    image: "/assets/opt/landing_page.webp",
     imageBg: "#041510",
     ctaLabel: "Enquire Landing Page",
     ctaPath: "/start-a-project?bundle=Professional%20Landing%20Page",
@@ -562,7 +562,7 @@ export const coreServicesList: CoreServiceItem[] = [
       "Google Maps & enquiry routing setup",
       "1-year domain & hosting included in plans",
     ],
-    image: "/assets/aistudio/business_website_b2a38a8a.jpg",
+    image: "/assets/opt/business_website.webp",
     imageBg: "#041510",
     ctaLabel: "View Website Plans",
     ctaPath: "/pricing",
@@ -580,7 +580,7 @@ export const coreServicesList: CoreServiceItem[] = [
       "Mobile-first shopping & order/WhatsApp flow",
       "Manageable inventory & product showcase",
     ],
-    image: "/assets/aistudio/queen_gallery_9443f701.png",
+    image: "/assets/opt/queen_gallery.webp",
     imageBg: "#06211A",
     ctaLabel: "Discuss Storefront",
     ctaPath: "/start-a-project?bundle=E-commerce%20Website",
@@ -598,7 +598,7 @@ export const coreServicesList: CoreServiceItem[] = [
       "Smooth GPU-friendly interactive animations",
       "Tailored multi-page user journeys",
     ],
-    image: "/assets/aistudio/premium_websitre_1_494c4b9b.jpg",
+    image: "/assets/opt/premium_website.webp",
     imageBg: "#041510",
     ctaLabel: "Plan Custom Website",
     ctaPath: "/start-a-project?bundle=Advanced%20Website%20Plan",
@@ -616,7 +616,7 @@ export const coreServicesList: CoreServiceItem[] = [
       "Digital Google Review QR code & short link setup",
       "Google Maps & social profile integration",
     ],
-    image: "/assets/aistudio/google_business_profile_17e2b124.jpg",
+    image: "/assets/opt/google_business_profile.webp",
     imageBg: "#FFFFFF",
     ctaLabel: "Explore Online Packages",
     ctaPath: "/start-a-project?bundle=Business%20Growth%20Package",
@@ -634,7 +634,7 @@ export const coreServicesList: CoreServiceItem[] = [
       "Role-based admin panels & CRM tracking",
       "Scoped around operational feasibility",
     ],
-    image: "/assets/aistudio/custom_software___system_605bda81.png",
+    image: "/assets/opt/custom_software.webp",
     imageBg: "#06211A",
     ctaLabel: "Request Custom Scope",
     ctaPath: "/start-a-project?bundle=Custom",
@@ -647,35 +647,35 @@ export const projectsData: ProjectItem[] = [
     title: "Queen Gallery",
     category: "E-Commerce",
     liveUrl: "https://queen-gallery.vercel.app/",
-    image: "/assets/aistudio/queen_gallery_9443f701.png",
+    image: "/assets/opt/queen_gallery.webp",
   },
   {
     id: "gayatri-dental",
     title: "Gayatri Dental Clinic",
     category: "Healthcare",
     liveUrl: "https://gayatri-dental-clinic.vercel.app/",
-    image: "/assets/aistudio/gyatri_dental_d2554205.png",
+    image: "/assets/opt/gayatri_dental.webp",
   },
   {
     id: "roofpro-dallas",
     title: "Roofpro Dallas",
     category: "Construction & Roofing",
     liveUrl: "https://dallas-roofing-orcin.vercel.app/",
-    image: "/assets/aistudio/dallas_roofing_5798c35d.png",
+    image: "/assets/opt/dallas_roofing.webp",
   },
   {
     id: "chetan-dance",
     title: "Chetan Dance & Fitness Studio",
     category: "Fitness",
     liveUrl: "https://chetan-dance-fitness-studio.vercel.app/",
-    image: "/assets/aistudio/chetan_dance_c9c90255.png",
+    image: "/assets/opt/chetan_dance.webp",
   },
   {
     id: "sungava-resort",
     title: "Sungava Resort & Spa",
     category: "Hospitality",
     liveUrl: "https://sungava-resort-spa.ai.studio/",
-    image: "/assets/aistudio/sungava_6a90019d.png",
+    image: "/assets/opt/sungava.webp",
   },
   {
     id: "infinity-store",

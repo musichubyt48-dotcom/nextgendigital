@@ -19,7 +19,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { FinalCtaSection } from "@/components/studio/FinalCtaSection";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { coreServiceCategories, coreServicesList } from "@/lib/studioCatalog";
-import logo from "@/assets/images/zivdev_main_logo.png";
+import logo from "@/assets/opt/zivdev_main_logo.webp";
 
 interface ServicesPageProps {
   onNavigate: (path: string) => void;
@@ -507,6 +507,9 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
                     <img
                       src={logo}
                       alt="ZIVDEV Studio Logo"
+                      width={96}
+                      height={96}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain"
                     />
@@ -633,7 +636,9 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
                     >
                       <motion.img
                         src={service.image}
-                        alt={service.title}
+                        alt={`${service.title} — ${service.categoryLabel} service by ZIVDEV`}
+                        width={640}
+                        height={400}
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
@@ -929,6 +934,50 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
                 </motion.div>
               );
             })}
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-[#00D285]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#0E744D] font-bold block">
+                Regional Service Guides
+              </span>
+              <p className="text-xs sm:text-sm text-[#0A241D]/80 font-sans">
+                Serving businesses across Siliguri, North Bengal, Darjeeling, Kalimpong, Gangtok,
+                Namchi, Jorethang &amp; Sikkim.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href="/website-development-siliguri"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/website-development-siliguri");
+                }}
+                className="px-3.5 py-2 rounded-lg bg-white border border-[#00D285]/30 hover:border-[#00D285] text-xs font-mono font-bold text-[#041510] hover:text-[#0E744D] transition-colors"
+              >
+                Siliguri &amp; North Bengal
+              </a>
+              <a
+                href="/ecommerce-website-development-siliguri"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/ecommerce-website-development-siliguri");
+                }}
+                className="px-3.5 py-2 rounded-lg bg-white border border-[#00D285]/30 hover:border-[#00D285] text-xs font-mono font-bold text-[#041510] hover:text-[#0E744D] transition-colors"
+              >
+                E-commerce in Siliguri
+              </a>
+              <a
+                href="/website-development-sikkim"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/website-development-sikkim");
+                }}
+                className="px-3.5 py-2 rounded-lg bg-white border border-[#00D285]/30 hover:border-[#00D285] text-xs font-mono font-bold text-[#041510] hover:text-[#0E744D] transition-colors"
+              >
+                Sikkim &amp; Gangtok
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -202,7 +202,9 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
                     >
                       <motion.img
                         src={service.image}
-                        alt={service.title}
+                        alt={`${service.title} — ${service.categoryLabel} service by ZIVDEV`}
+                        width={640}
+                        height={400}
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"

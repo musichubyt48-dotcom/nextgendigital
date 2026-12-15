@@ -1,5 +1,5 @@
 import { ArrowUpRight, MessageCircle, Mail, Instagram, ArrowUp } from "lucide-react";
-import logo from "@/assets/images/zivdev_main_logo.png";
+import logo from "@/assets/opt/zivdev_main_logo.webp";
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -15,25 +15,33 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-14 border-b border-[#00D285]/15">
           {/* Col 1: Studio Brand & Positioning */}
-          <div className="sm:col-span-2 md:col-span-12 lg:col-span-5 space-y-4">
+          <div className="sm:col-span-2 md:col-span-12 lg:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <img src={logo} alt="ZIVDEV" className="h-9 w-9 object-contain rounded-lg" />
+              <img
+                src={logo}
+                alt="ZIVDEV Website Development Studio Logo"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                className="h-9 w-9 object-contain rounded-lg"
+              />
               <span className="font-display font-bold text-xl uppercase tracking-tight text-[#FFFFFF]">
                 ZIVDEV
               </span>
             </div>
             <p className="text-sm text-[#A4CBB7] max-w-sm leading-relaxed font-sans">
-              We build professional websites and digital systems around your business. Custom
-              architecture, direct lead flows, and zero vendor lock-in.
+              We build professional websites, e-commerce stores, and digital systems around your
+              business — serving Siliguri, Gangtok, Sikkim, North Bengal, and clients worldwide.
             </p>
             <div className="pt-2 flex items-center gap-2 text-xs font-mono text-[#00D285]">
               <span className="h-2 w-2 rounded-full bg-[#00D285]" />
-              <span>Operating Worldwide · Studio HQ India</span>
+              <span>Siliguri · Sikkim · North Bengal · Worldwide</span>
             </div>
           </div>
 
           {/* Col 2: Navigation Links */}
-          <div className="sm:col-span-1 md:col-span-4 lg:col-span-3 space-y-3">
+          <div className="sm:col-span-1 md:col-span-3 lg:col-span-2 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
               Navigation
             </span>
@@ -48,56 +56,113 @@ export function Footer({ onNavigate }: FooterProps) {
                 { label: "Start a Project", path: "/start-a-project" },
               ].map((link) => (
                 <li key={link.path}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(link.path)}
-                    className="text-[#E8F7EE]/80 hover:text-[#00D285] transition-colors py-0.5 cursor-pointer text-left"
+                  <a
+                    href={link.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.path);
+                    }}
+                    className="inline-block text-[#E8F7EE]/80 hover:text-[#00D285] transition-colors py-0.5 cursor-pointer text-left"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 3: Legal & Governance */}
-          <div className="sm:col-span-1 md:col-span-4 lg:col-span-2 space-y-3">
+          {/* Col 3: Regional Service Areas */}
+          <div className="sm:col-span-1 md:col-span-3 lg:col-span-2 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
-              Legal & Terms
+              Regions Served
             </span>
             <ul className="space-y-2 text-xs font-sans text-[#A4CBB7]">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/privacy-policy")}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                <a
+                  href="/website-development-siliguri"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/website-development-siliguri");
+                  }}
+                  className="hover:text-[#00D285] transition-colors text-left cursor-pointer inline-block py-0.5"
                 >
-                  Privacy Policy
-                </button>
+                  Siliguri &amp; North Bengal
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/terms-and-conditions")}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                <a
+                  href="/ecommerce-website-development-siliguri"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/ecommerce-website-development-siliguri");
+                  }}
+                  className="hover:text-[#00D285] transition-colors text-left cursor-pointer inline-block py-0.5"
                 >
-                  Terms & Conditions
-                </button>
+                  E-commerce in Siliguri
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/cancellation-refund")}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                <a
+                  href="/website-development-sikkim"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/website-development-sikkim");
+                  }}
+                  className="hover:text-[#00D285] transition-colors text-left cursor-pointer inline-block py-0.5"
                 >
-                  Cancellation / Refund
-                </button>
+                  Sikkim &amp; Gangtok
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Contact & Social */}
-          <div className="sm:col-span-2 md:col-span-4 lg:col-span-2 space-y-3">
+          {/* Col 4: Legal & Governance */}
+          <div className="sm:col-span-1 md:col-span-3 lg:col-span-2 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
+              Legal &amp; Terms
+            </span>
+            <ul className="space-y-2 text-xs font-sans text-[#A4CBB7]">
+              <li>
+                <a
+                  href="/privacy-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/privacy-policy");
+                  }}
+                  className="hover:text-white transition-colors text-left cursor-pointer inline-block"
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms-and-conditions"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/terms-and-conditions");
+                  }}
+                  className="hover:text-white transition-colors text-left cursor-pointer inline-block"
+                >
+                  Terms &amp; Conditions
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/cancellation-refund"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/cancellation-refund");
+                  }}
+                  className="hover:text-white transition-colors text-left cursor-pointer inline-block"
+                >
+                  Cancellation / Refund
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 5: Contact & Social */}
+          <div className="sm:col-span-1 md:col-span-3 lg:col-span-2 space-y-3">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00D285] font-bold block">
               Connect
             </span>

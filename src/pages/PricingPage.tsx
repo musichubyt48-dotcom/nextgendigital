@@ -988,9 +988,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <div className="space-y-2 text-center lg:text-left">
             <div className="flex items-center gap-2 justify-center lg:justify-start">
               <Shield size={18} className="text-[#00D285]" />
-              <h4 className="font-display font-bold text-lg sm:text-xl text-white">
+              <h2 className="font-display font-bold text-lg sm:text-xl text-white">
                 Need Custom Business Systems, Booking Engines, or CRM Dashboards?
-              </h4>
+              </h2>
             </div>
             <p className="text-xs sm:text-sm text-[#A4CBB7] max-w-2xl font-sans leading-relaxed">
               Advanced features, integrations, and custom dashboards are subject to feasibility,

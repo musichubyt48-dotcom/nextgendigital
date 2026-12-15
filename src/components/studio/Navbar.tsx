@@ -101,9 +101,12 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           }`}
         >
           {/* Left ZivDev Full Horizontal Brand Lockup */}
-          <motion.button
-            type="button"
-            onClick={() => handleLinkClick("/")}
+          <motion.a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLinkClick("/");
+            }}
             whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             className="flex items-center pl-2.5 sm:pl-3.5 pr-1 sm:pr-2 rounded-full text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285] cursor-pointer shrink-0"
@@ -111,12 +114,15 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           >
             <div className="h-9 sm:h-10 overflow-hidden flex items-center justify-start">
               <img
-                src="/assets/aistudio/zivdev_logo_with_text_4ffd097b.jpeg"
-                alt="ZivDev"
+                src="/assets/opt/zivdev_logo_with_text.webp"
+                alt="ZIVDEV Website Development Studio"
+                width={180}
+                height={66}
+                decoding="async"
                 className="h-[58px] sm:h-[66px] w-auto max-w-none object-contain mix-blend-multiply select-none"
               />
             </div>
-          </motion.button>
+          </motion.a>
 
           {/* Center Desktop Navigation Links with Shared Glide Pill */}
           <nav
@@ -131,10 +137,13 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               const isHovered = hoveredPath === link.path;
 
               return (
-                <button
+                <a
                   key={link.path}
-                  type="button"
-                  onClick={() => handleLinkClick(link.path)}
+                  href={link.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.path);
+                  }}
                   onMouseEnter={() => setHoveredPath(link.path)}
                   className={`relative px-3.5 xl:px-4 py-2 rounded-full text-[11px] xl:text-xs font-mono uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285] ${
                     isActive
@@ -172,16 +181,19 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                     )}
                     <span>{link.label}</span>
                   </span>
-                </button>
+                </a>
               );
             })}
           </nav>
 
           {/* Right High-Contrast Pill CTA Button */}
           <div className="hidden lg:flex items-center shrink-0">
-            <motion.button
-              type="button"
-              onClick={() => handleLinkClick("/start-a-project")}
+            <motion.a
+              href="/start-a-project"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick("/start-a-project");
+              }}
               whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 24 }}
@@ -199,19 +211,22 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 size={13}
                 className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5"
               />
-            </motion.button>
+            </motion.a>
           </div>
 
           {/* Mobile & Tablet Menu Trigger Pill */}
           <div className="flex lg:hidden items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleLinkClick("/start-a-project")}
+            <a
+              href="/start-a-project"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLinkClick("/start-a-project");
+              }}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 bg-[#041510] hover:bg-[#064E3B] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>START PROJECT</span>
               <ArrowRight size={12} />
-            </button>
+            </a>
 
             <motion.button
               type="button"
@@ -246,20 +261,23 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                     cleanCurrentPath === link.path ||
                     (link.path === "/work" && cleanCurrentPath.startsWith("/work"));
                   return (
-                    <motion.button
+                    <motion.a
                       key={link.path}
-                      type="button"
+                      href={link.path}
                       initial={{ opacity: 0, x: -14 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * idx, duration: 0.22 }}
-                      onClick={() => handleLinkClick(link.path)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleLinkClick(link.path);
+                      }}
                       className={`text-left font-display text-2xl font-bold uppercase tracking-tight flex items-center justify-between py-2.5 border-b border-[#00D285]/15 cursor-pointer ${
                         isActive ? "text-[#00D285]" : "text-white/90"
                       }`}
                     >
                       <span>{link.label}</span>
                       <ArrowRight size={18} className="text-[#00D285]" />
-                    </motion.button>
+                    </motion.a>
                   );
                 })}
               </nav>

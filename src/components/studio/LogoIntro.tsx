@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import logo from "@/assets/images/zivdev_main_logo.png";
+import logo from "@/assets/opt/zivdev_main_logo.webp";
 
 interface LogoIntroProps {
   onComplete?: () => void;
@@ -19,14 +19,14 @@ export function LogoIntro({ onComplete }: LogoIntroProps) {
       return;
     }
 
-    // Auto-complete after 1.4s (or 0.3s if reduced motion)
+    // Complete quickly so first content paints promptly while preserving intro feel
     const timeout = setTimeout(
       () => {
         setIsVisible(false);
         sessionStorage.setItem("zivdev_intro_seen", "true");
         onComplete?.();
       },
-      shouldReduceMotion ? 400 : 1450,
+      shouldReduceMotion ? 300 : 850,
     );
 
     return () => clearTimeout(timeout);

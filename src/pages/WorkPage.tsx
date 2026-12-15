@@ -33,7 +33,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
       }`}
       aria-hidden={isClone || undefined}
     >
-      {projectsData.map((project) => (
+      {projectsData.map((project, idx) => (
         <a
           key={`${isClone ? "clone" : "primary"}-${project.id}`}
           href={project.liveUrl}
@@ -45,9 +45,12 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
         >
           <img
             src={project.image}
-            alt={`${project.title} website preview`}
+            alt={isClone ? "" : `${project.title} — ${project.category} website preview by ZIVDEV`}
+            width={560}
+            height={267}
             referrerPolicy="no-referrer"
-            loading="eager"
+            loading={!isClone && idx < 2 ? "eager" : "lazy"}
+            fetchPriority={!isClone && idx === 0 ? "high" : "auto"}
             decoding="async"
             className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
           />
@@ -167,7 +170,9 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
               <div className="relative aspect-[21/10] bg-[#041510] overflow-hidden">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} — ${project.category} website designed and built by ZIVDEV`}
+                  width={640}
+                  height={305}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"

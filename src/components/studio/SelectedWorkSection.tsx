@@ -127,7 +127,9 @@ export function SelectedWorkSection({ onViewAllWork }: SelectedWorkSectionProps)
               <div className="relative aspect-[21/10] bg-[#041510] overflow-hidden">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} — ${project.category} website designed and developed by ZIVDEV`}
+                  width={640}
+                  height={305}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"

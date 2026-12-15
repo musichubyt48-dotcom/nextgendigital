@@ -16,7 +16,7 @@ import {
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { submitContactForm } from "@/lib/leadService";
-import logo from "@/assets/images/zivdev_main_logo.png";
+import logo from "@/assets/opt/zivdev_main_logo.webp";
 
 interface ContactPageProps {
   onNavigate: (path: string) => void;
@@ -78,9 +78,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     },
     {
       icon: MapPin,
-      title: "Studio Location",
-      value: "West Bengal, India",
-      sub: "Serving clients across India & worldwide",
+      title: "Service Region",
+      value: "West Bengal & Sikkim, India",
+      sub: "Siliguri, Gangtok, Namchi, Jorethang, Darjeeling, Kalimpong & worldwide",
       link: null,
       cta: "Remote-First Studio",
     },
@@ -246,6 +246,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <img
                         src={logo}
                         alt="ZIVDEV Logo"
+                        width={64}
+                        height={64}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-contain"
                       />
@@ -747,13 +750,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     <div className="pt-2 text-center">
                       <p className="text-[0.6875rem] font-mono text-[#0A241D]/70">
                         Want a step-by-step project scope questionnaire?{" "}
-                        <button
-                          type="button"
-                          onClick={() => onNavigate("/start-a-project")}
+                        <a
+                          href="/start-a-project"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate("/start-a-project");
+                          }}
                           className="text-[#041510] underline font-bold hover:text-[#0E744D] cursor-pointer transition-colors"
                         >
                           Open Interactive Project Builder →
-                        </button>
+                        </a>
                       </p>
                     </div>
                   </motion.form>

@@ -1,7 +1,7 @@
 import { ArrowRight, LayoutGrid, Clock, ShieldCheck, Headphones } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import infinityStoreImg from "@/assets/images/regenerated_image_1795359940082.png";
-import fitnessGymImg from "@/assets/images/regenerated_image_1795359942627.png";
+import infinityStoreImg from "@/assets/opt/infinity_store.webp";
+import fitnessGymImg from "@/assets/opt/fitness_gym.webp";
 
 interface HeroSectionProps {
   onStartProject?: () => void;
@@ -20,31 +20,31 @@ const showcaseSites: ShowcaseSite[] = [
     id: "queen-gallery",
     title: "Queen Gallery",
     category: "E-Commerce",
-    image: "/assets/aistudio/queen_gallery_9443f701.png",
+    image: "/assets/opt/queen_gallery.webp",
   },
   {
     id: "gayatri-dental",
     title: "Gayatri Dental",
     category: "Healthcare",
-    image: "/assets/aistudio/gyatri_dental_d2554205.png",
+    image: "/assets/opt/gayatri_dental.webp",
   },
   {
     id: "roofpro-dallas",
     title: "Roofpro Dallas",
     category: "Home Services",
-    image: "/assets/aistudio/dallas_roofing_5798c35d.png",
+    image: "/assets/opt/dallas_roofing.webp",
   },
   {
     id: "chetan-studio",
     title: "Chetan Studio",
     category: "Fitness",
-    image: "/assets/aistudio/chetan_dance_c9c90255.png",
+    image: "/assets/opt/chetan_dance.webp",
   },
   {
     id: "sungava-resort",
     title: "Sungava Resort",
     category: "Hospitality",
-    image: "/assets/aistudio/sungava_6a90019d.png",
+    image: "/assets/opt/sungava.webp",
   },
   {
     id: "infinity-store",
@@ -101,7 +101,7 @@ export function HeroSection({ onStartProject, onViewWork }: HeroSectionProps) {
       }`}
       aria-hidden={isClone || undefined}
     >
-      {showcaseSites.map((site) => (
+      {showcaseSites.map((site, idx) => (
         <button
           key={`${isClone ? "clone" : "primary"}-${site.id}`}
           type="button"
@@ -112,9 +112,14 @@ export function HeroSection({ onStartProject, onViewWork }: HeroSectionProps) {
         >
           <img
             src={site.image}
-            alt={`${site.title} website screenshot`}
+            alt={
+              isClone ? "" : `${site.title} — ${site.category} website designed and built by ZIVDEV`
+            }
+            width={560}
+            height={267}
             referrerPolicy="no-referrer"
-            loading="eager"
+            loading={!isClone && idx < 2 ? "eager" : "lazy"}
+            fetchPriority={!isClone && idx === 0 ? "high" : "auto"}
             decoding="async"
             className="w-full h-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015]"
           />

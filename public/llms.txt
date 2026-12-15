@@ -1,0 +1,48 @@
+# ZIVDEV
+
+> ZIVDEV is a digital studio and website development company founded by Ashutosh Kumar Srivastava, building responsive websites, e-commerce stores, custom business systems, and Google Business Profile setups for businesses across Siliguri, North Bengal, Sikkim, Gangtok, Namchi, Jorethang, Darjeeling, Kalimpong, India, and worldwide.
+
+- Canonical Website: https://www.zivdev.in/
+- Founder: Ashutosh Kumar Srivastava
+- Contact Email: zivdevofficial@gmail.com
+- Phone & WhatsApp: +91 8509332038 (https://wa.me/918509332038)
+- Instagram: https://www.instagram.com/zivdevofficial?stkn=dDVtNHN6OGVrbHZ4
+
+## Core Pages
+- [Home](https://www.zivdev.in/): Overview of studio capabilities, selected client work, workflow, pricing, and FAQs.
+- [Services](https://www.zivdev.in/services): Detailed breakdown of landing pages, starter/business/advanced websites, e-commerce storefronts, custom software, and Google Business Profile optimization.
+- [Work](https://www.zivdev.in/work): Live client websites built by ZIVDEV.
+- [Pricing](https://www.zivdev.in/pricing): Standalone Website Development plans and bundled Online Business Packages.
+- [About](https://www.zivdev.in/about): Studio background, founder note, and 6-step engineering approach.
+- [Contact](https://www.zivdev.in/contact): Direct enquiry form, WhatsApp, phone, and email channels.
+- [Start a Project](https://www.zivdev.in/start-a-project): Guided project brief and scope request form.
+
+## Regional Service Guides
+- [Website Development in Siliguri & North Bengal](https://www.zivdev.in/website-development-siliguri): Services for clinics, corporate firms, construction, coaching centers, and local businesses in Siliguri, Darjeeling, and Kalimpong.
+- [E-commerce Website Development in Siliguri](https://www.zivdev.in/ecommerce-website-development-siliguri): Online product catalogs, WhatsApp ordering, and mobile-first checkout storefronts from ₹9,999.
+- [Website Development in Sikkim & Website Designer in Gangtok](https://www.zivdev.in/website-development-sikkim): Fast websites, room/tour inquiry flows, and Google Business Profile setups for hotels, homestays, and businesses in Gangtok, Namchi, and Jorethang.
+
+## Verified Pricing Summary
+- Website Development Plans (1 year domain & hosting included):
+  - Professional Landing Page: ₹2,999
+  - Starter Website Plan: ₹4,999
+  - E-commerce Website: ₹9,999
+  - Business Website Plan: ₹10,999
+  - Advanced Website Plan: ₹15,999+
+- Online Business Packages (1 year domain & hosting included):
+  - Online Presence Package: ₹5,999
+  - Business Growth Package: ₹12,999
+  - Advanced Growth Package: ₹19,999
+- Individual Digital Presence Services: Starting at ₹499 (digital review QR & link setup, GBP setup ₹999, GBP optimization ₹1,499).
+- Optional Monthly Maintenance: Starting at ₹499/month.
+- Payment Terms: 50% advance to start, 50% before final handover.
+
+## Live Client Websites
+- Queen Gallery: https://queen-gallery.vercel.app/
+- Gayatri Dental Clinic: https://gayatri-dental-clinic.vercel.app/
+- Roofpro Dallas: https://dallas-roofing-orcin.vercel.app/
+- Chetan Dance & Fitness Studio: https://chetan-dance-fitness-studio.vercel.app/
+- Sungava Resort & Spa: https://sungava-resort-spa.ai.studio/
+- Infinity Store: https://infinitystore-xi.vercel.app/
+- Fitness Gym: https://gymwebsite.musichubyt48.workers.dev/
+- A B Construction: https://abconstrution.com/

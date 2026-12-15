@@ -29,7 +29,7 @@ import {
 } from "motion/react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { projectsData } from "@/lib/studioCatalog";
-import founderImg from "@/assets/images/founder_ashutosh_1791398636715.jpg";
+import founderImg from "@/assets/opt/founder_ashutosh.webp";
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -365,6 +365,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
@@ -383,6 +385,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, 9, 0] }}
             transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
@@ -401,6 +405,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, -9, 0] }}
             transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
@@ -419,6 +425,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <motion.img
             src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             animate={shouldReduceMotion ? undefined : { y: [0, 10, 0] }}
             transition={{ duration: 6.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
@@ -762,6 +770,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <img
                   src={founderImg}
                   alt=""
+                  width={480}
+                  height={560}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
@@ -863,7 +875,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     >
                       <img
                         src={proj.image}
-                        alt={proj.title}
+                        alt={`${proj.title} — ${proj.category} client website built by ZIVDEV`}
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-top"
                       />
@@ -1024,7 +1040,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               >
                 <img
                   src={founderImg}
-                  alt="Ashutosh Kumar Srivastava — Founder, ZivDev"
+                  alt="Ashutosh Kumar Srivastava — Founder of ZIVDEV Web Development Studio"
+                  width={208}
+                  height={240}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />

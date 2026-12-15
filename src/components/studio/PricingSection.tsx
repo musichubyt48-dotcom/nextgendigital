@@ -162,25 +162,28 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
           className="mt-10 sm:mt-12 bg-[#F4FAF6] rounded-2xl p-6 sm:p-8 border border-[#00D285]/20 hover:border-[#00D285]/45 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-5"
         >
           <div className="space-y-1.5 text-center lg:text-left">
-            <h4 className="font-display font-bold text-base sm:text-lg text-[#041510]">
+            <h3 className="font-display font-bold text-base sm:text-lg text-[#041510]">
               Looking for individual services, monthly maintenance, or side-by-side comparison?
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-[#0A241D]/75 max-w-2xl">
               View standalone rates starting at ₹499 (Google Review QR System, GBP Setup, Website
               Development plans), optional Monthly Maintenance plans from ₹499/mo, and full payment
               policies.
             </p>
           </div>
-          <motion.button
-            type="button"
+          <motion.a
+            href="/pricing"
+            onClick={(e) => {
+              e.preventDefault();
+              onExploreFullPricing();
+            }}
             whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            onClick={onExploreFullPricing}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors shrink-0 cursor-pointer group"
           >
             <span>View Full Pricing &amp; Policies</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </motion.button>
+          </motion.a>
         </motion.div>
       </div>
     </section>

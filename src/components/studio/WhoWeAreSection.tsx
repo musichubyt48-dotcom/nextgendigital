@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
-import founderImg from "@/assets/images/founder_ashutosh_1791398636715.jpg";
+import founderImg from "@/assets/opt/founder_ashutosh.webp";
 
 interface WhoWeAreSectionProps {
   onExploreAbout: () => void;
@@ -88,14 +88,18 @@ export function WhoWeAreSection({ onExploreAbout }: WhoWeAreSectionProps) {
               className="text-base sm:text-lg font-normal text-[#0A241D]/85 leading-relaxed max-w-xl"
             >
               ZivDev is a digital studio focused on building professional websites, custom software
-              and practical digital solutions — turning ideas into digital experiences built around
-              real business needs.
+              and practical digital solutions for businesses across Siliguri, Sikkim, Gangtok, North
+              Bengal, and worldwide — turning ideas into digital experiences built around real
+              business needs.
             </motion.p>
 
             <motion.div variants={itemVariants}>
-              <button
-                type="button"
-                onClick={onExploreAbout}
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onExploreAbout();
+                }}
                 className="inline-flex items-center gap-2 text-sm font-mono font-bold uppercase tracking-wider text-[#041510] hover:text-[#0E744D] group pt-2 cursor-pointer transition-colors"
               >
                 <span>READ OUR STORY</span>
@@ -103,7 +107,7 @@ export function WhoWeAreSection({ onExploreAbout }: WhoWeAreSectionProps) {
                   size={16}
                   className="group-hover:translate-x-1 transition-transform text-[#00D285]"
                 />
-              </button>
+              </a>
             </motion.div>
 
             {/* Founder Preview Card */}
@@ -116,15 +120,19 @@ export function WhoWeAreSection({ onExploreAbout }: WhoWeAreSectionProps) {
               <div className="w-14 h-14 rounded-xl overflow-hidden border border-[#00D285]/30 shrink-0 bg-[#041510]">
                 <img
                   src={founderImg}
-                  alt="Ashutosh Kumar Srivastava - Founder, ZivDev"
+                  alt="Ashutosh Kumar Srivastava - Founder of ZIVDEV Web Development Studio"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <div className="space-y-0.5">
-                <h4 className="font-display font-bold text-base sm:text-lg text-[#041510] tracking-tight">
+                <h3 className="font-display font-bold text-base sm:text-lg text-[#041510] tracking-tight">
                   Ashutosh Kumar Srivastava
-                </h4>
+                </h3>
                 <p className="font-mono text-xs text-[#0E744D] font-bold uppercase tracking-wider">
                   Founder, ZivDev
                 </p>
@@ -163,9 +171,9 @@ export function WhoWeAreSection({ onExploreAbout }: WhoWeAreSectionProps) {
                       {item.num}
                     </span>
                     <div className="space-y-1">
-                      <h4 className="font-display font-bold text-base sm:text-lg text-[#041510]">
+                      <h3 className="font-display font-bold text-base sm:text-lg text-[#041510]">
                         {item.title}
-                      </h4>
+                      </h3>
                       <p className="text-sm text-[#0A241D]/75 leading-relaxed">{item.desc}</p>
                     </div>
                   </motion.div>
