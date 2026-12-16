@@ -73,17 +73,24 @@ export function FinalCtaSection({ onStartProject, onExploreWork }: FinalCtaSecti
             variants={itemVariants}
             className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
           >
-            <button
-              type="button"
-              onClick={onStartProject}
+            <a
+              href="/start-a-project"
+              onClick={(e) => {
+                e.preventDefault();
+                onStartProject();
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-mono text-xs sm:text-sm font-bold tracking-wider uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer select-none"
             >
               <span>START A PROJECT</span>
               <ArrowRight size={16} />
-            </button>
+            </a>
 
             <ExploreWorkButton
-              onClick={onExploreWork}
+              href="/work"
+              onClick={(e) => {
+                e?.preventDefault();
+                onExploreWork();
+              }}
               className="w-full sm:w-auto !py-3.5 sm:!py-4 !px-6 sm:!px-8 !rounded-lg !bg-[#06261E] !border-[#00D285]/30 !text-[#E8F7EE] hover:!bg-[#0E3D30] hover:!text-white"
             />
           </motion.div>

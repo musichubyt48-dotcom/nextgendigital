@@ -6,11 +6,18 @@ interface PricingCard3DProps {
   plan: PricingPlan;
   onSelect: (planName: string, price: string) => void;
   compact?: boolean;
+  titleTag?: "h3" | "h4";
 }
 
-export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3DProps) {
+export function PricingCard3D({
+  plan,
+  onSelect,
+  compact = false,
+  titleTag = "h3",
+}: PricingCard3DProps) {
   const isFeatured = Boolean(plan.isFeatured);
   const shouldReduceMotion = useReducedMotion();
+  const TitleHeading = titleTag;
 
   return (
     <motion.div
@@ -73,13 +80,13 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
           )}
 
           {plan.title && (
-            <h3
+            <TitleHeading
               className={`font-display font-bold text-base sm:text-lg leading-snug mt-3 ${
                 isFeatured ? "text-white" : "text-[#041510]"
               }`}
             >
               {plan.title}
-            </h3>
+            </TitleHeading>
           )}
 
           <p
@@ -134,10 +141,13 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
           isFeatured ? "border-[#00D285]/20" : "border-[#00D285]/15"
         }`}
       >
-        <motion.button
-          type="button"
+        <motion.a
+          href={`/start-a-project?bundle=${encodeURIComponent(plan.name)}`}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-          onClick={() => onSelect(plan.name, plan.price)}
+          onClick={(e) => {
+            e.preventDefault();
+            onSelect(plan.name, plan.price);
+          }}
           className={`group w-full py-3.5 px-5 rounded-lg font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer ${
             isFeatured
               ? "bg-[#00D285] text-[#041510] hover:bg-[#00e599]"
@@ -149,7 +159,7 @@ export function PricingCard3D({ plan, onSelect, compact = false }: PricingCard3D
             size={14}
             className="transition-transform duration-200 ease-out group-hover:translate-x-1"
           />
-        </motion.button>
+        </motion.a>
         <div
           className={`text-center font-mono text-[10px] mt-2 leading-snug ${
             isFeatured ? "text-[#E8F7EE]/70" : "text-[#0A241D]/60"

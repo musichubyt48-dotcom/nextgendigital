@@ -51,12 +51,15 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
             </p>
           </div>
 
-          <motion.button
-            type="button"
+          <motion.a
+            href="/pricing"
             whileHover={shouldReduceMotion ? undefined : { y: -2 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
-            onClick={onExploreFullPricing}
+            onClick={(e) => {
+              e.preventDefault();
+              onExploreFullPricing();
+            }}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] text-xs font-mono font-bold uppercase tracking-wider group self-start md:self-end cursor-pointer transition-colors shrink-0"
           >
             <span>Compare Packages &amp; Full Rates</span>
@@ -64,7 +67,7 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
               size={14}
               className="group-hover:translate-x-1 transition-transform text-[#00D285] group-hover:text-[#041510]"
             />
-          </motion.button>
+          </motion.a>
         </motion.div>
 
         {/* Category 1: Standalone Website Development Plans */}
@@ -104,6 +107,7 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
                 <PricingCard3D
                   plan={pkg}
                   compact={true}
+                  titleTag="h4"
                   onSelect={(name, price) => onSelectPlan(name, price)}
                 />
               </motion.div>
@@ -146,7 +150,11 @@ export function PricingSection({ onSelectPlan, onExploreFullPricing }: PricingSe
                 }}
                 className="flex"
               >
-                <PricingCard3D plan={pkg} onSelect={(name, price) => onSelectPlan(name, price)} />
+                <PricingCard3D
+                  plan={pkg}
+                  titleTag="h4"
+                  onSelect={(name, price) => onSelectPlan(name, price)}
+                />
               </motion.div>
             ))}
           </div>

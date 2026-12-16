@@ -161,20 +161,16 @@ interface ScrollCharProps {
 
 function ScrollChar({ char, progress, range, shouldReduceMotion }: ScrollCharProps) {
   const opacity = useTransform(progress, range, [0.2, 1]);
+  const displayChar = char === " " ? "\u00A0" : char;
 
   if (shouldReduceMotion) {
-    return <span>{char === " " ? "\u00A0" : char}</span>;
+    return <span>{displayChar}</span>;
   }
 
   return (
-    <span className="relative inline-block">
-      <span className="opacity-0 select-none" aria-hidden="true">
-        {char === " " ? "\u00A0" : char}
-      </span>
-      <motion.span style={{ opacity }} className="absolute inset-0 text-[#E8F7EE]">
-        {char === " " ? "\u00A0" : char}
-      </motion.span>
-    </span>
+    <motion.span style={{ opacity }} className="inline-block text-[#E8F7EE]">
+      {displayChar}
+    </motion.span>
   );
 }
 
@@ -451,60 +447,66 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               className="text-[#E8F7EE] font-medium text-center leading-relaxed max-w-[540px] px-2 sm:px-0"
               style={{ fontSize: "clamp(0.95rem, 2vw, 1.3rem)" }}
             >
-              {words.map((word, wIdx) => {
-                const chars = word.split("");
-                const wordEl = (
-                  <span key={`w-${wIdx}`} className="inline-block whitespace-nowrap">
-                    {chars.map((char, cIdx) => {
-                      const charPos = runningCharIdx;
-                      runningCharIdx += 1;
-                      const start = charPos / totalChars;
-                      const end = Math.min(1, (charPos + 1) / totalChars);
-                      return (
-                        <ScrollChar
-                          key={`c-${wIdx}-${cIdx}`}
-                          char={char}
-                          progress={paragraphProgress}
-                          range={[start, end]}
-                          shouldReduceMotion={shouldReduceMotion}
-                        />
-                      );
-                    })}
-                  </span>
-                );
-
-                let spaceEl = null;
-                if (wIdx < words.length - 1) {
-                  const spacePos = runningCharIdx;
-                  runningCharIdx += 1;
-                  const start = spacePos / totalChars;
-                  const end = Math.min(1, (spacePos + 1) / totalChars);
-                  spaceEl = (
-                    <ScrollChar
-                      key={`s-${wIdx}`}
-                      char=" "
-                      progress={paragraphProgress}
-                      range={[start, end]}
-                      shouldReduceMotion={shouldReduceMotion}
-                    />
+              <span className="sr-only">{ABOUT_HERO_PARAGRAPH}</span>
+              <span aria-hidden="true">
+                {words.map((word, wIdx) => {
+                  const chars = word.split("");
+                  const wordEl = (
+                    <span key={`w-${wIdx}`} className="inline-block whitespace-nowrap">
+                      {chars.map((char, cIdx) => {
+                        const charPos = runningCharIdx;
+                        runningCharIdx += 1;
+                        const start = charPos / totalChars;
+                        const end = Math.min(1, (charPos + 1) / totalChars);
+                        return (
+                          <ScrollChar
+                            key={`c-${wIdx}-${cIdx}`}
+                            char={char}
+                            progress={paragraphProgress}
+                            range={[start, end]}
+                            shouldReduceMotion={shouldReduceMotion}
+                          />
+                        );
+                      })}
+                    </span>
                   );
-                }
 
-                return (
-                  <span key={`wg-${wIdx}`} className="inline">
-                    {wordEl}
-                    {spaceEl}
-                  </span>
-                );
-              })}
+                  let spaceEl = null;
+                  if (wIdx < words.length - 1) {
+                    const spacePos = runningCharIdx;
+                    runningCharIdx += 1;
+                    const start = spacePos / totalChars;
+                    const end = Math.min(1, (spacePos + 1) / totalChars);
+                    spaceEl = (
+                      <ScrollChar
+                        key={`s-${wIdx}`}
+                        char=" "
+                        progress={paragraphProgress}
+                        range={[start, end]}
+                        shouldReduceMotion={shouldReduceMotion}
+                      />
+                    );
+                  }
+
+                  return (
+                    <span key={`wg-${wIdx}`} className="inline">
+                      {wordEl}
+                      {spaceEl}
+                    </span>
+                  );
+                })}
+              </span>
             </p>
           </div>
 
           <FadeIn delay={0.2} y={24}>
-            <button
-              type="button"
-              onClick={() => onNavigate("/contact")}
-              className="rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contact");
+              }}
+              className="inline-block rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
               style={{
                 background:
                   "linear-gradient(123deg, #041510 7%, #0B5D3E 40%, #00D285 78%, #0E744D 100%)",
@@ -515,7 +517,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               }}
             >
               Contact Us
-            </button>
+            </a>
           </FadeIn>
         </div>
       </section>
@@ -583,9 +585,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   </div>
 
                   <div className="pt-4 border-t border-[#00D285]/12">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate("/services")}
+                    <a
+                      href="/services"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate("/services");
+                      }}
                       className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#0E744D] group-hover:text-[#041510] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <span>Explore Services</span>
@@ -593,11 +598,50 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                         size={13}
                         className="group-hover:translate-x-1 transition-transform"
                       />
-                    </button>
+                    </a>
                   </div>
                 </motion.div>
               );
             })}
+          </div>
+
+          <div className="mt-10 pt-7 border-t border-[#00D285]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm font-sans text-[#0A241D]/80">
+              Serving businesses across Siliguri, North Bengal, Darjeeling, Kalimpong, Gangtok,
+              Namchi, Jorethang &amp; Sikkim.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono font-bold shrink-0">
+              <a
+                href="/website-development-siliguri"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/website-development-siliguri");
+                }}
+                className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+              >
+                Siliguri &amp; North Bengal
+              </a>
+              <a
+                href="/ecommerce-website-development-siliguri"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/ecommerce-website-development-siliguri");
+                }}
+                className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+              >
+                E-commerce Siliguri
+              </a>
+              <a
+                href="/website-development-sikkim"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/website-development-sikkim");
+                }}
+                className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+              >
+                Sikkim &amp; Gangtok
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -1130,20 +1174,27 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           >
             <MagneticButton
               variant="primary"
-              onClick={() => onNavigate("/start-a-project")}
+              href="/start-a-project"
+              onClick={(e) => {
+                e?.preventDefault();
+                onNavigate("/start-a-project");
+              }}
               className="!py-3.5 !px-6 sm:!py-4 sm:!px-7 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider whitespace-nowrap shrink-0"
             >
               <span>DISCUSS YOUR PROJECT</span>
               <ArrowRight size={15} />
             </MagneticButton>
 
-            <button
-              type="button"
-              onClick={() => onNavigate("/services")}
+            <a
+              href="/services"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/services");
+              }}
               className="inline-flex items-center justify-center gap-2 py-3.5 px-6 sm:py-4 sm:px-7 rounded-lg font-mono text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#06211A] hover:bg-[#092C22] text-[#E8F7EE] border border-[#00D285]/30 hover:border-[#00D285]/60 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>EXPLORE OUR SERVICES</span>
-            </button>
+            </a>
           </motion.div>
         </div>
       </section>

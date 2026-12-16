@@ -197,6 +197,49 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
             </motion.a>
           ))}
         </div>
+
+        <div className="mt-10 pt-8 border-t border-[#00D285]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#0E744D] font-bold block">
+              Explore Regional Solutions
+            </span>
+            <p className="text-xs sm:text-sm font-sans text-[#0A241D]/80">
+              See industry examples and plans tailored for Siliguri, North Bengal, and Sikkim.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono font-bold shrink-0">
+            <a
+              href="/website-development-siliguri"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/website-development-siliguri");
+              }}
+              className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+            >
+              Siliguri &amp; North Bengal
+            </a>
+            <a
+              href="/ecommerce-website-development-siliguri"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/ecommerce-website-development-siliguri");
+              }}
+              className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+            >
+              E-commerce in Siliguri
+            </a>
+            <a
+              href="/website-development-sikkim"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/website-development-sikkim");
+              }}
+              className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+            >
+              Sikkim &amp; Gangtok
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* 3. Bottom CTA */}
@@ -211,7 +254,11 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
           <div className="pt-1 sm:pt-2">
             <MagneticButton
               variant="primary"
-              onClick={() => onNavigate("/start-a-project")}
+              href="/start-a-project"
+              onClick={(e) => {
+                e?.preventDefault();
+                onNavigate("/start-a-project");
+              }}
               className="!py-3.5 !px-6 sm:!py-4 sm:!px-8 text-xs sm:text-sm font-mono tracking-wider font-bold"
             >
               <span>START A PROJECT →</span>

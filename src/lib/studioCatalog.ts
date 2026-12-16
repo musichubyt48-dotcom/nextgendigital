@@ -73,6 +73,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  summary: string;
   liveUrl: string;
   image: string;
 }
@@ -646,6 +647,8 @@ export const projectsData: ProjectItem[] = [
     id: "queen-gallery",
     title: "Queen Gallery",
     category: "E-Commerce",
+    summary:
+      "Visual online store showcasing curated collections with clean product browsing and mobile-first ordering.",
     liveUrl: "https://queen-gallery.vercel.app/",
     image: "/assets/opt/queen_gallery.webp",
   },
@@ -653,6 +656,8 @@ export const projectsData: ProjectItem[] = [
     id: "gayatri-dental",
     title: "Gayatri Dental Clinic",
     category: "Healthcare",
+    summary:
+      "Patient-focused clinic website with clear dental service breakdowns and direct WhatsApp appointment booking.",
     liveUrl: "https://gayatri-dental-clinic.vercel.app/",
     image: "/assets/opt/gayatri_dental.webp",
   },
@@ -660,6 +665,8 @@ export const projectsData: ProjectItem[] = [
     id: "roofpro-dallas",
     title: "Roofpro Dallas",
     category: "Construction & Roofing",
+    summary:
+      "Commercial and residential roofing website built around inspection requests, project proof, and quote capture.",
     liveUrl: "https://dallas-roofing-orcin.vercel.app/",
     image: "/assets/opt/dallas_roofing.webp",
   },
@@ -667,6 +674,8 @@ export const projectsData: ProjectItem[] = [
     id: "chetan-dance",
     title: "Chetan Dance & Fitness Studio",
     category: "Fitness",
+    summary:
+      "Studio website highlighting class programs, schedule clarity, and streamlined trial membership enquiries.",
     liveUrl: "https://chetan-dance-fitness-studio.vercel.app/",
     image: "/assets/opt/chetan_dance.webp",
   },
@@ -674,6 +683,8 @@ export const projectsData: ProjectItem[] = [
     id: "sungava-resort",
     title: "Sungava Resort & Spa",
     category: "Hospitality",
+    summary:
+      "Lightweight hospitality website presenting rooms, amenities, gallery previews, and direct stay enquiries.",
     liveUrl: "https://sungava-resort-spa.ai.studio/",
     image: "/assets/opt/sungava.webp",
   },
@@ -681,6 +692,8 @@ export const projectsData: ProjectItem[] = [
     id: "infinity-store",
     title: "Infinity Store",
     category: "E-Commerce",
+    summary:
+      "Responsive online retail storefront structured around crisp product categories and quick customer enquiries.",
     liveUrl: "https://infinitystore-xi.vercel.app/",
     image: infinityStoreImg,
   },
@@ -688,6 +701,8 @@ export const projectsData: ProjectItem[] = [
     id: "fitness-gym",
     title: "Fitness Gym",
     category: "Fitness",
+    summary:
+      "Membership-oriented gym website featuring training facilities, plan highlights, and direct joining enquiries.",
     liveUrl: "https://gymwebsite.musichubyt48.workers.dev/",
     image: fitnessGymImg,
   },
@@ -695,6 +710,8 @@ export const projectsData: ProjectItem[] = [
     id: "ab-construction",
     title: "A B Construction",
     category: "Construction & Roofing",
+    summary:
+      "Corporate construction website showcasing completed residential and commercial builds with structured client enquiry routing.",
     liveUrl: "https://abconstrution.com/",
     image: constructionImg,
   },

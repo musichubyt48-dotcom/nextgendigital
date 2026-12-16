@@ -240,21 +240,28 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
               >
                 <MagneticButton
                   variant="primary"
-                  onClick={() => onNavigate("/start-a-project")}
+                  href="/start-a-project"
+                  onClick={(e) => {
+                    e?.preventDefault();
+                    onNavigate("/start-a-project");
+                  }}
                   className="!rounded-full !py-3 !px-6 sm:!py-3.5 sm:!px-7 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider whitespace-nowrap shrink-0"
                 >
                   <span>START A PROJECT</span>
                   <ArrowRight size={15} />
                 </MagneticButton>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate("/pricing")}
+                <a
+                  href="/pricing"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/pricing");
+                  }}
                   className="inline-flex items-center gap-2 py-3 px-5 sm:py-3.5 sm:px-6 rounded-full font-mono text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#06211A] hover:bg-[#092C22] text-white border border-[#00D285]/35 hover:border-[#00D285]/75 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>View Packages</span>
                   <ArrowUpRight size={14} className="text-[#00D285]" />
-                </button>
+                </a>
               </motion.div>
 
               <div className="pt-3 max-w-md">
@@ -588,16 +595,19 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
               </h2>
             </div>
 
-            <motion.button
-              type="button"
+            <motion.a
+              href="/pricing"
               whileHover={shouldReduceMotion ? undefined : { x: 3 }}
               transition={{ type: "spring", stiffness: 360, damping: 24 }}
-              onClick={() => onNavigate("/pricing")}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/pricing");
+              }}
               className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#00D285] hover:text-white transition-colors self-start md:self-end cursor-pointer shrink-0 group"
             >
               <span>Compare Packages &amp; Rates</span>
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </motion.button>
+            </motion.a>
           </motion.div>
 
           <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
@@ -706,14 +716,17 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
                   </div>
 
                   <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3.5 border-t border-[#00D285]/15 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(service.ctaPath)}
+                    <a
+                      href={service.ctaPath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(service.ctaPath);
+                      }}
                       className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#00D285] hover:text-white transition-colors cursor-pointer"
                     >
                       <span>{service.ctaLabel}</span>
                       <ArrowUpRight size={14} />
-                    </button>
+                    </a>
 
                     <a
                       href={`https://wa.me/918509332038?text=${encodeURIComponent(
@@ -819,17 +832,29 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
                             key={item}
                             whileHover={shouldReduceMotion ? undefined : { x: 4 }}
                             transition={{ duration: 0.15 }}
-                            onClick={() => targetSlug && scrollToCoreService(targetSlug)}
-                            className={`py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-sans font-medium text-[#0A241D] ${
-                              targetSlug ? "cursor-pointer hover:text-[#0E744D]" : ""
-                            }`}
                           >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <CheckCircle2 size={15} className="text-[#0E744D] shrink-0" />
-                              <span className="truncate">{item}</span>
-                            </div>
-                            {targetSlug && (
-                              <ArrowUpRight size={14} className="text-[#0E744D]/70 shrink-0" />
+                            {targetSlug ? (
+                              <a
+                                href={`#${targetSlug}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  scrollToCoreService(targetSlug);
+                                }}
+                                className="py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-sans font-medium text-[#0A241D] cursor-pointer hover:text-[#0E744D]"
+                              >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <CheckCircle2 size={15} className="text-[#0E744D] shrink-0" />
+                                  <span className="truncate">{item}</span>
+                                </div>
+                                <ArrowUpRight size={14} className="text-[#0E744D]/70 shrink-0" />
+                              </a>
+                            ) : (
+                              <div className="py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-sans font-medium text-[#0A241D]">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <CheckCircle2 size={15} className="text-[#0E744D] shrink-0" />
+                                  <span className="truncate">{item}</span>
+                                </div>
+                              </div>
                             )}
                           </motion.li>
                         );
@@ -847,18 +872,23 @@ export function ServicesPage({ onNavigate, initialService }: ServicesPageProps) 
 
                 <div className="px-6 pb-6 pt-4 border-t border-[#00D285]/15 space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        service.bundle === "Custom"
-                          ? onNavigate("/start-a-project?bundle=Custom")
-                          : onNavigate("/pricing")
+                    <a
+                      href={
+                        service.bundle === "Custom" ? "/start-a-project?bundle=Custom" : "/pricing"
                       }
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (service.bundle === "Custom") {
+                          onNavigate("/start-a-project?bundle=Custom");
+                        } else {
+                          onNavigate("/pricing");
+                        }
+                      }}
                       className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider text-[#041510] bg-[#00D285] hover:bg-[#00e599] transition-colors cursor-pointer"
                     >
                       <span>{service.ctaText}</span>
                       <ArrowRight size={13} />
-                    </button>
+                    </a>
 
                     <a
                       href={`https://wa.me/918509332038?text=${encodeURIComponent(

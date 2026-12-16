@@ -387,6 +387,40 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           <div className="font-sans text-[11px] sm:text-xs text-[#0A241D]/70">
                             {card.sub}
                           </div>
+                          {card.title === "Service Region" && (
+                            <div className="pt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono">
+                              <a
+                                href="/website-development-siliguri"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate("/website-development-siliguri");
+                                }}
+                                className="text-[#0E744D] hover:text-[#041510] font-bold underline underline-offset-2"
+                              >
+                                Siliguri &amp; North Bengal
+                              </a>
+                              <a
+                                href="/ecommerce-website-development-siliguri"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate("/ecommerce-website-development-siliguri");
+                                }}
+                                className="text-[#0E744D] hover:text-[#041510] font-bold underline underline-offset-2"
+                              >
+                                E-commerce Siliguri
+                              </a>
+                              <a
+                                href="/website-development-sikkim"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate("/website-development-sikkim");
+                                }}
+                                className="text-[#0E744D] hover:text-[#041510] font-bold underline underline-offset-2"
+                              >
+                                Sikkim &amp; Gangtok
+                              </a>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </CardWrapper>
@@ -440,9 +474,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <CheckCircle2 size={28} />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#041510]">
+                      <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#041510]">
                         Inquiry Received Successfully
-                      </h3>
+                      </h2>
                       <p className="text-sm sm:text-base font-sans text-[#0A241D]/80 max-w-md mx-auto">
                         Thank you,{" "}
                         <strong className="text-[#041510]">
@@ -516,10 +550,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                        >
                           Your Name *
                         </label>
                         <input
+                          id="contact-name"
                           type="text"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -541,10 +579,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                        <label
+                          htmlFor="contact-business"
+                          className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                        >
                           Business / Brand Name *
                         </label>
                         <input
+                          id="contact-business"
                           type="text"
                           value={formData.businessName}
                           onChange={(e) =>
@@ -568,10 +610,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                        >
                           Email Address *
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -593,10 +639,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                        <label
+                          htmlFor="contact-phone"
+                          className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                        >
                           Phone / WhatsApp *
                         </label>
                         <input
+                          id="contact-phone"
                           type="tel"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -618,10 +668,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                        <label
+                          htmlFor="contact-project-type"
+                          className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                        >
                           Project Type
                         </label>
                         <select
+                          id="contact-project-type"
                           value={formData.projectType}
                           onChange={(e) =>
                             setFormData({ ...formData, projectType: e.target.value })
@@ -647,10 +701,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                        <label
+                          htmlFor="contact-budget"
+                          className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                        >
                           Package / Budget Preference
                         </label>
                         <select
+                          id="contact-budget"
                           value={formData.budget}
                           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl border border-[#00D285]/20 bg-[#F8FAF9] text-sm font-sans text-[#041510] outline-none focus:border-[#00D285] focus:ring-2 focus:ring-[#00D285]/15 focus:bg-white transition-colors cursor-pointer"
@@ -690,10 +748,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold">
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-xs font-mono uppercase tracking-wider text-[#041510] font-bold"
+                      >
                         Project Brief &amp; Requirements *
                       </label>
                       <textarea
+                        id="contact-message"
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}

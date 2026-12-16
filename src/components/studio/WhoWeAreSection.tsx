@@ -5,9 +5,10 @@ import founderImg from "@/assets/opt/founder_ashutosh.webp";
 
 interface WhoWeAreSectionProps {
   onExploreAbout: () => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function WhoWeAreSection({ onExploreAbout }: WhoWeAreSectionProps) {
+export function WhoWeAreSection({ onExploreAbout, onNavigate }: WhoWeAreSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const pillars = [
@@ -88,9 +89,34 @@ export function WhoWeAreSection({ onExploreAbout }: WhoWeAreSectionProps) {
               className="text-base sm:text-lg font-normal text-[#0A241D]/85 leading-relaxed max-w-xl"
             >
               ZivDev is a digital studio focused on building professional websites, custom software
-              and practical digital solutions for businesses across Siliguri, Sikkim, Gangtok, North
-              Bengal, and worldwide — turning ideas into digital experiences built around real
-              business needs.
+              and practical digital solutions for businesses across{" "}
+              <a
+                href="/website-development-siliguri"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate("/website-development-siliguri");
+                  }
+                }}
+                className="font-medium text-[#041510] underline decoration-[#00D285]/70 underline-offset-4 hover:text-[#0E744D] transition-colors"
+              >
+                Siliguri
+              </a>
+              ,{" "}
+              <a
+                href="/website-development-sikkim"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate("/website-development-sikkim");
+                  }
+                }}
+                className="font-medium text-[#041510] underline decoration-[#00D285]/70 underline-offset-4 hover:text-[#0E744D] transition-colors"
+              >
+                Sikkim, Gangtok
+              </a>
+              , North Bengal, and worldwide — turning ideas into digital experiences built around
+              real business needs.
             </motion.p>
 
             <motion.div variants={itemVariants}>

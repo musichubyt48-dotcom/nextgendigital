@@ -101,30 +101,49 @@ export function HeroSection({ onStartProject, onViewWork }: HeroSectionProps) {
       }`}
       aria-hidden={isClone || undefined}
     >
-      {showcaseSites.map((site, idx) => (
-        <button
-          key={`${isClone ? "clone" : "primary"}-${site.id}`}
-          type="button"
-          tabIndex={isClone ? -1 : 0}
-          onClick={onViewWork}
-          aria-label={`View ${site.title} website showcase`}
-          className="group w-[82vw] max-w-[340px] sm:w-[440px] sm:max-w-none md:w-[500px] lg:w-[560px] shrink-0 aspect-[21/10] bg-[#041510] border border-[#00D285]/20 hover:border-[#00D285]/45 rounded-xl overflow-hidden shadow-[0_14px_32px_rgba(0,0,0,0.4)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285]"
-        >
-          <img
-            src={site.image}
-            alt={
-              isClone ? "" : `${site.title} — ${site.category} website designed and built by ZIVDEV`
-            }
-            width={560}
-            height={267}
-            referrerPolicy="no-referrer"
-            loading={!isClone && idx < 2 ? "eager" : "lazy"}
-            fetchPriority={!isClone && idx === 0 ? "high" : "auto"}
-            decoding="async"
-            className="w-full h-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015]"
-          />
-        </button>
-      ))}
+      {showcaseSites.map((site, idx) =>
+        isClone ? (
+          <div
+            key={`clone-${site.id}`}
+            onClick={onViewWork}
+            className="group w-[82vw] max-w-[340px] sm:w-[440px] sm:max-w-none md:w-[500px] lg:w-[560px] shrink-0 aspect-[21/10] bg-[#041510] border border-[#00D285]/20 hover:border-[#00D285]/45 rounded-xl overflow-hidden shadow-[0_14px_32px_rgba(0,0,0,0.4)] transition-colors duration-200 cursor-pointer"
+          >
+            <img
+              src={site.image}
+              alt=""
+              width={560}
+              height={267}
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+            />
+          </div>
+        ) : (
+          <a
+            key={`primary-${site.id}`}
+            href="/work"
+            onClick={(e) => {
+              e.preventDefault();
+              onViewWork();
+            }}
+            aria-label={`View ${site.title} website showcase`}
+            className="group w-[82vw] max-w-[340px] sm:w-[440px] sm:max-w-none md:w-[500px] lg:w-[560px] shrink-0 aspect-[21/10] bg-[#041510] border border-[#00D285]/20 hover:border-[#00D285]/45 rounded-xl overflow-hidden shadow-[0_14px_32px_rgba(0,0,0,0.4)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285]"
+          >
+            <img
+              src={site.image}
+              alt={`${site.title} — ${site.category} website designed and built by ZIVDEV`}
+              width={560}
+              height={267}
+              referrerPolicy="no-referrer"
+              loading={idx < 2 ? "eager" : "lazy"}
+              fetchPriority={idx === 0 ? "high" : "auto"}
+              decoding="async"
+              className="w-full h-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+            />
+          </a>
+        ),
+      )}
     </div>
   );
 
@@ -160,9 +179,12 @@ export function HeroSection({ onStartProject, onViewWork }: HeroSectionProps) {
 
           {/* Primary & Secondary CTAs */}
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={handlePrimaryClick}
+            <a
+              href={onStartProject ? "/start-a-project" : "/work"}
+              onClick={(e) => {
+                e.preventDefault();
+                handlePrimaryClick();
+              }}
               className="group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-lg font-mono text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Get Started</span>
@@ -170,15 +192,18 @@ export function HeroSection({ onStartProject, onViewWork }: HeroSectionProps) {
                 size={16}
                 className="transition-transform duration-200 group-hover:translate-x-1"
               />
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={onViewWork}
+            <a
+              href="/work"
+              onClick={(e) => {
+                e.preventDefault();
+                onViewWork();
+              }}
               className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-lg font-mono text-xs sm:text-sm font-medium uppercase tracking-wider bg-[#06211A] hover:bg-[#092C22] text-[#E8F7EE] border border-[#00D285]/25 hover:border-[#00D285]/50 hover:text-white transition-colors duration-200 cursor-pointer select-none whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285]"
             >
               <span>View Our Work</span>
-            </button>
+            </a>
           </div>
         </motion.div>
       </div>

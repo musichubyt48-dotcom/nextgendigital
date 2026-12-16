@@ -98,14 +98,17 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#041510] pt-24 pb-12 sm:pt-32 sm:pb-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-12">
-        <button
-          type="button"
-          onClick={() => onNavigate("/")}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate("/");
+          }}
           className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#0E744D] hover:text-[#041510] transition-colors cursor-pointer"
         >
           <ArrowLeft size={13} />
           <span>Return Home</span>
-        </button>
+        </a>
 
         <div className="space-y-2.5 sm:space-y-4 pb-6 sm:pb-8 border-b border-[#00D285]/15">
           <div className="inline-flex items-center gap-2.5">

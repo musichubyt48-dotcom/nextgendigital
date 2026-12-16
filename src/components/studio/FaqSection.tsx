@@ -124,13 +124,16 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
         {onContactClick && (
           <div className="mt-12 text-center text-xs font-mono text-[#0A241D]/70">
             Have a different question?{" "}
-            <button
-              type="button"
-              onClick={onContactClick}
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onContactClick();
+              }}
               className="text-[#041510] font-bold underline underline-offset-4 hover:text-[#0E744D] cursor-pointer transition-colors"
             >
               Ask our studio directly →
-            </button>
+            </a>
           </div>
         )}
       </div>

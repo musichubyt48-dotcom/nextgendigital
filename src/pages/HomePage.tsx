@@ -47,7 +47,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <StudioMarquee />
 
       {/* 2. Who We Are */}
-      <WhoWeAreSection onExploreAbout={handleExploreAbout} />
+      <WhoWeAreSection onExploreAbout={handleExploreAbout} onNavigate={onNavigate} />
 
       {/* 3. What We Do */}
       <WhatWeDoSection
@@ -55,6 +55,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         onSelectService={(service) =>
           onNavigate(`/services#${service.toLowerCase().replace(/\s+/g, "-")}`)
         }
+        onNavigate={onNavigate}
       />
 
       {/* 4. Selected Work */}

@@ -284,14 +284,17 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             </div>
 
             <div className="pt-8 space-y-4 border-t border-[#00D285]/15">
-              <button
-                type="button"
-                onClick={() => handleLinkClick("/start-a-project")}
+              <a
+                href="/start-a-project"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick("/start-a-project");
+                }}
                 className="w-full py-4 rounded-full font-mono text-sm font-bold tracking-wider uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>START A PROJECT</span>
                 <ArrowRight size={16} />
-              </button>
+              </a>
 
               <div className="grid grid-cols-3 gap-2 pt-2">
                 <a

@@ -91,14 +91,17 @@ export function SelectedWorkSection({ onViewAllWork }: SelectedWorkSectionProps)
               },
             }}
           >
-            <button
-              type="button"
-              onClick={onViewAllWork}
+            <a
+              href="/work"
+              onClick={(e) => {
+                e.preventDefault();
+                onViewAllWork();
+              }}
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#00D285] hover:text-white group self-start md:self-end cursor-pointer transition-colors whitespace-nowrap shrink-0"
             >
               <span>VIEW ALL WORK</span>
               <ArrowRight size={15} className="group-hover:translate-x-1.5 transition-transform" />
-            </button>
+            </a>
           </motion.div>
         </motion.div>
 
@@ -163,7 +166,14 @@ export function SelectedWorkSection({ onViewAllWork }: SelectedWorkSectionProps)
           transition={{ duration: 0.45 }}
           className="mt-12 sm:mt-16 text-center"
         >
-          <MagneticButton variant="primary" onClick={onViewAllWork}>
+          <MagneticButton
+            variant="primary"
+            href="/work"
+            onClick={(e) => {
+              e?.preventDefault();
+              onViewAllWork();
+            }}
+          >
             <span>VIEW ALL WORK</span>
             <ArrowRight size={15} />
           </MagneticButton>

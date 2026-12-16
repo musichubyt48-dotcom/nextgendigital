@@ -111,7 +111,7 @@ const VARIANT_CONFIGS: Record<LocalSeoVariant, VariantConfig> = {
         ],
       },
     ],
-    featuredProjectIds: ["gayatri-dental-clinic", "ab-construction", "chetan-dance-fitness"],
+    featuredProjectIds: ["gayatri-dental", "ab-construction", "chetan-dance"],
     recommendedPlans: [
       {
         name: "Starter Website Plan",
@@ -229,7 +229,7 @@ const VARIANT_CONFIGS: Record<LocalSeoVariant, VariantConfig> = {
         ],
       },
     ],
-    featuredProjectIds: ["queen-gallery", "infinity-store", "sungava-resort"],
+    featuredProjectIds: ["queen-gallery", "infinity-store"],
     recommendedPlans: [
       {
         name: "E-commerce Website",
@@ -343,7 +343,7 @@ const VARIANT_CONFIGS: Record<LocalSeoVariant, VariantConfig> = {
         ],
       },
     ],
-    featuredProjectIds: ["sungava-resort", "gayatri-dental-clinic", "queen-gallery"],
+    featuredProjectIds: ["sungava-resort", "gayatri-dental", "queen-gallery"],
     recommendedPlans: [
       {
         name: "Starter Website Plan",
@@ -667,7 +667,11 @@ export function LocalSeoPage({ variant, onNavigate }: LocalSeoPageProps) {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              featuredProjects.length === 2 ? "md:grid-cols-2 max-w-5xl mx-auto" : "md:grid-cols-3"
+            }`}
+          >
             {featuredProjects.map((proj) => (
               <article
                 key={proj.id}

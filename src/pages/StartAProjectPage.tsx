@@ -311,9 +311,9 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                   <span className="font-mono text-xs uppercase tracking-widest text-[#0E744D] font-bold block">
                     Enquiry Successfully Logged
                   </span>
-                  <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#041510]">
+                  <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#041510]">
                     Project Request Confirmed
-                  </h3>
+                  </h2>
                   <p className="text-base text-[#0A241D]/80 max-w-lg mx-auto font-sans leading-relaxed">
                     Thank you,{" "}
                     <span className="font-bold text-[#041510]">
@@ -384,13 +384,16 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                 </div>
 
                 <div className="pt-6 border-t border-[#00D285]/15">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate("/")}
-                    className="text-xs font-mono font-bold uppercase tracking-wider text-[#0E744D] hover:text-[#041510] hover:underline cursor-pointer"
+                  <a
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/");
+                    }}
+                    className="inline-block text-xs font-mono font-bold uppercase tracking-wider text-[#0E744D] hover:text-[#041510] hover:underline cursor-pointer"
                   >
                     ← Return to ZIVDEV Home
-                  </button>
+                  </a>
                 </div>
               </motion.div>
             ) : (
@@ -608,10 +611,17 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
 
                 {/* Project Type */}
                 <div className="space-y-2.5 pt-1">
-                  <label className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]">
+                  <span
+                    id="project-type-group-label"
+                    className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]"
+                  >
                     Project Type *
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                  </span>
+                  <div
+                    role="group"
+                    aria-labelledby="project-type-group-label"
+                    className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"
+                  >
                     {PROJECT_TYPES.map((type) => {
                       const isSelected = formData.projectType === type;
                       return (
@@ -644,15 +654,29 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
 
                 {/* Budget Range */}
                 <div className="space-y-2.5 pt-1">
-                  <div className="flex items-center justify-between">
-                    <label className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      id="budget-range-group-label"
+                      className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]"
+                    >
                       Budget Range *
-                    </label>
-                    <span className="text-[0.6875rem] font-mono text-[#0A241D]/60">
-                      Clear milestones
                     </span>
+                    <a
+                      href="/pricing"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate("/pricing");
+                      }}
+                      className="text-[0.6875rem] font-mono font-bold text-[#0E744D] hover:text-[#041510] underline underline-offset-2"
+                    >
+                      Compare plans &amp; packages
+                    </a>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div
+                    role="group"
+                    aria-labelledby="budget-range-group-label"
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                  >
                     {BUDGET_RANGES.map((range) => {
                       const isSelected = formData.budgetRange.includes(range.id);
                       return (
@@ -707,15 +731,22 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                 {/* Timeline */}
                 <div className="space-y-2.5 pt-1">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono uppercase tracking-wider font-bold text-[#041510] flex items-center gap-1.5">
+                    <span
+                      id="timeline-group-label"
+                      className="text-xs font-mono uppercase tracking-wider font-bold text-[#041510] flex items-center gap-1.5"
+                    >
                       <Clock size={13} className="text-[#0E744D]" />
                       <span>Timeline *</span>
-                    </label>
+                    </span>
                     <span className="text-[0.6875rem] font-mono text-[#0A241D]/60">
                       Expected launch window
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  <div
+                    role="group"
+                    aria-labelledby="timeline-group-label"
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"
+                  >
                     {TIMELINE_OPTIONS.map((opt) => {
                       const isSelected = formData.timeline === opt.label;
                       return (
@@ -754,14 +785,21 @@ export function StartAProjectPage({ initialBundle = "", onNavigate }: StartAProj
                 {/* Extra Features / Addons */}
                 <div className="space-y-2.5 pt-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]">
+                    <span
+                      id="integrations-group-label"
+                      className="block text-xs font-mono uppercase tracking-wider font-bold text-[#041510]"
+                    >
                       Business Integrations (Optional)
-                    </label>
+                    </span>
                     <span className="text-[0.6875rem] font-mono text-[#0A241D]/60">
                       Select any that apply
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div
+                    role="group"
+                    aria-labelledby="integrations-group-label"
+                    className="flex flex-wrap gap-2"
+                  >
                     {AVAILABLE_EXTRA_FEATURES.map((feat) => {
                       const isSelected = formData.extraFeatures.includes(feat);
                       return (

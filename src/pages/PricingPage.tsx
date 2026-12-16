@@ -240,14 +240,17 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <ArrowDown size={15} />
             </MagneticButton>
 
-            <button
-              type="button"
-              onClick={() => onNavigate("/start-a-project?bundle=Custom")}
+            <a
+              href="/start-a-project?bundle=Custom"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/start-a-project?bundle=Custom");
+              }}
               className="inline-flex items-center gap-2 py-3.5 px-5 rounded-lg font-mono text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#06211A] hover:bg-[#092C22] text-[#E8F7EE] border border-[#00D285]/30 hover:border-[#00D285]/60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Request Custom Quote</span>
               <ArrowRight size={14} className="text-[#00D285]" />
-            </button>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -380,9 +383,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   03 / Compare Packages
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl sm:text-3xl text-[#041510] tracking-tight">
+              <h2 className="font-display font-bold text-xl sm:text-3xl text-[#041510] tracking-tight">
                 Side-by-Side Online Business Package Comparison
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#0A241D]/75 font-sans max-w-2xl">
                 Compare deliverables across our three Online Business Packages. Optional maintenance
                 and custom systems outside package scope are quoted separately.
@@ -515,36 +518,45 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   </td>
 
                   <td className="py-2.5 px-1 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Online Presence Package", "₹5,999")}
-                      className="w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer leading-tight"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Online Presence Package")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Online Presence Package", "₹5,999");
+                      }}
+                      className="inline-block w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer leading-tight"
                     >
                       <span className="sm:hidden">Select</span>
                       <span className="hidden sm:inline">Select Online Presence</span>
-                    </button>
+                    </a>
                   </td>
 
                   <td className="py-2.5 px-1 sm:py-4 sm:px-2 text-center bg-[#06211A] border-x-2 border-b-2 border-[#00D285]">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Business Growth Package", "₹12,999")}
-                      className="w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer leading-tight"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Business Growth Package")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Business Growth Package", "₹12,999");
+                      }}
+                      className="inline-block w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer leading-tight"
                     >
                       <span className="sm:hidden">Select</span>
                       <span className="hidden sm:inline">Select Business Growth</span>
-                    </button>
+                    </a>
                   </td>
 
                   <td className="py-2.5 px-1 sm:py-4 sm:px-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Advanced Growth Package", "₹19,999")}
-                      className="w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer leading-tight"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Advanced Growth Package")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Advanced Growth Package", "₹19,999");
+                      }}
+                      className="inline-block w-full py-2 px-1 sm:py-2.5 sm:px-3 rounded-lg font-mono text-[9px] sm:text-[11px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer leading-tight"
                     >
                       <span className="sm:hidden">Select</span>
                       <span className="hidden sm:inline">Select Advanced Growth</span>
-                    </button>
+                    </a>
                   </td>
                 </tr>
               </tfoot>
@@ -568,9 +580,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   04 / Compare Website Plans
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl sm:text-3xl text-[#041510] tracking-tight">
+              <h2 className="font-display font-bold text-xl sm:text-3xl text-[#041510] tracking-tight">
                 Side-by-Side Website Development Plan Comparison
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#0A241D]/75 font-sans max-w-2xl">
                 Compare all 5 standalone Website Development plans — from single-page landing sites
                 to our popular multi-page Business Website Plan and custom Advanced Website Plan
@@ -730,49 +742,64 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     Select website plan
                   </td>
                   <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Professional Landing Page", "₹2,999")}
-                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Professional Landing Page")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Professional Landing Page", "₹2,999");
+                      }}
+                      className="inline-block w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                     >
                       Select
-                    </button>
+                    </a>
                   </td>
                   <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Starter Website Plan", "₹4,999")}
-                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Starter Website Plan")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Starter Website Plan", "₹4,999");
+                      }}
+                      className="inline-block w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                     >
                       Select
-                    </button>
+                    </a>
                   </td>
                   <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center border-r border-[#00D285]/12">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("E-commerce Website", "₹9,999")}
-                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("E-commerce Website")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("E-commerce Website", "₹9,999");
+                      }}
+                      className="inline-block w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                     >
                       Select
-                    </button>
+                    </a>
                   </td>
                   <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center bg-[#06211A] border-x-2 border-b-2 border-[#00D285]">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Business Website Plan", "₹10,999")}
-                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Business Website Plan")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Business Website Plan", "₹10,999");
+                      }}
+                      className="inline-block w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#00D285] text-[#041510] hover:bg-[#00e599] transition-colors cursor-pointer"
                     >
                       Select
-                    </button>
+                    </a>
                   </td>
                   <td className="py-3 px-1.5 sm:py-4 sm:px-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan("Advanced Website Plan", "₹15,999+")}
-                      className="w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    <a
+                      href={`/start-a-project?bundle=${encodeURIComponent("Advanced Website Plan")}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectPlan("Advanced Website Plan", "₹15,999+");
+                      }}
+                      className="inline-block w-full py-2 px-2 rounded-lg font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                     >
                       Select
-                    </button>
+                    </a>
                   </td>
                 </tr>
               </tfoot>
@@ -835,14 +862,17 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 </span>
 
                 <div className="flex items-center gap-2">
-                  <motion.button
-                    type="button"
+                  <motion.a
+                    href={`/contact?service=${encodeURIComponent(item.name)}`}
                     whileTap={{ scale: 0.96 }}
-                    onClick={() => handleQuoteContact(item.name)}
-                    className="px-3.5 py-2 rounded-lg font-mono text-[11px] font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleQuoteContact(item.name);
+                    }}
+                    className="inline-block px-3.5 py-2 rounded-lg font-mono text-[11px] font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                   >
                     Enquire
-                  </motion.button>
+                  </motion.a>
                   <a
                     href={getWhatsAppUrl(`${item.name} (${item.price})`)}
                     target="_blank"
@@ -917,13 +947,16 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               </div>
 
               <div className="pt-5 mt-6 border-t border-[#00D285]/15 flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleQuoteContact(`${plan.name} (${plan.price}/month)`)}
-                  className="flex-1 py-2.5 px-4 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
+                <a
+                  href={`/contact?service=${encodeURIComponent(`${plan.name} (${plan.price}/month)`)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleQuoteContact(`${plan.name} (${plan.price}/month)`);
+                  }}
+                  className="flex-1 text-center py-2.5 px-4 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-[#06211A] text-white hover:bg-[#00D285] hover:text-[#041510] transition-colors cursor-pointer"
                 >
                   Enquire
-                </button>
+                </a>
                 <a
                   href={getWhatsAppUrl(`${plan.name} (${plan.price} / month)`)}
                   target="_blank"
@@ -973,6 +1006,44 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               </li>
             ))}
           </ul>
+
+          <div className="pt-4 border-t border-[#00D285]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#0E744D]">
+              Regional Plans &amp; Guides
+            </span>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono font-bold">
+              <a
+                href="/website-development-siliguri"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/website-development-siliguri");
+                }}
+                className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+              >
+                Siliguri &amp; North Bengal
+              </a>
+              <a
+                href="/ecommerce-website-development-siliguri"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/ecommerce-website-development-siliguri");
+                }}
+                className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+              >
+                E-commerce in Siliguri
+              </a>
+              <a
+                href="/website-development-sikkim"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/website-development-sikkim");
+                }}
+                className="text-[#041510] hover:text-[#0E744D] underline underline-offset-4"
+              >
+                Sikkim &amp; Gangtok
+              </a>
+            </div>
+          </div>
         </motion.div>
       </section>
 
@@ -1000,14 +1071,17 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 justify-center">
-            <button
-              type="button"
-              onClick={() => onNavigate("/start-a-project?bundle=Custom")}
+            <a
+              href="/start-a-project?bundle=Custom"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/start-a-project?bundle=Custom");
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider text-[#041510] bg-[#00D285] hover:bg-[#00e599] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Request Custom Quote</span>
               <ArrowRight size={14} />
-            </button>
+            </a>
             <a
               href={getWhatsAppUrl("Custom Business System Quotation")}
               target="_blank"

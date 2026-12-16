@@ -1,13 +1,14 @@
-import { useRef, useState, useEffect, ReactNode, MouseEvent } from "react";
+import { useRef, useState, ReactNode, MouseEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 interface MagneticButtonProps {
   children: ReactNode;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e?: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
   variant?: "primary" | "secondary" | "lime" | "outline-teal";
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
+  href?: string;
 }
 
 export function MagneticButton({
@@ -17,15 +18,18 @@ export function MagneticButton({
   variant = "primary",
   type = "button",
   disabled = false,
+  href,
 }: MagneticButtonProps) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const anchorRef = useRef<HTMLAnchorElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
 
-  const handleMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
-    if (shouldReduceMotion || disabled || !ref.current) return;
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const activeEl = href ? anchorRef.current : buttonRef.current;
+    if (shouldReduceMotion || disabled || !activeEl) return;
     const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    const { left, top, width, height } = activeEl.getBoundingClientRect();
     const centerX = left + width / 2;
     const centerY = top + height / 2;
 
@@ -56,25 +60,45 @@ export function MagneticButton({
     }
   };
 
+  const sharedClassName = `relative inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${getVariantStyles()} ${className}`;
+
+  const sharedMotionProps = {
+    onMouseMove: handleMouseMove,
+    onMouseLeave: handleMouseLeave,
+    animate: {
+      x: shouldReduceMotion ? 0 : position.x,
+      y: shouldReduceMotion ? 0 : position.y,
+    },
+    transition: {
+      type: "spring" as const,
+      stiffness: 220,
+      damping: 18,
+      mass: 0.1,
+    },
+  };
+
+  if (href) {
+    return (
+      <motion.a
+        ref={anchorRef}
+        href={href}
+        onClick={(e) => onClick?.(e)}
+        className={sharedClassName}
+        {...sharedMotionProps}
+      >
+        {children}
+      </motion.a>
+    );
+  }
+
   return (
     <motion.button
-      ref={ref}
+      ref={buttonRef}
       type={type}
       disabled={disabled}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      animate={{
-        x: shouldReduceMotion ? 0 : position.x,
-        y: shouldReduceMotion ? 0 : position.y,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 220,
-        damping: 18,
-        mass: 0.1,
-      }}
-      className={`relative inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${getVariantStyles()} ${className}`}
+      onClick={(e) => onClick?.(e)}
+      className={sharedClassName}
+      {...sharedMotionProps}
     >
       {children}
     </motion.button>

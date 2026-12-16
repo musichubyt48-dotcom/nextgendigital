@@ -17,6 +17,7 @@ import { coreServiceCategories, coreServicesList } from "@/lib/studioCatalog";
 interface WhatWeDoSectionProps {
   onExploreServices: () => void;
   onSelectService?: (serviceId: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 const serviceIconMap: Record<string, typeof Globe> = {
@@ -34,7 +35,11 @@ const categoryIconMap: Record<string, typeof Globe> = {
   "digital-presence-growth": TrendingUp,
 };
 
-export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDoSectionProps) {
+export function WhatWeDoSection({
+  onExploreServices,
+  onSelectService,
+  onNavigate,
+}: WhatWeDoSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -86,21 +91,36 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
             </h2>
 
             <p className="text-xs sm:text-base font-sans text-[#A4CBB7] max-w-2xl leading-relaxed">
-              From landing pages, business websites, and e-commerce storefronts to business
-              automation systems and Google Business Profile optimization.
+              From landing pages, business websites, and{" "}
+              <a
+                href="/ecommerce-website-development-siliguri"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate("/ecommerce-website-development-siliguri");
+                  }
+                }}
+                className="text-white underline decoration-[#00D285]/70 underline-offset-4 hover:text-[#00D285] transition-colors"
+              >
+                e-commerce storefronts
+              </a>{" "}
+              to business automation systems and Google Business Profile optimization.
             </p>
           </div>
 
-          <motion.button
-            type="button"
-            onClick={onExploreServices}
+          <motion.a
+            href="/services"
+            onClick={(e) => {
+              e.preventDefault();
+              onExploreServices();
+            }}
             whileHover={shouldReduceMotion ? undefined : { x: 3 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#00D285] hover:text-white group self-start md:self-end cursor-pointer transition-colors shrink-0"
           >
             <span>Explore Full Services</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </motion.button>
+          </motion.a>
         </motion.div>
 
         {/* Animated Category Filter Tabs */}
@@ -167,10 +187,10 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
               const isHovered = hoveredSlug === service.slug;
 
               return (
-                <motion.button
+                <motion.a
                   key={service.slug}
+                  href={`/services#${service.slug}`}
                   layout
-                  type="button"
                   initial={{
                     opacity: 0,
                     y: shouldReduceMotion ? 0 : 28,
@@ -187,7 +207,10 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
                   }}
                   onMouseEnter={() => setHoveredSlug(service.slug)}
                   onMouseLeave={() => setHoveredSlug(null)}
-                  onClick={() => handleNavigateTarget(service.slug)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigateTarget(service.slug);
+                  }}
                   className={`group relative text-left w-full cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between transition-colors duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D285] ${
                     isHovered
                       ? "bg-[#082B22] border-[#00D285]/60 shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
@@ -292,7 +315,7 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
                       <ArrowUpRight size={15} />
                     </div>
                   </div>
-                </motion.button>
+                </motion.a>
               );
             })}
           </AnimatePresence>
@@ -319,9 +342,9 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
             {coreServiceCategories.map((cat, idx) => {
               const CatIcon = categoryIconMap[cat.id] || Globe;
               return (
-                <motion.button
+                <motion.a
                   key={cat.id}
-                  type="button"
+                  href={`/services#${cat.id}`}
                   initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -331,7 +354,10 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
                     duration: 0.4,
                     ease: [0.16, 1, 0.3, 1] as const,
                   }}
-                  onClick={() => handleNavigateTarget(cat.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigateTarget(cat.id);
+                  }}
                   className="group text-left rounded-xl bg-[#06211A] border border-[#00D285]/20 hover:border-[#00D285]/55 p-5 transition-colors duration-200 cursor-pointer flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
@@ -361,7 +387,7 @@ export function WhatWeDoSection({ onExploreServices, onSelectService }: WhatWeDo
                       ))}
                     </div>
                   </div>
-                </motion.button>
+                </motion.a>
               );
             })}
           </div>
